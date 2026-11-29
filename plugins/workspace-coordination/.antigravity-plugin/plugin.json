@@ -1,0 +1,16 @@
+{
+  "name": "workspace-coordination",
+  "displayName": "Workspace Coordination",
+  "version": "0.1.0",
+  "description": "Coordinate changes across related repositories and worktrees while preserving dirty state and ownership boundaries.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "suggestedPrompts": [
+    "Coordinate a multi-repository change across paired worktrees",
+    "Check dirty state and ownership boundaries across active repos",
+    "Plan safe cross-repo PR ordering without losing uncommitted work"
+  ]
+}
