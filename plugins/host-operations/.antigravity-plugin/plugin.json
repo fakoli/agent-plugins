@@ -1,0 +1,16 @@
+{
+  "name": "host-operations",
+  "displayName": "Host Operations",
+  "version": "0.1.0",
+  "description": "Diagnose GPU ownership and credential-loading boundaries without exposing secrets or making unreviewed host changes.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "suggestedPrompts": [
+    "Diagnose credential loading boundaries without exposing secrets",
+    "Audit Windows GPU memory and lane ownership",
+    "Verify host runtime environment before a serving change"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "session-improvement-loop",
+  "displayName": "Session Improvement Loop",
+  "version": "0.2.1",
+  "description": "Research uncertain decisions and local inference candidates, and independently validate reusable workflow improvements.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "suggestedPrompts": [
+    "Research local inference candidates against our hardware constraints",
+    "Synthesize research findings into a decision brief",
+    "Review recent sessions for reusable skill improvements"
+  ]
+}

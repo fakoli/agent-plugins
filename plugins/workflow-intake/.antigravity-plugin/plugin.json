@@ -1,0 +1,16 @@
+{
+  "name": "workflow-intake",
+  "displayName": "Workflow Intake",
+  "version": "0.1.0",
+  "description": "Turn an external gist, README, issue, or runbook into a pinned comparison and safe local test plan.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "suggestedPrompts": [
+    "Compare this external runbook against our current workflow",
+    "Turn this README into a pinned local test plan",
+    "Audit an external gist before adopting any steps"
+  ]
+}

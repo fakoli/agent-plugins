@@ -1,0 +1,16 @@
+{
+  "name": "feature-retro",
+  "displayName": "Feature Retro",
+  "version": "0.2.0",
+  "description": "Prepare evidence-backed retrospective design reviews and article inputs after a feature build.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "suggestedPrompts": [
+    "Prepare an evidence-backed retrospective design review for this feature",
+    "Render a feature retro report from recent PRs and diffs",
+    "Package feature build learnings into article inputs"
+  ]
+}
