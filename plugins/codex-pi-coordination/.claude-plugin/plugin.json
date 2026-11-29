@@ -1,7 +1,7 @@
 {
   "name": "codex-pi-coordination",
-  "version": "0.3.0",
-  "description": "Coordinate bounded tasks, saved Pi conversations and model capability discovery inside NVIDIA OpenShell.",
+  "version": "0.4.0",
+  "description": "Coordinate bounded Pi tasks inside NVIDIA OpenShell and launch parallel multi-Pi test agents across OpenShell sandbox pools or isolated local Pi workspaces.",
   "author": {
     "name": "Fakoli",
     "url": "https://github.com/fakoli"

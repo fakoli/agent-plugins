@@ -1,11 +1,11 @@
 {
   "name": "codex-pi-coordination",
-  "version": "0.3.0",
-  "description": "Bounded Pi tasks, saved-session continuation and capability discovery for Codex",
+  "version": "0.4.0",
+  "description": "Bounded Pi tasks, saved-session continuation, capability discovery, and parallel multi-Pi testing",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=22" },
-  "files": [".codex-plugin/plugin.json", "extensions/coordination.js", "scripts/coordinate.py", "skills"],
+  "files": [".antigravity-plugin/plugin.json", ".codex-plugin/plugin.json", "extensions/coordination.js", "scripts/coordinate.py", "scripts/fanout.py", "skills"],
   "pi": { "extensions": ["./extensions/coordination.js"] },
   "scripts": { "test:extension": "node --test tests/extension.test.mjs" }
 }
