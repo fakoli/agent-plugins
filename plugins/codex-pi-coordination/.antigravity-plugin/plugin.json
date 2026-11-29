@@ -1,0 +1,16 @@
+{
+  "name": "codex-pi-coordination",
+  "displayName": "Pi Coordination & Parallel Testing",
+  "version": "0.4.0",
+  "description": "Coordinate bounded Pi tasks inside NVIDIA OpenShell and launch parallel multi-Pi test agents across OpenShell sandbox pools or isolated local Pi workspaces.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "suggestedPrompts": [
+    "Discover available Pi and OpenShell backends on this host",
+    "Launch 4 parallel isolated Pi agents to test this task and aggregate receipts",
+    "Delegate a bounded task to Pi in an owned OpenShell sandbox"
+  ]
+}

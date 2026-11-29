@@ -1,0 +1,4 @@
+interface:
+  display_name: "Parallel Pi Testing"
+  short_description: "Launch multiple isolated Pi agents in parallel for testing"
+  default_prompt: "Use $pi-parallel-test to launch multiple isolated Pi agents in parallel and aggregate their receipts."
