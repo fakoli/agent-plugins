@@ -45,6 +45,16 @@
       "name": "codex-pi-coordination",
       "source": "./plugins/codex-pi-coordination",
       "description": "Coordinate bounded tasks, saved Pi conversations and model capability discovery inside NVIDIA OpenShell."
+    },
+    {
+      "name": "anvil-delivery",
+      "source": "./plugins/anvil-delivery",
+      "description": "End-to-end Anvil PRD Q&A, planning, scoring, zero-conflict worktree execution, anvil-review plus 3-angle adversarial review, active CI watching, and strict PR closeout."
+    },
+    {
+      "name": "product-docs-taste",
+      "source": "./plugins/product-docs-taste",
+      "description": "Portable design, documentation, and CLI UX taste standards: interactive init TUIs, flat onboarding, visual diagrams over ASCII art, spacious typography, readable API docs, and live viewport site checks."
     }
   ]
 }

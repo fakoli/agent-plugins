@@ -1,0 +1,37 @@
+{
+  "name": "product-docs-taste",
+  "version": "0.1.0",
+  "description": "Portable design, documentation, and CLI UX taste standards: interactive init TUIs, flat onboarding, visual diagrams over ASCII art, spacious typography, readable API docs, and live viewport site checks.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "homepage": "https://github.com/fakoli/agent-plugins",
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "docs",
+    "cli",
+    "ux",
+    "mkdocs",
+    "design",
+    "typography"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Product, Docs & CLI Taste",
+    "shortDescription": "Docs, CLI UX, visual diagram, and site verification standards.",
+    "longDescription": "Codifies reusable product, documentation, and CLI UX standards including interactive init TUIs over copy-paste shell scripts, flat Getting Started pages, visual block diagrams, spacious typography, human-readable API tables, clean in-place revisions, and live desktop/mobile MkDocs verification.",
+    "developerName": "Fakoli",
+    "category": "Productivity",
+    "capabilities": [
+      "Analysis",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $docs-and-cli-taste to review this documentation site and CLI onboarding flow.",
+      "Apply $docs-and-cli-taste to make this API and schema reference easier to scan.",
+      "Verify this MkDocs site with $docs-and-cli-taste at desktop and mobile viewports."
+    ]
+  }
+}
