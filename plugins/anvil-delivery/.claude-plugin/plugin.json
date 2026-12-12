@@ -1,0 +1,20 @@
+{
+  "name": "anvil-delivery",
+  "version": "0.1.0",
+  "description": "End-to-end Anvil PRD Q&A, planning, scoring, zero-conflict worktree execution, anvil-review plus 3-angle adversarial review, active CI watching, and strict PR closeout.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "homepage": "https://github.com/fakoli/agent-plugins",
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "anvil",
+    "prd",
+    "delivery",
+    "code-review",
+    "worktrees",
+    "ci"
+  ]
+}

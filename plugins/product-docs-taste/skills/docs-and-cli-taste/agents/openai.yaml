@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docs & CLI UX Taste"
+  short_description: "Apply product, docs, CLI UX, and live site verification standards."
+  default_prompt: "Use $docs-and-cli-taste to apply our CLI onboarding, visual diagram, typography, API docs, and site verification standards."

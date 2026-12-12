@@ -1,0 +1,37 @@
+{
+  "name": "anvil-delivery",
+  "version": "0.1.0",
+  "description": "End-to-end Anvil PRD Q&A, planning, scoring, zero-conflict worktree execution, anvil-review plus 3-angle adversarial review, active CI watching, and strict PR closeout.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "homepage": "https://github.com/fakoli/agent-plugins",
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "anvil",
+    "prd",
+    "delivery",
+    "code-review",
+    "worktrees",
+    "ci"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Anvil Continuous Delivery",
+    "shortDescription": "Continuous Anvil PRD-to-PR delivery with adversarial reviews.",
+    "longDescription": "Guides agents through Anvil PRD authoring and decision Q&A, planning/scoring/splitting, zero-conflict isolated-worktree waves, PR creation, anvil-review plus 3-angle adversarial review, active CI watching, and strict serialized PR closeout.",
+    "developerName": "Fakoli",
+    "category": "Productivity",
+    "capabilities": [
+      "Analysis",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Walk through open PRD decisions and prepare this Anvil PRD for review.",
+      "Plan, score, and execute this approved Anvil PRD continuously through reviewed PRs.",
+      "Coordinate zero-conflict worktree waves with anvil-review and 3-angle reviews."
+    ]
+  }
+}

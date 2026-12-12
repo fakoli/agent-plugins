@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anvil Continuous Delivery"
+  short_description: "Run Anvil PRDs continuously through reviewed, CI-green PRs."
+  default_prompt: "Use $anvil-continuous-delivery to run the Anvil PRD review, planning, isolated-worktree execution, adversarial review, and PR closeout loop."

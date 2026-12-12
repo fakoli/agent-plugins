@@ -10,6 +10,14 @@
 
 ### Added
 
+- Anvil Delivery 0.1.0 adds `$anvil-continuous-delivery` for end-to-end Anvil
+  PRD Q&A, planning/scoring/splitting, zero-conflict isolated-worktree waves,
+  `anvil-review` plus 3-angle adversarial reviews, active CI watching, strict
+  PR closeout, and hermetic container safety.
+- Product, Docs & CLI Taste 0.1.0 adds `$docs-and-cli-taste` codifying
+  interactive `<cli> init` TUIs, flat onboarding, visual diagrams over ASCII
+  art, spacious typography, readable API/schema docs, clean in-place revisions,
+  and live MkDocs viewport checks.
 - Codex Pi Coordination 0.1.0 adds a native Pi task handoff extension and an
   OpenShell runner for bounded implementation, research, review and validation.
   It records source and artifact hashes, actual verification results and managed

@@ -1,0 +1,20 @@
+{
+  "name": "product-docs-taste",
+  "version": "0.1.0",
+  "description": "Portable design, documentation, and CLI UX taste standards: interactive init TUIs, flat onboarding, visual diagrams over ASCII art, spacious typography, readable API docs, and live viewport site checks.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "homepage": "https://github.com/fakoli/agent-plugins",
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "docs",
+    "cli",
+    "ux",
+    "mkdocs",
+    "design",
+    "typography"
+  ]
+}

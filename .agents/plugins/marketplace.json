@@ -89,6 +89,30 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "anvil-delivery",
+      "source": {
+        "source": "local",
+        "path": "./plugins/anvil-delivery"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "product-docs-taste",
+      "source": {
+        "source": "local",
+        "path": "./plugins/product-docs-taste"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }
