@@ -4,6 +4,10 @@
 
 ### Changed
 
+- Anvil Delivery 0.2.1 schedules independent swarm reviews on stable commits,
+  queues specialists within host capacity and records timing and rework for
+  comparison across deliveries.
+
 - Session Improvement Loop 0.2.1 makes `$local-inference-research` consult the
   existing project tracker before searching, maintain dated decisions and
   reopening conditions, and verify decisive claim-to-source bindings.
