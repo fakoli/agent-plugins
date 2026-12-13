@@ -32,9 +32,17 @@ one worker builds the API, another can review a completed CLI change. A task
 that needs the API waits until its prerequisite is satisfied and available
 in its worktree. Other eligible tasks keep moving.
 
-Parallel execution needs a host with subagents. Review uses `anvil-review`
-and three independent reviewers. Missing capabilities and approval gates
-appear as blockers on the board.
+The coordinator shares available agent slots between workers and reviewers.
+During edits, it requests focused feedback and checks each fix. Once
+`anvil-review` approves a frozen commit, three independent reviewers examine
+the whole change while any remaining CI runs. On smaller hosts they queue.
+A changed head needs fresh proof and all four approvals. Missing capabilities
+and approval gates appear as blockers on the board.
+
+For a scheduling pilot, compare three comparable bundles at fixed model,
+effort and review depth. Use the [measurement guide](skills/anvil-swarm/references/measurement.md)
+to compare queue time, review cost, throughput and late findings. Preview
+stays read-only.
 
 **Extend execution through authorized delivery**
 

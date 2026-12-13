@@ -40,7 +40,16 @@ Read `anvil status --json`, `anvil list --prd ID --json` per selection,
 `anvil graph` and `anvil conflicts` or their equivalents. Inspect active claims
 across the project, worktrees, bundles and pending reviews. For resumed work
 check `anvil packet TASK_ID --attempt --format json` and reconcile the actor,
-claim, generation and current writers before continuing.
+claim, generation and current writers before continuing. If history exceeds
+a limit, try supported scoped reads. Mark missing facts unknown and hold
+only work whose ownership or readiness cannot be established.
+
+Count actual child slots after the coordinator, active agents and host or
+user limits. Show runnable, queued and blocked work separately, with the
+limiting resource. Share one budget across builders, host-delegated review
+stages and independent reviewers. Queue by stage dependencies. For example,
+with three free slots and four ready specialists, start three and give the
+fourth the first opening. Wait for all required inputs before adjudication.
 
 Show a compact board in chat with **PRD/task, owner, state, waiting on,
 verification, review and next action**. Show a proposed owner separately from
@@ -54,6 +63,11 @@ authorized work immediately after the initial board.
    including changes under review. Verify prerequisite changes are available
    on the worker's base. Prioritize work that unblocks others. Never force
    a claim or assume a successful claim proves dependency readiness.
+   While waiting, inspect available prerequisite interfaces and design fixtures
+   read-only. Leave dependent claims and edits until ready. For shared contracts
+   agree on a behavior matrix across clients, including stale inputs, retries,
+   concurrent writers and refusals. Land a separately verifiable contract before
+   adapters where existing tasks and authorization allow that split.
 2. Spawn one worker per independent assignment up to available capacity.
    Give each a qualified task ID, file boundaries, dependencies, acceptance
    criteria and a reporting target. Workers can message each other about
@@ -61,7 +75,7 @@ authorized work immediately after the initial board.
    Send ownership changes through the coordinator and State.
 3. For ordinary tasks, each worker uses a distinct actor, acquires its own
    lease and works only in its isolated worktree on the assigned branch.
-   Confirm the claim and actual worktree before editing. For a bundle, one
+   Confirm the claim and actual worktree before editing. Where State supports bundles, one
    coordinator owns the lease and all member mutations. Delegates work within
    assigned boundaries and return results without claiming or submitting.
 4. Recheck the queue on every completion, blocker, review or dependency change.
@@ -75,37 +89,74 @@ authorized work immediately after the initial board.
    reassignment. An expired lease can still have a live writer. Use native recovery
    for bundles and fresh attribution for new claims. Isolate unresolved work.
 
-## Verify and hand off
+## Iterate with focused checks
 
-Have each owner read the complete current work packet before editing. Run the
-literal verification commands in the packet's claim environment and applicable
-repository checks. Fix failures and rerun. Retain failed captures. Submit only
-after passing, with the actual diff's full file list and claim-bound proofs.
-Check evidence completeness and scope. Submission releases the ordinary claim
-and leaves the task in `needs_review`.
+- Read the complete current work packet before editing. While code changes,
+  use focused specialists on risky behavior and run the narrow regression
+  before pushing each fix. Keep one short list across rounds keyed by
+  requirement and behavior, with reproducer, owner, status and proof. Keep
+  confirmed findings visible even when they predate the latest diff.
+- On the second return of the same problem, consolidate expected outcomes
+  and fault tests across affected clients before another push. Distinguish
+  execution failures, code defects and changed revisions. Restore a failed
+  review stage through its supported workflow. A timeout gives no verdict.
+- Use isolated workspaces and build outputs. Keep competing load off timing
+  checks, preserve thresholds and failed captures, and respect repository
+  cancellation rules for superseded drafts. Keep unrelated work moving.
+- Run all literal packet commands in the claim environment and applicable
+  repository checks. Only use native proof reuse when policy permits and
+  State verifies matching revision, tree, command, working directory,
+  environment, toolchain, setup and ownership with attribution to each
+  task. Otherwise run each command per task. Never copy a pass by hand.
 
-Freeze the commit, task, claim, generation, commands, results and evidence
-references. Confirm writers stopped. Run `anvil-review` on the branch or PR
-plus three separate independent whole-task reviews covering behavior and tests,
-security and concurrency, and design and PRD fidelity. Record each reviewer's
-verdict against the frozen revision. Send blockers to the responsible worker
-through authorized rework and fresh ownership. Repeat affected checks and
-reviews when code or evidence changes. If the PR head moves after submission,
-compare it with the frozen commit and hold approval. Never transfer proofs to
-a new revision. Use the supported reopen or replacement flow if needed.
-Leave the task in review if rework needs a decision.
+## Review the frozen candidate
 
-For authorized PR delivery, watch CI and serialize merges. Follow repository
-policy and the user's review gates. Verify Codex Code Review configuration.
-If enabled, require completed code review from the configured bot for the
-exact head and record the link and SHA. Follow the project's review request
-policy. Check outstanding threads, late findings and separate required reviews.
-Recheck the head and use a head-SHA merge precondition. Unknown configuration,
-stale reviews or failed gates block merging and auto-merge. Keep working on
-independent tasks. Apply only explicitly authorized dispositions with strict evidence.
-Verify integration before releasing dependent work.
+1. Stop writers. Freeze the full base and head SHAs, PRD revision, task,
+   claim and generation. Supply a compact packet with scope, requirements,
+   full relevant diff, checks and proof references. Link large logs by
+   immutable reference. Give reviewers only material allowed by their
+   independence rules. Keep previous findings and verdicts out of blind
+   stages, then reconcile the cumulative list before sign-off.
+2. Run `anvil-review` on the branch or PR, reusing its case across rounds.
+   Validate the latest completed case, reviewer, verifier, repository and
+   full head. Require **Approve** with no unresolved blockers. Focused
+   feedback never substitutes for this or the three reviews below.
+3. Only then dispatch three distinct independent whole-task reviewers for
+   **behavior and tests**, **security and concurrency**, and **design and
+   PRD fidelity**. Run alongside final CI where possible. Use available
+   slots in parallel and queue the rest. Never delay earlier required CI
+   or retrigger green checks just to align schedules. Require three explicit
+   passes tied to the same frozen head. Authors cannot review their work.
+4. Submit only passing, complete claim-bound evidence and the actual diff's
+   full file list. Follow State's submission order where it requires earlier
+   submission for review. Ordinary submission releases the claim and leaves
+   the task in `needs_review`. Record verdicts, case reference and evidence
+   against the reviewed revision. Keep blocked tasks in review if needed.
+5. Hold approval on a blocker or changed inputs. Reopen or replace submitted
+   work through State and establish fresh ownership before edits. Fix and
+   retest. A new head requires fresh proof, Anvil Review, all three independent
+   approvals and required CI. Reconcile base or evidence changes and repeat
+   affected verification and reviews before proceeding. Retain stale results
+   as history only.
 
-Finish when the selected work is complete or no authorized action remains.
-Reconcile the final board against State. Distinguish submitted, approved and
-merged work. Include evidence, outstanding claims, blockers and the smallest
-decision needed to resume.
+## Deliver within authority
+
+For authorized PR delivery, watch CI and serialize merges. Enforce all
+repository and owner gates. Check hosted Codex Code Review configuration
+unless the owner explicitly makes it optional and the repository permits
+that. When required or enabled without such an exception,
+follow project request policy and record the configured bot's completed review link
+and SHA. Unknown required configuration or missing required results block
+merge and auto-merge. Track explicitly optional hosted lanes separately
+without waiting on them. Inspect all available comments, threads and late
+findings. Resolve actionable findings, keep failed acceptance blocking and
+apply only authorized dispositions with strict evidence. Recheck the head,
+four approvals and every required check just before merging with a head-SHA
+precondition. Verify integration before releasing dependent work.
+
+Reconcile the board when work finishes or no authorized action remains.
+Distinguish submitted, approved, merged and reconciled work. Include proof,
+claims, unresolved findings, blockers and the smallest decision needed to
+resume. During execution keep a compact private timing record for handoff.
+Use the [measurement guide](references/measurement.md) for a scheduling
+pilot or retrospective. Never collect telemetry during preview.
