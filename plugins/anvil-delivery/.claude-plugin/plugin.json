@@ -1,7 +1,7 @@
 {
   "name": "anvil-delivery",
-  "version": "0.1.0",
-  "description": "End-to-end Anvil PRD Q&A, planning, scoring, zero-conflict worktree execution, anvil-review plus 3-angle adversarial review, active CI watching, and strict PR closeout.",
+  "version": "0.2.0",
+  "description": "Plan and deliver Anvil PRDs or coordinate a swarm on existing tasks with isolated workers, independent review and gated PR delivery.",
   "author": {
     "name": "Fakoli",
     "url": "https://github.com/fakoli"
@@ -15,6 +15,7 @@
     "delivery",
     "code-review",
     "worktrees",
-    "ci"
+    "ci",
+    "swarm"
   ]
 }

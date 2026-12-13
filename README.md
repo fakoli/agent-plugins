@@ -25,7 +25,7 @@ codex plugin add session-improvement-loop@fakoli-agent-plugins
 | `workspace-coordination` | Coordinate related repositories, worktrees, and ownership boundaries. |
 | `feature-retro` | Prepare retrospective design reviews, user journeys, evidence registers and article briefs after a feature build, without publishing. |
 | [`codex-pi-coordination`](plugins/codex-pi-coordination/README.md) | Delegate bounded implementation, research, review and validation to Pi in an owned OpenShell sandbox, with recorded checks and cleanup. |
-| [`anvil-delivery`](plugins/anvil-delivery/README.md) | Run the continuous Anvil PRD-to-PR delivery loop: decision Q&A, planning/scoring/splitting, zero-conflict worktree waves, `anvil-review` plus 3-angle reviews, active CI watching, and strict closeout. |
+| [`anvil-delivery`](plugins/anvil-delivery/README.md) | Plan and deliver Anvil PRDs or use `$anvil-swarm` to coordinate workers and independent reviews across existing tasks. |
 | [`product-docs-taste`](plugins/product-docs-taste/README.md) | Apply reusable product, docs, and CLI UX standards: interactive init TUIs, flat onboarding, visual diagrams, spacious typography, readable API references, and live MkDocs viewport checks. |
 | `repo-graph` | Build offline system diagrams and incremental local semantic/keyword search with bounded results. |
 
