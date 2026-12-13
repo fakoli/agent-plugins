@@ -117,6 +117,11 @@ authorized work immediately after the initial board.
    immutable reference. Give reviewers only material allowed by their
    independence rules. Keep previous findings and verdicts out of blind
    stages, then reconcile the cumulative list before sign-off.
+   For ordinary State tasks, submit complete passing claim-bound proofs
+   and the full changed file list now. Verify release into `needs_review`.
+   For bundles follow the native checkpoint and submission sequence.
+   If submission itself accepts work, defer that mutation until all
+   acceptance gates pass and the user has authorized it.
 2. Run `anvil-review` on the branch or PR, reusing its case across rounds.
    Validate the latest completed case, reviewer, verifier, repository and
    full head. Require **Approve** with no unresolved blockers. Focused
@@ -127,11 +132,8 @@ authorized work immediately after the initial board.
    slots in parallel and queue the rest. Never delay earlier required CI
    or retrigger green checks just to align schedules. Require three explicit
    passes tied to the same frozen head. Authors cannot review their work.
-4. Submit only passing, complete claim-bound evidence and the actual diff's
-   full file list. Follow State's submission order where it requires earlier
-   submission for review. Ordinary submission releases the claim and leaves
-   the task in `needs_review`. Record verdicts, case reference and evidence
-   against the reviewed revision. Keep blocked tasks in review if needed.
+4. Record verdicts, case reference and evidence against the reviewed
+   revision. Leave the task in review if rework needs a decision.
 5. Hold approval on a blocker or changed inputs. Reopen or replace submitted
    work through State and establish fresh ownership before edits. Fix and
    retest. A new head requires fresh proof, Anvil Review, all three independent
@@ -142,13 +144,14 @@ authorized work immediately after the initial board.
 ## Deliver within authority
 
 For authorized PR delivery, watch CI and serialize merges. Enforce all
-repository and owner gates. Check hosted Codex Code Review configuration
-unless the owner explicitly makes it optional and the repository permits
-that. When required or enabled without such an exception,
-follow project request policy and record the configured bot's completed review link
-and SHA. Unknown required configuration or missing required results block
-merge and auto-merge. Track explicitly optional hosted lanes separately
-without waiting on them. Inspect all available comments, threads and late
+repository and owner gates. Check and record hosted Codex Code Review
+configuration, including unknown status. Only an explicit owner policy
+permitted by the repository makes that lane optional. Otherwise unknown
+configuration blocks merge and auto-merge. If enabled or required, follow
+project request policy and verify the configured bot's completed review
+on the exact SHA with a link. Missing required results block both merge
+paths. Report optional lanes without waiting for them.
+Inspect all available comments, threads and late
 findings. Resolve actionable findings, keep failed acceptance blocking and
 apply only authorized dispositions with strict evidence. Recheck the head,
 four approvals and every required check just before merging with a head-SHA
