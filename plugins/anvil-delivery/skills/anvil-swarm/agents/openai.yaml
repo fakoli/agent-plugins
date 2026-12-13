@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anvil Swarm"
+  short_description: "Coordinate parallel work on approved Anvil PRDs"
+  default_prompt: "Use $anvil-swarm to execute ready tasks in the selected Anvil PRDs and hand off verified changes for review."

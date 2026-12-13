@@ -1,8 +1,8 @@
 {
   "name": "anvil-delivery",
   "displayName": "Anvil Continuous Delivery",
-  "version": "0.1.0",
-  "description": "End-to-end Anvil PRD Q&A, planning, scoring, zero-conflict worktree execution, anvil-review plus 3-angle adversarial review, active CI watching, and strict PR closeout.",
+  "version": "0.2.0",
+  "description": "Plan and deliver Anvil PRDs or coordinate a swarm on existing tasks with isolated workers, independent review and gated PR delivery.",
   "author": {
     "name": "Fakoli",
     "url": "https://github.com/fakoli"
@@ -11,6 +11,6 @@
   "suggestedPrompts": [
     "Author and review a PRD in Anvil with interactive decision Q&A",
     "Plan, score, split complex tasks, and execute an approved Anvil PRD continuously through reviewed PRs",
-    "Run zero-conflict parallel worktree waves with anvil-review and 3-angle adversarial reviews"
+    "Preview an Anvil swarm for the selected PRDs and show which tasks can run in parallel."
   ]
 }

@@ -49,7 +49,7 @@
     {
       "name": "anvil-delivery",
       "source": "./plugins/anvil-delivery",
-      "description": "End-to-end Anvil PRD Q&A, planning, scoring, zero-conflict worktree execution, anvil-review plus 3-angle adversarial review, active CI watching, and strict PR closeout."
+      "description": "Plan and deliver Anvil PRDs or coordinate a swarm on existing tasks with isolated workers, independent review and gated PR delivery."
     },
     {
       "name": "product-docs-taste",

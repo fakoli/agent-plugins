@@ -52,6 +52,20 @@ class PluginCatalogTests(unittest.TestCase):
             for field in ("name", "version", "description"):
                 self.assertEqual(claude_manifest[field], codex_manifest[field], plugin)
 
+    def test_anvil_delivery_distributes_both_skills_across_hosts(self) -> None:
+        plugin = ROOT / "plugins" / "anvil-delivery"
+        manifests = [
+            json.loads((plugin / f".{host}-plugin" / "plugin.json").read_text(encoding="utf-8"))
+            for host in ("codex", "claude", "antigravity")
+        ]
+        for field in ("name", "version", "description"):
+            self.assertEqual(len({manifest[field] for manifest in manifests}), 1, field)
+
+        skill_root = (plugin / manifests[0]["skills"]).resolve()
+        self.assertEqual(skill_root, (plugin / "skills").resolve())
+        for skill in ("anvil-continuous-delivery", "anvil-swarm"):
+            self.assertTrue((skill_root / skill / "SKILL.md").is_file(), skill)
+
     def test_skills_have_complete_frontmatter_and_ui_prompts(self) -> None:
         catalog = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
         plugin_names = {entry["name"] for entry in catalog["plugins"] if entry["source"]["source"] == "local"}

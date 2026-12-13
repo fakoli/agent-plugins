@@ -10,6 +10,9 @@
 
 ### Added
 
+- Anvil Delivery 0.2.0 adds `$anvil-swarm` for read-only dispatch previews,
+  continuous scheduling across approved PRDs, independent verification and
+  optional PR delivery.
 - Anvil Delivery 0.1.0 adds `$anvil-continuous-delivery` for end-to-end Anvil
   PRD Q&A, planning/scoring/splitting, zero-conflict isolated-worktree waves,
   `anvil-review` plus 3-angle adversarial reviews, active CI watching, strict
