@@ -1,0 +1,4 @@
+interface:
+  display_name: "Instruction Manual"
+  short_description: "Write and verify step-by-step instructions with recovery checks"
+  default_prompt: "Use $instruction-manual to turn this workflow into a step-by-step guide and verify each checkpoint."

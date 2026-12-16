@@ -1,8 +1,8 @@
 {
   "name": "product-docs-taste",
   "displayName": "Product, Docs & CLI Taste",
-  "version": "0.1.0",
-  "description": "Portable design, documentation, and CLI UX taste standards: interactive init TUIs, flat onboarding, visual diagrams over ASCII art, spacious typography, readable API docs, and live viewport site checks.",
+  "version": "0.2.0",
+  "description": "Write and verify step-by-step instruction manuals with screenshots and recovery steps. Apply portable product, documentation, and CLI design standards.",
   "author": {
     "name": "Fakoli",
     "url": "https://github.com/fakoli"
@@ -10,7 +10,7 @@
   "repository": "https://github.com/fakoli/agent-plugins",
   "suggestedPrompts": [
     "Review this CLI onboarding flow and docs site against our product and docs taste standards",
-    "Rewrite this API and schema reference page for human readability",
+    "Write an instruction manual for this workflow and verify its checkpoints",
     "Audit this MkDocs documentation site at desktop and mobile viewports"
   ]
 }

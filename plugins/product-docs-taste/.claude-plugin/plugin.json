@@ -1,7 +1,7 @@
 {
   "name": "product-docs-taste",
-  "version": "0.1.0",
-  "description": "Portable design, documentation, and CLI UX taste standards: interactive init TUIs, flat onboarding, visual diagrams over ASCII art, spacious typography, readable API docs, and live viewport site checks.",
+  "version": "0.2.0",
+  "description": "Write and verify step-by-step instruction manuals with screenshots and recovery steps. Apply portable product, documentation, and CLI design standards.",
   "author": {
     "name": "Fakoli",
     "url": "https://github.com/fakoli"
