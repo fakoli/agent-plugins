@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fakoli App Design"
+  short_description: "Design and test responsive application interfaces"
+  default_prompt: "Use $fakoli-app-design to design a responsive library browser and verify the main workflow."

@@ -1,0 +1,10 @@
+{
+  "name": "fakoli-app-design",
+  "version": "0.1.0",
+  "description": "Design and verify responsive application layouts, controls, graphics and offline workflows.",
+  "author": {
+    "name": "Fakoli"
+  },
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT"
+}
