@@ -55,6 +55,11 @@
       "name": "product-docs-taste",
       "source": "./plugins/product-docs-taste",
       "description": "Write and verify step-by-step instruction manuals with screenshots and recovery steps. Apply portable product, documentation, and CLI design standards."
+    },
+    {
+      "name": "fakoli-app-design",
+      "source": "./plugins/fakoli-app-design",
+      "description": "Design and verify responsive application layouts, controls, graphics and offline workflows."
     }
   ]
 }
