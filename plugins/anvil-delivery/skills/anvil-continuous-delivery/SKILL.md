@@ -96,9 +96,9 @@ Use one serialized merge shepherd to prevent `main` races:
   - Right-size reasoning tiers (`high` for core implementation and security reviews, `medium` for verification/docs/CI/merge shepherd, `low` for stall monitors) so long multi-PR campaigns finish within budget.
 - **Post-Campaign Worktree & Temp Cleanup (PRD Closeout):**
   - Rust task worktrees accumulate multi-GB Cargo `target/` directories quickly. Once `active_claim_count == 0`, `0` open PRs exist, and all work is squash-merged on `origin/main`:
-    1. Confirm zero tracked edits (`git -C "$d" diff --quiet && git -C "$d" diff --cached --quiet`) before removing each completed worktree under `<repo>.anvil-rs-worktrees/*` with `git worktree remove --force "$d"`, remove the empty parent dir, and run `git worktree prune`.
-    2. Delete merged local `agent/*` branches (`git for-each-ref --format='%(refname:short)' refs/heads/agent/ | xargs -r git branch -D`).
-    3. Clean exact test/review temp patterns only (`find /tmp -maxdepth 1 -type d -name '.tmp*.anvil-rs-worktrees' -exec rm -rf -- {} +` and stale `/tmp/anvil-review-*` dirs) — never run broad `rm -rf /tmp/*anvil*`, which hits active `systemd-private-*anvil*` directories.
+    1. Confirm each completed worktree under `<repo>.anvil-rs-worktrees/*` is completely clean — including untracked files (`test -z "$(git -C "$d" status --porcelain)"`, which already ignores gitignored `target/` build output) — and has no unmerged commits before removing it with `git worktree remove "$d"` (avoid `--force`), removing the empty parent dir, and running `git worktree prune`.
+    2. Delete only local `agent/*` branches confirmed as merged into `origin/main` and owned by the completed campaign (e.g., match branch names from merged PRs or use `git branch -d <branch>` — never pipe all `refs/heads/agent/` refs into `git branch -D`).
+    3. Clean only stale temp directories owned by the current user and not in use by any active session or process (e.g., pass `-user "$(id -u)" -mmin +60` to `find /tmp -maxdepth 1 -type d -name '.tmp*.anvil-rs-worktrees'`, or remove only the exact temp/review directories created by this campaign) — never run broad `rm -rf /tmp/*anvil*`, which hits active `systemd-private-*anvil*` directories.
     4. Run `anvil-rs --cwd <repo> doctor --json` and confirm `ok: true` and `healthy: true`.
 - **Milestone Checkpoint:**
   - Verify `origin/main` push CI is green, `0` open PRs, and sibling PRDs untouched.

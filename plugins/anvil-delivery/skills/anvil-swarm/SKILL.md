@@ -129,13 +129,17 @@ Harness-neutral patterns from multi-PRD Rust swarm campaigns:
    local default reviewer (zero cloud quota burn) and burst overflow concurrent
    PR reviews onto enabled subscription harnesses with
    `--concurrency-preset parallel` (zero pay-per-token spend).
-3. **Speculative pipelining (`[ready-for-rebase]` + pre-merge review):** When an
+3. **Speculative pipelining (`[ready-for-rebase]` + early pre-review):** When an
    upstream PR already has `anvil-review` `Approve` and is only waiting on slow
-   multi-OS CI (e.g., 20–30 min Windows jobs), dispatch downstream workers on a
-   local branch off the frozen upstream SHA. Have them implement, verify, run
-   pre-merge `anvil-review` against `<upstream-sha>..HEAD`, and resolve all
-   findings locally before opening a PR. Once upstream merges, rebase cleanly
-   (`git rebase --onto origin/main <old-base>`) and open the PR immediately.
+   multi-OS CI (e.g., 20–30 min Windows jobs), authorized read-ahead work may
+   prepare a local draft branch off the frozen upstream SHA to surface defects
+   early — deferring dependent State claims and submissions until the upstream
+   PR merges, per step 1 above. Pre-merge `anvil-review` on
+   `<upstream-sha>..HEAD` is advisory history only. Once upstream merges,
+   rebase cleanly (`git rebase --onto origin/main <old-base>`), open the PR, and
+   run fresh verification proof, a fresh `anvil-review` against
+   `origin/main..HEAD`, all three independent approvals, and required CI on the
+   rebased head SHA per "Review the frozen candidate" step 5.
 4. **Direct commits only during active review fixups:** Do not force-push or
    rebase while `anvil-review` rounds are open. Pushing direct fixup commits
    preserves Round 2+ `direct` delta reviews (~1 min instead of full re-review).
@@ -156,10 +160,12 @@ Harness-neutral patterns from multi-PRD Rust swarm campaigns:
 7. **Bounded Rust concurrency & immediate worktree cleanup:** Cap concurrent
    heavy Rust builds to 2–3 workers to limit Cargo package-cache lock contention,
    and iterate with targeted `cargo test -p <crate>`. Right after each PR
-   merges (and at PRD closeout once `active_claim_count == 0`), verify zero
-   tracked edits, remove completed `<repo>.anvil-rs-worktrees/*` worktrees
-   (each accumulates multi-GB Cargo `target/` dirs), delete merged local
-   `agent/*` branches, and run `anvil-rs doctor --json`.
+   merges (and at PRD closeout once `active_claim_count == 0`), confirm each
+   completed `<repo>.anvil-rs-worktrees/*` worktree has a clean status including
+   untracked files (`test -z "$(git -C "$d" status --porcelain)"`) and no
+   unmerged commits, remove it with `git worktree remove "$d"`, delete only
+   campaign-owned branches confirmed merged into `origin/main`
+   (e.g., `git branch -d`), and run `anvil-rs doctor --json`.
 
 ## Review the frozen candidate
 
