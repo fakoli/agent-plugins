@@ -1,6 +1,6 @@
 {
   "name": "anvil-delivery",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Plan and deliver Anvil PRDs or coordinate a swarm on existing tasks with isolated workers, independent review and gated PR delivery.",
   "author": {
     "name": "Fakoli",

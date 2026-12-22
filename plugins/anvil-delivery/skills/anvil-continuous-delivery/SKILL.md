@@ -1,90 +1,105 @@
 ---
 name: anvil-continuous-delivery
 description: >-
-  Run the end-to-end continuous Anvil delivery loop across PRDs and PRs:
-  interactive PRD Q&A and review gates, planning/scoring/splitting, zero-conflict
-  isolated-worktree waves, PR creation, anvil-review plus 3-angle adversarial
-  review, active CI watching, serialized squash-merge and strict approval, and
-  milestone checkpoints. Use when asked to author or review a PRD or execute an
-  approved Anvil PRD continuously through reviewed PRs.
+  Run the end-to-end continuous Anvil State RS delivery loop across PRDs and
+  PRs: interactive PRD Q&A and review gates, planning and wave mapping,
+  zero-conflict isolated-worktree waves, PR creation, local-first anvil-review
+  plus 3-angle adversarial review, active CI watching, serialized squash-merge,
+  worktree/temp cleanup, and milestone checkpoints. Use when asked to author or
+  review a PRD or execute an approved Anvil PRD continuously through reviewed PRs.
 ---
 
 # Anvil Continuous Delivery Workflow
 
-Use this runbook to take an Anvil-managed project cleanly from PRD authoring through continuous, reviewed PR closeout without skipping human gates, conflict locks, or verification evidence.
+Use this runbook to take an Anvil-managed project cleanly from PRD authoring through continuous, reviewed PR closeout without skipping human gates, conflict locks, verification evidence, or workspace cleanup.
 
 ## 1. Native Resume and Pre-Flight
 
-1. Sync and inspect live repository and Anvil state before taking action:
+1. Sync and inspect live repository and Anvil state from the exact checkout (`anvil-rs` ignores `ANVIL_ROOT` — always `cd` into the repo or pass `--cwd <repo>`):
    ```bash
    git status --short --branch
    git pull --ff-only
-   anvil status --json
-   anvil prd list --json
+   anvil-rs --cwd <repo> status --json
+   anvil-rs --cwd <repo> prd list --json
    gh pr list --state open
    ```
 2. **GitHub CLI auth fallback:** If an ambient `GITHUB_TOKEN` environment variable shadows keyring `gh` authentication, prefix `gh` commands with `env -u GITHUB_TOKEN`.
 3. **Respect concurrent sessions:** Never touch another session's active claim, active worktree, or unrelated PRD unless explicitly asked.
-4. **Never assume in-repo `.anvil/`:** Let `anvil` resolve the active workspace path (default `~/.anvil/workspaces/<key>/.anvil`).
+4. **Never assume in-repo `.anvil-rs/`:** Let `anvil-rs` resolve the active workspace path (default `~/.anvil-rs/workspaces/<key>/.anvil-rs`). Never read, write, or lock legacy Python `~/.anvil` or `.anvil`.
 
 ## 2. Phase A — PRD Authoring, Q&A, and Review Gate
 
 *(Skip if the target PRD is already `approved` with `ready` tasks.)*
 
-1. Resolve the authoritative PRD filename via `anvil prd source-name --prd <PRD_ID> --json` and author or revise at `<state_path>/<relative_name>`. Keep public repository PRDs free of personal paths, private repository names, private hostnames, and secrets.
-2. Run `anvil prd parse --prd <PRD_ID>` and `anvil prd find-decisions --prd <PRD_ID> --json`.
-3. Walk every open `[NEEDS DECISION]` or `## Open Questions` item interactively with the user (using the harness Q&A tool if available, or concise multiple-choice questions with a recommended option first).
-4. Apply answers with `anvil prd resolve-decision --prd <PRD_ID> ...`, reconcile PRD prose so zero contradictions remain, and confirm `find-decisions` returns `0` open items.
-5. Run `anvil prd parse --prd <PRD_ID>`, `anvil prd assess --prd <PRD_ID> --json` (resolve until `0` errors and `0` warnings), and `anvil prd review --prd <PRD_ID>`.
-6. **Hard human gate:** Stop at `reviewed`. Never execute `anvil prd review --approve --prd <PRD_ID>` without explicit user authorization for that specific PRD.
+1. Author or revise the PRD Markdown file. Keep public repository PRDs free of personal paths, private repository names, private hostnames, tailnet addresses, and secrets.
+2. Run `anvil-rs --cwd <repo> prd parse --prd <PRD_ID>` and `anvil-rs --cwd <repo> prd show --prd <PRD_ID> --json`.
+3. Walk every open decision / `## Open Questions` item interactively with the user (using the harness Q&A tool if available, or concise multiple-choice questions with a recommended option first).
+4. Reconcile answers directly into the PRD prose so zero contradictions remain, and re-run `prd parse` and `prd show` to confirm `0` open decisions remain.
+5. **Hard human gate:** Never run `anvil-rs prd approve --prd <PRD_ID>` without explicit user authorization for that specific PRD.
 
-## 3. Phase B — Planning, Scoring, Splitting, and Wave Mapping
+## 3. Phase B — Planning and Wave Mapping
 
-*(Skip if tasks are already scored and `ready`.)*
+*(Skip if tasks are already planned and ready.)*
 
-1. Run `anvil plan --prd <PRD_ID> --no-llm` and `anvil score --prd <PRD_ID>`.
-2. If `expansion_queue` is non-empty or any task has `complexity > 2` or more than `4` likely files, split it cleanly into focused leaf tasks before promoting.
-3. Promote tasks with `anvil review tasks --prd <PRD_ID>`.
-4. Query `anvil list --prd <PRD_ID> --json` and partition unblocked tasks into **zero-conflict parallel waves** using `dependencies` and `conflict_groups`.
-   - **Never infer `--force`:** Respect Anvil conflict locks; serialize tasks that share files or conflict groups.
+1. Run `anvil-rs --cwd <repo> plan --prd <PRD_ID>`.
+2. Query `anvil-rs --cwd <repo> list --waves --prd <PRD_ID> --json` (or `list --prd <PRD_ID> --json`) and partition unblocked tasks into **zero-conflict parallel waves** using dependencies and file overlaps.
+   - Prefer stacked cohesive PR slices when `list --waves` recommends stacking rather than one PR per micro-task.
+   - **Never infer `--force`:** Respect Anvil conflict locks; serialize tasks that share files or crates.
 
 ## 4. Phase C — Continuous Wave Execution and PR Closeout Loop
 
 Repeat wave-by-wave until the target PRD reaches `100%` done:
 
 ### Step 1: Claim and Isolated Worktree
-1. Run `anvil claim <PRD:TASK>` and read both `anvil packet <PRD:TASK>` and the PRD.
-2. Create an isolated git worktree off fresh `origin/main` (`git worktree add -b feat/<tag> <wt-path> origin/main`). Never edit the primary `main` checkout directly.
+1. Run `anvil-rs --cwd <repo> claim <PRD:TASK>` and read both `anvil-rs --cwd <repo> packet <PRD:TASK>` and the PRD.
+2. Work only in the assigned isolated worktree off fresh `origin/main` (or `git worktree add -b feat/<tag> <wt-path> origin/main`). Never edit the primary `main` checkout directly.
 
-### Step 2: TDD, Literal Verification, and PR Creation
-1. Implement with TDD and run the work packet's **exact literal verification commands** (so Anvil's strict evidence gate captures every required proof) plus repository formatting, lint, and full test gates.
-2. Push the branch and open a PR (`gh pr create ...`).
-3. Submit evidence with `anvil submit <PRD:TASK> --commands ... --files-changed ...` and confirm `evidence_gate.passed == true`, `outside_scope_count == 0`, and `changed_not_reported_count == 0`.
+### Step 2: TDD, Clean-Copy Pre-Check, Commit, and PR Creation
+1. Implement with TDD and run the work packet's exact literal verification commands locally (or via `anvil-rs --cwd <repo> submit <PRD:TASK> --check-only`) until green. Verify clean-copy tests do not rely on untracked files or pre-built binaries.
+2. Check the diff for `localhost`, personal paths, private hostnames/repos, hardcoded crate counts, and uncommitted generated build artifacts (e.g., `dist/` rebuilds when frontend or contract files changed).
+3. **Commit all changes first**, push the branch, and open a PR (`gh pr create ...`).
+4. Run `anvil-rs --cwd <repo> submit <PRD:TASK>` (using `--wait`, `--fresh`, or `--add-check` as needed) — committing and pre-checking first prevents `uncommitted_changes` refusals and 3-strike `blocked` auto-gates.
 
 ### Step 3: Adversarial Review Gate (`anvil-review` + 3 Angles)
 Authors are never independent reviewers. Every PR requires:
-1. **`anvil-review`** against the PR diff or branch (using direct CLI or in-session host delegation per the `anvil-review` skill).
-2. **Three distinct independent review angles** recorded on the PR:
+1. **`anvil-review`** against the PR branch with `*_API_KEY` env vars stripped, honoring `~/.config/anvil-review/config.toml` (do **not** pass `--no-user-config` and do **not** bypass `disabled_harnesses`):
+   ```bash
+   env -u ANTHROPIC_API_KEY -u OPENAI_API_KEY -u OPENROUTER_API_KEY -u GEMINI_API_KEY \
+     anvil-review run \
+     --repo <worktree> --base origin/main --head HEAD \
+     --tier <auto|light|standard|deep> \
+     --out <case-dir> --json
+   ```
+   - Let operator defaults drive primary, independent adjudicator, `fallback_harness`, and `disabled_harnesses` (check `anvil-review harnesses --json` for `"disabled": true`).
+   - Always reuse the same `--out` directory without `--fresh` and push **direct commits (no force-push)** across Round 2+ deltas.
+   - Only when multiple PRs queue simultaneously behind single-GPU local serialization, burst overflow concurrent PR reviews onto enabled subscription harnesses with `--concurrency-preset parallel` (never bypass `disabled_harnesses`).
+2. **Three distinct independent review angles** recorded on the PR for whole-task acceptance:
    - **Angle 1 (`verifier`):** Build, lint, full tests, live CLI/E2E/container checks, policy guards, and public-safe hygiene.
    - **Angle 2 (`rev-security`):** Auth, injection/SSRF/CSRF, symlink/TOCTOU/lock safety, concurrency, crash recovery, and secret hygiene.
    - **Angle 3 (`rev-design`):** PRD/API contract fidelity, schema/replay parity, architecture cleanliness, and acceptance criteria coverage.
-3. Any blocking finding (`MUST FIX` or `Request Changes`) fails the gate: fix in the worktree, push, re-verify, and obtain explicit `PASS` or `Approve` from all blocking reviewers before merge.
+3. Any blocking finding (`MUST FIX` or `Request Changes`) fails the gate: fix in the worktree with a direct commit, push, re-verify, and obtain fresh `Approve` / `PASS` on the new head SHA before merge.
 
 ### Step 4: Active CI Watch, Serialized Merge, and Strict Closeout
 Use one serialized merge shepherd to prevent `main` races:
-1. Actively watch CI with `gh run watch <run_id> --exit-status` instead of parking passively on an in-progress run. If an unrelated CI runner timing flake occurs, rerun `--failed` without weakening SLO thresholds.
-2. Once **3/3 review `PASS` + clean `anvil-review` + all CI jobs GREEN**:
+1. Actively watch CI with `gh run watch <run_id> --exit-status` (or `gh pr checks <N> --watch`) instead of parking passively. If an unrelated CI runner timing flake occurs, rerun `--failed` without weakening thresholds.
+2. Once **clean `anvil-review` (`Approve`) + 3/3 review `PASS` + all required CI jobs GREEN**:
    - Squash-merge: `gh pr merge <N> --squash --delete-branch`
-   - Fast-forward primary checkout (`git pull --ff-only`), remove the temporary worktree (`git worktree remove <wt-path>`), and verify clean post-merge checks.
-   - Close the task with strict Anvil approval (`anvil apply <PRD:TASK> --approve` citing PR #, commit SHA, and all reviewer verdicts — only when the user explicitly authorized autonomous execution of this PRD).
+   - Fast-forward primary checkout (`git pull --ff-only origin main`), remove the temporary worktree (`git worktree remove <wt-path>`), and verify post-merge state.
+   - Close the task with `anvil-rs --cwd <repo> apply <PRD:TASK>` citing PR #, commit SHA, and reviewer verdicts (when authorized for autonomous execution of this PRD).
 3. Immediately dispatch the next unblocked zero-conflict wave.
 
-## 5. Operational Guardrails
+## 5. Operational Guardrails and Cleanup
 
 - **Hermetic Container Safety:** Never mount host `$HOME`, `~/.anvil`, `~/.anvil-rs`, or live repository checkouts into Docker or Podman test/acceptance containers. Always run `--rm`, non-root, container-local ephemeral state, and verify `0` lingering containers afterward.
 - **Multi-Agent Model and Quota Discipline (when orchestrating parallel workers):**
   - Verify real provider availability before dispatching waves; if a provider returns `429` despite nominal quota display, keep workers on the healthy provider and instruct them not to self-switch back.
   - Right-size reasoning tiers (`high` for core implementation and security reviews, `medium` for verification/docs/CI/merge shepherd, `low` for stall monitors) so long multi-PR campaigns finish within budget.
-- **PRD Closeout and Milestone Checkpoint:**
-  - When the target PRD reaches `100%` done, verify `origin/main` push CI is 100% green, `0` open PRs, `0` lingering worktrees or containers, and sibling PRDs untouched.
-  - If a persistent memory/checkpoint tool is configured (such as Hindsight), retain a concise milestone summary (final commit SHA, PR range, CI run ID, and remaining open PRDs), then stop cleanly with a structured report.
+- **Post-Campaign Worktree & Temp Cleanup (PRD Closeout):**
+  - Rust task worktrees accumulate multi-GB Cargo `target/` directories quickly. Once `active_claim_count == 0`, `0` open PRs exist, and all work is squash-merged on `origin/main`:
+    1. Confirm zero tracked edits (`git -C "$d" diff --quiet && git -C "$d" diff --cached --quiet`) before removing each completed worktree under `<repo>.anvil-rs-worktrees/*` with `git worktree remove --force "$d"`, remove the empty parent dir, and run `git worktree prune`.
+    2. Delete merged local `agent/*` branches (`git for-each-ref --format='%(refname:short)' refs/heads/agent/ | xargs -r git branch -D`).
+    3. Clean exact test/review temp patterns only (`find /tmp -maxdepth 1 -type d -name '.tmp*.anvil-rs-worktrees' -exec rm -rf -- {} +` and stale `/tmp/anvil-review-*` dirs) — never run broad `rm -rf /tmp/*anvil*`, which hits active `systemd-private-*anvil*` directories.
+    4. Run `anvil-rs --cwd <repo> doctor --json` and confirm `ok: true` and `healthy: true`.
+- **Milestone Checkpoint:**
+  - Verify `origin/main` push CI is green, `0` open PRs, and sibling PRDs untouched.
+  - If a persistent memory tool is configured (such as Hindsight), retain a concise milestone summary (final commit SHA, PR range, CI run ID, and remaining open PRDs), then stop with a structured report.

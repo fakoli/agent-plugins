@@ -36,10 +36,11 @@ within the available tools. Never simulate independent agents or verdicts.
 
 ## Build the initial board
 
-Read `anvil status --json`, `anvil list --prd ID --json` per selection,
-`anvil graph` and `anvil conflicts` or their equivalents. Inspect active claims
+Read `anvil-rs --cwd <repo> status --json`, `anvil-rs --cwd <repo> list --waves --prd ID --json`
+per selection (always pass `--cwd <repo>` or `cd <repo>`; `anvil-rs` ignores `ANVIL_ROOT`).
+Inspect active claims
 across the project, worktrees, bundles and pending reviews. For resumed work
-check `anvil packet TASK_ID --attempt --format json` and reconcile the actor,
+check `anvil-rs --cwd <repo> packet TASK_ID --json` and reconcile the actor,
 claim, generation and current writers before continuing. If history exceeds
 a limit, try supported scoped reads. Mark missing facts unknown and hold
 only work whose ownership or readiness cannot be established.
@@ -108,6 +109,57 @@ authorized work immediately after the initial board.
   State verifies matching revision, tree, command, working directory,
   environment, toolchain, setup and ownership with attribution to each
   task. Otherwise run each command per task. Never copy a pass by hand.
+
+## Speed, Quota & Reliability Playbook
+
+Harness-neutral patterns from multi-PRD Rust swarm campaigns:
+
+1. **Execute small, land in stacked cohesive slices:** Keep each claimed task small
+   (high pass rate, low token burn) while combining cohesive dependent tasks
+   into one PR via `anvil-rs list --waves` so review and multi-OS CI overhead
+   is paid once per slice rather than once per micro-task.
+2. **Local-first `anvil-review` via operator defaults + enabled-harness overflow:**
+   Run `anvil-review run` with `*_API_KEY` stripped and **without**
+   `--no-user-config` so `~/.config/anvil-review/config.toml` governs the
+   operator's primary reviewer, independent adjudicator, `fallback_harness`,
+   and `disabled_harnesses`. Never bypass `disabled_harnesses` (check
+   `anvil-review harnesses --json` for `"disabled": true`). Tier depth
+   (`light`/`standard`/`deep`) by risk. When multiple PRs queue simultaneously
+   and single-GPU local serialization bottlenecks the swarm, keep one PR on the
+   local default reviewer (zero cloud quota burn) and burst overflow concurrent
+   PR reviews onto enabled subscription harnesses with
+   `--concurrency-preset parallel` (zero pay-per-token spend).
+3. **Speculative pipelining (`[ready-for-rebase]` + pre-merge review):** When an
+   upstream PR already has `anvil-review` `Approve` and is only waiting on slow
+   multi-OS CI (e.g., 20–30 min Windows jobs), dispatch downstream workers on a
+   local branch off the frozen upstream SHA. Have them implement, verify, run
+   pre-merge `anvil-review` against `<upstream-sha>..HEAD`, and resolve all
+   findings locally before opening a PR. Once upstream merges, rebase cleanly
+   (`git rebase --onto origin/main <old-base>`) and open the PR immediately.
+4. **Direct commits only during active review fixups:** Do not force-push or
+   rebase while `anvil-review` rounds are open. Pushing direct fixup commits
+   preserves Round 2+ `direct` delta reviews (~1 min instead of full re-review).
+5. **Fix systemic CI flakes first:** Schedule reliability/flake-fix tasks in
+   Wave 1 and fold newly discovered root-cause flake fixes into in-flight PRs
+   instead of repeatedly rerunning flaky multi-OS jobs.
+6. **Worker pre-submit & hygiene checklist (put in every brief):**
+   - Always use `--prd <ID>` (never positional PRD arguments) and `--cwd <repo>`
+     (never `ANVIL_ROOT`).
+   - Run checks locally or with `anvil-rs submit --check-only` until green
+     **and commit all changes** before running `anvil-rs submit` — avoids both
+     `uncommitted_changes` refusals and the 3-strike `blocked` auto-gate.
+   - Ensure tests pass in a clean copy (no reliance on untracked files or
+     pre-built `target/debug/` binaries).
+   - Before opening a PR, check the diff for `localhost`, personal paths,
+     private hostnames/repos, hardcoded workspace crate counts, and uncommitted
+     generated build artifacts (e.g., `dist/` rebuilds).
+7. **Bounded Rust concurrency & immediate worktree cleanup:** Cap concurrent
+   heavy Rust builds to 2–3 workers to limit Cargo package-cache lock contention,
+   and iterate with targeted `cargo test -p <crate>`. Right after each PR
+   merges (and at PRD closeout once `active_claim_count == 0`), verify zero
+   tracked edits, remove completed `<repo>.anvil-rs-worktrees/*` worktrees
+   (each accumulates multi-GB Cargo `target/` dirs), delete merged local
+   `agent/*` branches, and run `anvil-rs doctor --json`.
 
 ## Review the frozen candidate
 
