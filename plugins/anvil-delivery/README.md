@@ -55,9 +55,10 @@ intermediate task approvals and serialized merges after all gates pass.
 Keep final project validation with me.
 ```
 
-## Planned migration to Anvil-RS
+## Anvil State RS targeting
 
-The Anvil Delivery plugin is the temporary home of `anvil-swarm`. We plan to
-move swarm coordination into **Anvil-RS**, the Rust implementation of Anvil.
-Until then, this skill uses the current Anvil State interfaces. At migration,
-preserve the invocation and existing claim, evidence and approval rules.
+Both skills target **Anvil State RS** (`anvil-rs`) using `--cwd <repo>`,
+`--prd <ID>`, and `anvil-rs list --waves` while preserving existing claim,
+evidence, and approval rules. See the skill files for operator-neutral
+`anvil-review` defaults, speculative pipelining, and post-campaign worktree
+cleanup.

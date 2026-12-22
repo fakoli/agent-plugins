@@ -4,6 +4,13 @@
 
 ### Changed
 
+- Anvil Delivery 0.2.2 updates `$anvil-swarm` and `$anvil-continuous-delivery`
+  for `anvil-rs` (`--cwd`, `--prd`, `list --waves`), adds the speed, quota, and
+  reliability playbook (stacked slices, operator-neutral local-first
+  `anvil-review` with enabled-harness overflow, speculative pipelining, direct
+  delta commits, worker pre-submit hygiene, bounded Cargo concurrency), and adds
+  safe post-campaign worktree and temp cleanup.
+
 - Anvil Delivery 0.2.1 schedules independent swarm reviews on stable commits,
   queues specialists within host capacity and records timing and rework for
   comparison across deliveries.
