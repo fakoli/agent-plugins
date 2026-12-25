@@ -60,6 +60,11 @@
       "name": "fakoli-app-design",
       "source": "./plugins/fakoli-app-design",
       "description": "Design and verify responsive application layouts, controls, graphics and offline workflows."
+    },
+    {
+      "name": "swarm-ops",
+      "source": "./plugins/swarm-ops",
+      "description": "Token-efficient, high-throughput operational playbook for multi-agent swarms: role-tiered models, fail-fast review gates, file-by-reference boards, and warm worktree build caches."
     }
   ]
 }

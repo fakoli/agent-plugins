@@ -1,0 +1,40 @@
+{
+  "name": "swarm-ops",
+  "version": "0.1.0",
+  "description": "Token-efficient, high-throughput operational playbook for multi-agent swarms: role-tiered models, fail-fast review gates, file-by-reference boards, and warm worktree build caches.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "homepage": "https://github.com/fakoli/agent-plugins",
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "swarm",
+    "multi-agent",
+    "worktrees",
+    "code-review",
+    "performance",
+    "antigravity",
+    "codex",
+    "claude-code"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Swarm Ops",
+    "shortDescription": "Run fast, token-efficient multi-agent swarms across worktrees.",
+    "longDescription": "Operational playbook for multi-agent swarms covering role-based model tiering, cross-PRD collision mapping, 2–3:1 reviewer-to-adjudicator sizing, fail-fast non-duplicative review gating, file-by-reference board hygiene, and shared worktree build caches.",
+    "developerName": "Fakoli",
+    "category": "Productivity",
+    "capabilities": [
+      "Analysis",
+      "Planning",
+      "Coordination"
+    ],
+    "defaultPrompt": [
+      "Use $swarm-ops to size this multi-agent swarm with role-tiered models and parallel review lanes.",
+      "Use $swarm-ops to audit this running swarm for token waste, review queues, and cold builds.",
+      "Use $swarm-ops to map cross-PRD file overlaps and configure reusable worktree build caches."
+    ]
+  }
+}

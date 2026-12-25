@@ -21,6 +21,12 @@
 
 ### Added
 
+- Swarm Ops 0.1.0 adds `$swarm-ops` for token-efficient, high-throughput
+  multi-agent swarm execution across Antigravity, Codex, and Claude Code
+  (role-based model tiering, cross-PRD file collision checks, 2–3:1 reviewer
+  sizing, fail-fast non-duplicative review gating, file-by-reference board
+  discipline, and reusable worktree build caches).
+
 - Anvil Delivery 0.2.0 adds `$anvil-swarm` for read-only dispatch previews,
   continuous scheduling across approved PRDs, independent verification and
   optional PR delivery.

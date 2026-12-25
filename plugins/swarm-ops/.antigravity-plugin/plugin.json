@@ -1,0 +1,16 @@
+{
+  "name": "swarm-ops",
+  "displayName": "Swarm Ops",
+  "version": "0.1.0",
+  "description": "Token-efficient, high-throughput operational playbook for multi-agent swarms: role-tiered models, fail-fast review gates, file-by-reference boards, and warm worktree build caches.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "suggestedPrompts": [
+    "Size a multi-agent swarm with role-tiered models and parallel review lanes",
+    "Audit an active swarm for token waste, review bottlenecks, and cold worktree builds",
+    "Set up reusable per-slot build caches and file-by-reference board discipline"
+  ]
+}
