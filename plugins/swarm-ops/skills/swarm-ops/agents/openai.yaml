@@ -1,0 +1,4 @@
+interface:
+  display_name: "Swarm Operations"
+  short_description: "Run fast, token-efficient multi-agent swarms."
+  default_prompt: "Use $swarm-ops to size this multi-agent swarm, assign role-tiered models, prevent file collisions, and configure reusable worktree build caches."

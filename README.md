@@ -28,6 +28,7 @@ codex plugin add session-improvement-loop@fakoli-agent-plugins
 | [`anvil-delivery`](plugins/anvil-delivery/README.md) | Plan and deliver Anvil PRDs or use `$anvil-swarm` to coordinate workers and independent reviews across existing tasks. |
 | [`product-docs-taste`](plugins/product-docs-taste/README.md) | Apply reusable product, docs, and CLI UX standards: interactive init TUIs, flat onboarding, visual diagrams, spacious typography, readable API references, and live MkDocs viewport checks. |
 | [`fakoli-app-design`](plugins/fakoli-app-design/skills/fakoli-app-design/SKILL.md) | Design and verify responsive application layouts, controls, graphics and offline workflows. |
+| [`swarm-ops`](plugins/swarm-ops/README.md) | Run fast, token-efficient multi-agent swarms with role-tiered models, fail-fast review gating, file-by-reference board hygiene, and reusable worktree build caches. |
 | `repo-graph` | Build offline system diagrams and incremental local semantic/keyword search with bounded results. |
 
 Install any catalog entry with

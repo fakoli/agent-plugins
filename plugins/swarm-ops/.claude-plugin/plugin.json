@@ -1,0 +1,22 @@
+{
+  "name": "swarm-ops",
+  "version": "0.1.0",
+  "description": "Token-efficient, high-throughput operational playbook for multi-agent swarms: role-tiered models, fail-fast review gates, file-by-reference boards, and warm worktree build caches.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "homepage": "https://github.com/fakoli/agent-plugins",
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "swarm",
+    "multi-agent",
+    "worktrees",
+    "code-review",
+    "performance",
+    "antigravity",
+    "codex",
+    "claude-code"
+  ]
+}

@@ -124,6 +124,24 @@ class PluginCatalogTests(unittest.TestCase):
         self.assertIn("failure rather than treating cached remote state as current", workspace)
         self.assertIn("Do not reset, checkout,", workspace)
 
+    def test_swarm_ops_distributes_across_all_hosts(self) -> None:
+        plugin = ROOT / "plugins" / "swarm-ops"
+        manifests = [
+            json.loads((plugin / f".{host}-plugin" / "plugin.json").read_text(encoding="utf-8"))
+            for host in ("codex", "claude", "antigravity")
+        ]
+        for field in ("name", "version", "description"):
+            self.assertEqual(len({manifest[field] for manifest in manifests}), 1, field)
+
+        skill_root = (plugin / manifests[0]["skills"]).resolve()
+        self.assertEqual(skill_root, (plugin / "skills").resolve())
+        skill_path = skill_root / "swarm-ops" / "SKILL.md"
+        self.assertTrue(skill_path.is_file())
+        skill_text = skill_path.read_text(encoding="utf-8")
+        self.assertIn("Tier Worker Models by Role", skill_text)
+        self.assertIn("Fail-Fast, Non-Duplicative Review Gating", skill_text)
+        self.assertIn("File-by-Reference Board Discipline", skill_text)
+
 
 if __name__ == "__main__":
     unittest.main()
