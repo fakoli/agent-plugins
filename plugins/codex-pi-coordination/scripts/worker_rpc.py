@@ -9,8 +9,8 @@ import socket
 import time
 from uuid import uuid4
 
-from coordinate import digest, read_json, refuse_path_links, rpc_data, snapshot
-from worker_runtime import launch
+from coordinate import digest, read_json, rpc_data, snapshot
+from worker_runtime import launch, worker_workspace
 
 
 def encode(record):
@@ -49,10 +49,7 @@ def validate_state(data, profile, session_id=None):
 
 
 def workspace_hashes(directory, profile):
-    workspace = directory / profile["scope"]
-    refuse_path_links(workspace)
-    if workspace.parent != directory or not workspace.name.startswith("work-") or not workspace.is_dir():
-        raise ValueError("Expected a private worker workspace")
+    workspace = worker_workspace(directory, profile)
     files = snapshot(workspace)
     if set(files) - set(profile["context"]) - set(profile["writable_paths"]):
         raise ValueError("Undeclared file in worker workspace")
@@ -153,6 +150,7 @@ class Worker:
                 "busy",
                 idle_until=None,
                 result=None,
+                stop_reason=None,
                 previous_results=[],
                 question=None,
                 requests=[],
@@ -207,6 +205,8 @@ class Worker:
                 self.state["changed_files"] = sorted(name for name in self.profile["writable_paths"]
                                                      if self.before.get(name) != after.get(name))
                 self.before = after
+                if self.state["stop_reason"] == "length":
+                    raise RuntimeError("Pi reached its output limit before a complete handoff")
                 if self.pending or not self.state["result"] or not self.state["requests"]:
                     raise RuntimeError("Incomplete Pi handoff")
                 if not self.state["keep_for_followup"]:
@@ -253,7 +253,8 @@ class Worker:
             if self.state["result"]:
                 self.state["previous_results"].append(self.state["result"])
             self.state["result"] = None
-            if message.get("stopReason") == "stop":
+            self.state["stop_reason"] = message.get("stopReason")
+            if self.state["stop_reason"] == "stop":
                 self.state["result"] = "\n".join(
                     item["text"] for item in message["content"] if item["type"] == "text"
                 ).strip()
@@ -274,10 +275,11 @@ class Worker:
                 try:
                     item, writer = await asyncio.wait_for(self.inbox.get(), timeout)
                 except TimeoutError:
-                    return "idle_timeout" if self.state["status"] == "idle" else "unclaimed"
+                    reason = "idle_timeout" if self.state["status"] == "idle" else "unclaimed"
+                    break
                 reason = self.control(item, writer) if writer else self.event(item)
                 if reason:
-                    return reason
+                    break
         finally:
             self.record("closing", idle_until=None, keep_for_followup=False)
             if self.process:
@@ -289,8 +291,9 @@ class Worker:
                     await self.process.wait()
                 if relay:
                     await relay
-                if self.process.returncode:
-                    raise RuntimeError(f"Pi exited with status {self.process.returncode}")
+        if self.process.returncode:
+            raise RuntimeError(f"Pi exited with status {self.process.returncode}")
+        return reason
 
 
 async def supervise(directory, listener_fd, owner_fd):

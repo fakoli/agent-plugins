@@ -72,3 +72,14 @@ test("session header and exact HTTP receipt notifications", (t) => {
   s.handlers.after_provider_response({ status: 500, headers: {} }, { ui });
   assert.deepEqual(s.notes, [["HTTP 204 req-9", "info"], ["HTTP 500 no-request-id", "info"]]);
 });
+
+test("allows in-scope write, edit, and read with normalized absolute paths", (t) => {
+  const extension = load(t, { ...profile, tools: ["read", "edit", "write"] });
+  t.mock.method(fs, "lstatSync", () => ({ isSymbolicLink: () => false }));
+  for (const toolName of ["write", "edit", "read"]) {
+    const path = toolName === "read" ? "spec.md" : "tests/worker.test.mjs";
+    const input = { path };
+    assert.equal(extension.handlers.tool_call({ toolName, input }), undefined);
+    assert.equal(input.path, `/work/${path}`);
+  }
+});

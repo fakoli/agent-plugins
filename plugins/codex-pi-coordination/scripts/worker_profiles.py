@@ -16,7 +16,7 @@ from coordinate import (
     relative_file,
     write_private_control,
 )
-from worker_runtime import capabilities
+from worker_runtime import TOOLS, capabilities, check_scope, checked_tools
 
 # The first approved model is the default. Always honor an explicit choice.
 PRESETS = {
@@ -25,7 +25,6 @@ PRESETS = {
     "tester": ("validation", "Write focused checks for the requested behavior and report coverage gaps.", "low", 65536),
     "researcher": ("research", "Compare the supplied evidence and separate findings from open questions.", "medium", 262144),
 }
-TOOLS = {"ask_codex", "read", "edit", "write"}
 
 
 def worker_name(name):
@@ -74,11 +73,8 @@ def selections(args, profile, catalog):
     tools = profile["tools"]
     if isinstance(tools, str):
         tools = [] if tools == "none" else tools.split(",")
-        if len(set(tools)) != len(tools) or set(tools) - TOOLS:
-            raise ValueError("Select distinct read,edit,write,ask_codex tools or none")
-        profile["tools"] = sorted(tools)
-    if profile["kind"] in {"review", "research"} and set(tools or []) & {"write", "edit"}:
-        raise ValueError("Review and research workers are read-only")
+    if tools is not None:
+        profile["tools"] = checked_tools(tools, profile["kind"])
     return profile
 
 
@@ -176,15 +172,12 @@ def bind(root, project, args):
     context, writes = scope_files(args.context), scope_files(args.write)
     if profile["tools"] is None:
         profile["tools"] = sorted(TOOLS if writes else {"read", "ask_codex"})
-    tools = set(profile["tools"])
-    if context and "read" not in tools:
-        raise ValueError("Reading staged context requires read")
-    if bool(writes) != bool(tools & {"edit", "write"}) or writes and profile["kind"] in {"review", "research"}:
-        raise ValueError("Editing requires an implementation or validation role, write tools and exact writable paths")
+    profile.update(context=context, writable_paths=writes)
+    check_scope(profile)
     if args.revision and not context:
         raise ValueError("A revision requires context files")
     commit, files = context_files(project, context, writes, args.revision)
-    profile.update(project=str(project), context=context, writable_paths=writes, commit=commit,
+    profile.update(project=str(project), commit=commit,
                    source_hashes={name: digest(data) for name, data in files.items()})
     folder.mkdir(exist_ok=True)
     with (folder / "admission").open("a") as admission, (folder / "owner").open("a") as owner:

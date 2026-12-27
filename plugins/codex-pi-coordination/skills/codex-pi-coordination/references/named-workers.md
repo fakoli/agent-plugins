@@ -19,7 +19,7 @@ pi-workers run reviewer "Review the parser's handling of empty fields."
 For a name already bound here, use `show NAME` to check its role, commit,
 permissions, workspace, state and session ID. A matching `bind` keeps previous
 work. To update inputs or permissions, finish or close the worker, then use
-`bind --fresh NAME` with the complete new scope. The previous directory stays
+`bind NAME --fresh` with the complete new scope. The previous directory stays
 on disk. Always inspect pending edits before switching.
 
 ## Match the assignment

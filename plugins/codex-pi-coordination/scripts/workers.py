@@ -13,13 +13,13 @@ import time
 from pathlib import Path
 
 sys.dont_write_bytecode = True
+PROGRAM = Path(__file__).resolve()
+sys.path.insert(0, str(PROGRAM.parent))
 
 from coordinate import KINDS, THINKING_LEVELS, digest, read_json, refuse_path_links
 from worker_profiles import bind, claim, define, directory_for, project_root, roles
 from worker_rpc import encode, supervise, write_status
 from worker_runtime import capabilities, configure
-
-PROGRAM = Path(__file__).resolve()
 
 
 def snapshot(folder):
@@ -112,17 +112,16 @@ async def dispatch(args):
         targets = args.assignments[::2]
         if len(args.assignments) % 2 or len(set(targets)) != len(targets):
             raise ValueError("Supply distinct NAME MESSAGE pairs")
+        assignments = []
         for name, text in zip(targets, args.assignments[1::2]):
-            if not (directory_for(name) / "profile.json").is_file():
+            profile = directory_for(name) / "profile.json"
+            if not profile.is_file():
                 raise ValueError(f"Unknown worker {name}")
             if not text.strip() or len(text) > 65536:
                 raise ValueError("Expected a nonempty assignment up to 65536 characters")
-        jobs = [
-            asyncio.to_thread(request, name, {"action": "run", "message": text, "more": args.more,
-                                            "scope": read_json(directory_for(name) / "profile.json")["scope"]})
-            for name, text in zip(targets, args.assignments[1::2])
-        ]
-        return await asyncio.gather(*jobs)
+            assignments.append((name, {"action": "run", "message": text, "more": args.more,
+                                       "scope": read_json(profile)["scope"]}))
+        return await asyncio.gather(*(asyncio.to_thread(request, name, data) for name, data in assignments))
     command = {"action": args.action, "message": getattr(args, "message", ""), "id": getattr(args, "id", None)}
     return [await asyncio.to_thread(request, args.name, command)]
 

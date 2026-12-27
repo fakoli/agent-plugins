@@ -4,6 +4,7 @@ import asyncio
 import contextlib
 import fcntl
 import json
+import socket
 import subprocess
 import sys
 import tempfile
@@ -171,6 +172,38 @@ class Projects(unittest.TestCase):
         self.assertEqual((work / "code.py").read_text(), "worker change")
         self.assertFalse((self.projects[0] / "code.py").exists())
 
+    def test_saved_tools_are_checked_before_binding_and_launch(self):
+        role = self.cli("define", "inspector", "Check syntax", "--kind", "review", "--tools", "read")
+        saved = self.root / "roles/inspector.json"
+        for tools in (["bash"], ["read", "read"], [{}], ["write"], {"read": True}):
+            with self.subTest(tools=tools):
+                saved.write_text(json.dumps(dict(role, tools=tools)))
+                self.cli("bind", "inspector", "--fresh", refuse=True)
+        saved.write_text(json.dumps(dict(role, tools=["read", "ask_codex"])))
+        row = self.cli("bind", "inspector")
+        self.assertEqual(row["tools"], ["ask_codex", "read"])
+        binding = Path(row["workspace"]).parent / "profile.json"
+        binding.write_text(json.dumps(dict(json.loads(binding.read_text()), tools=["bash"])))
+        with mock.patch.object(worker_runtime.asyncio, "create_subprocess_exec") as spawn:
+            with self.assertRaisesRegex(ValueError, "tools"):
+                asyncio.run(worker_runtime.launch(binding.parent, json.loads(binding.read_text())))
+            spawn.assert_not_called()
+
+    def test_invalid_runtime_reports_a_configuration_error(self):
+        runtime = self.root / "runtime.json"
+        original = json.loads(runtime.read_text())
+        for invalid in ({}, dict(original, models_file=[]), dict(original, allowed_models=[])):
+            runtime.write_text(json.dumps(invalid))
+            self.cli("capabilities", refuse=True)
+
+    def test_symlinked_command_with_python_safe_path(self):
+        command = self.root / "pi-workers"
+        command.symlink_to(SCRIPTS / "workers.py")
+        raw = subprocess.check_output(
+            [sys.executable, "-I", command, "--root", self.root, "roles"], cwd=self.projects[0]
+        )
+        self.assertIn("reviewer", json.loads(raw))
+
     def test_scope_and_runtime_errors(self):
         for flags in (
             ["--context", "link.py"],
@@ -274,15 +307,54 @@ class Handshake(unittest.IsolatedAsyncioTestCase):
                 await worker.start()
             self.assertNotIn("prompt", sent)
 
+    async def test_shutdown_preserves_original_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for startup_error in (RuntimeError("Pi tool mismatch"), None):
+                worker = worker_rpc.Worker(Path(directory), PROFILE)
+                worker.process = SimpleNamespace(stdin=mock.Mock(), wait=mock.AsyncMock(), returncode=1)
+                worker.start = mock.AsyncMock(side_effect=startup_error)
+                worker.relay = mock.AsyncMock()
+                worker.inbox.put_nowait(({"type": "done"}, None))
+                worker.event = mock.Mock(return_value="complete")
+                expected = "Pi tool mismatch" if startup_error else "Pi exited with status 1"
+                with self.assertRaisesRegex(RuntimeError, expected):
+                    await worker.serve()
+                worker.process.wait.assert_awaited_once()
+
+    async def test_controller_publishes_terminal_state_before_unlock(self):
+        with tempfile.TemporaryDirectory() as directory, contextlib.chdir(directory):
+            folder = Path(directory)
+            (folder / "profile.json").write_text(json.dumps(PROFILE))
+            with socket.socket(socket.AF_UNIX) as listener, (folder / "owner").open("a") as owner:
+                listener.bind("control.sock")
+                listener.listen()
+                fcntl.flock(owner, fcntl.LOCK_EX)
+                unlock = fcntl.flock
+
+                def observe_release(fd, operation):
+                    self.assertEqual(json.loads((folder / "status.json").read_text())["status"], "closed")
+                    self.assertFalse((folder / "control.sock").exists())
+                    unlock(fd, operation)
+
+                with (
+                    mock.patch.object(worker_rpc.Worker, "serve", return_value="complete"),
+                    mock.patch.object(fcntl, "flock", side_effect=observe_release) as release,
+                ):
+                    await worker_rpc.supervise(folder, listener.detach(), owner.fileno())
+                    release.assert_called_once_with(owner.fileno(), fcntl.LOCK_UN)
+
     async def test_queued_work_questions_and_immediate_close(self):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
             (folder / PROFILE["scope"]).mkdir()
-            worker = worker_rpc.Worker(folder, dict(PROFILE, tools=["ask_codex"]))
-            worker.process = SimpleNamespace(stdin=mock.Mock())
-            worker.record("ready", session_id="live")
 
-            def settle(keep):
+            def new_worker():
+                worker = worker_rpc.Worker(folder, dict(PROFILE, tools=["ask_codex"]))
+                worker.process = SimpleNamespace(stdin=mock.Mock())
+                worker.record("ready", session_id="live")
+                return worker
+
+            def settle(keep, final_reason="stop"):
                 writer = mock.Mock()
                 worker.control({"action": "run", "message": "Question", "more": keep}, writer)
                 self.assertIsNone(worker.deadline)
@@ -312,7 +384,7 @@ class Handshake(unittest.IsolatedAsyncioTestCase):
                         "role": "assistant",
                         "provider": "anvil",
                         "model": "llm.primary",
-                        "stopReason": "stop",
+                        "stopReason": "stop" if result == "first" else final_reason,
                         "content": [{"type": "text", "text": result}],
                     }
                     worker.event({"type": "message_end", "message": message})
@@ -323,6 +395,7 @@ class Handshake(unittest.IsolatedAsyncioTestCase):
                     {"sessionId": "live", "contextUsage": {"contextWindow": 65536, "tokens": 321}},
                 )
 
+            worker = new_worker()
             self.assertIsNone(settle(True))
             self.assertEqual(worker.state["status"], "idle")
             self.assertIsNotNone(worker.deadline)
@@ -331,6 +404,10 @@ class Handshake(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(worker.state["turns"], 2)
             self.assertEqual(worker.state["previous_results"], ["first"])
             self.assertEqual(worker.state["result"], "last")
+            worker = new_worker()
+            with self.assertRaisesRegex(RuntimeError, "output limit"):
+                settle(True, "length")
+            self.assertIsNone(worker.deadline)
 
 
 if __name__ == "__main__":

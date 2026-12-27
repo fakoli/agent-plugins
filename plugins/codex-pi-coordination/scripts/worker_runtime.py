@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from coordinate import (
+    KINDS,
     PLUGIN,
     THINKING_LEVELS,
     bounded_integer,
@@ -16,10 +17,32 @@ from coordinate import (
     write_private_control,
 )
 
+TOOLS = {"ask_codex", "read", "edit", "write"}
 MODEL_FIELDS = {
     "id", "name", "api", "reasoning", "thinkingLevelMap", "input", "inputLimits",
     "cost", "contextWindow", "maxTokens", "compat",
 }
+
+
+def checked_tools(tools, kind):
+    if (not isinstance(tools, list) or not all(isinstance(tool, str) and tool in TOOLS for tool in tools)
+            or len(set(tools)) != len(tools)):
+        raise ValueError("Select distinct read,edit,write,ask_codex tools or none")
+    if not isinstance(kind, str) or kind not in KINDS:
+        raise ValueError("Unknown worker kind")
+    if kind in {"review", "research"} and set(tools) & {"write", "edit"}:
+        raise ValueError("Review and research workers are read-only")
+    return sorted(tools)
+
+
+def check_scope(profile):
+    tools = profile["tools"]
+    if checked_tools(tools, profile["kind"]) != tools:
+        raise ValueError("Expected sorted worker tools")
+    if profile["context"] and "read" not in tools:
+        raise ValueError("Reading staged context requires read")
+    if bool(profile["writable_paths"]) != bool(set(tools) & {"edit", "write"}):
+        raise ValueError("Editing requires write tools and exact writable paths")
 
 
 def local_provider(models_file):
@@ -113,6 +136,12 @@ def runtime(root):
     if not (root / "runtime.json").is_file():
         raise ValueError("No local runtime pinned. Run configure once after approving the Anvil provider.")
     settings = read_json(root / "runtime.json")
+    if (not isinstance(settings, dict)
+            or not all(isinstance(settings.get(key), str) and settings[key] for key in
+                       ("pi", "router_url", "key_file", "models_file"))
+            or not isinstance(settings.get("allowed_models"), list) or not settings["allowed_models"]
+            or not all(isinstance(alias, str) for alias in settings["allowed_models"])):
+        raise ValueError("Invalid pinned Pi runtime settings")
     provider, key = local_provider(settings["models_file"])
     if provider["baseUrl"] != settings["router_url"] or str(key) != settings["key_file"]:
         raise ValueError("Anvil router URL or key reference changed since configuration")
@@ -128,7 +157,16 @@ def capabilities(root):
     return result
 
 
+def worker_workspace(directory, profile):
+    workspace = directory / profile["scope"]
+    refuse_path_links(workspace)
+    if workspace.parent != directory or not workspace.name.startswith("work-") or not workspace.is_dir():
+        raise ValueError("Expected a private worker workspace")
+    return workspace
+
+
 async def launch(directory, profile):
+    check_scope(profile)
     settings, provider = runtime(directory.parents[2])
     if profile["model"] not in settings["allowed_models"]:
         raise ValueError("Worker model is outside the pinned runtime")
@@ -138,10 +176,7 @@ async def launch(directory, profile):
     write_private_control(catalog, {"providers": {"anvil": {
         **provider, "models": [model], "apiKey": "!/bin/cat /router-key",
     }}})
-    workspace = directory / profile["scope"]
-    refuse_path_links(workspace)
-    if workspace.parent != directory or not workspace.is_dir():
-        raise ValueError("Expected a private worker workspace")
+    workspace = worker_workspace(directory, profile)
     readonly = {
         settings["pi"]: "/pi/pi",
         settings["key_file"]: "/router-key",
