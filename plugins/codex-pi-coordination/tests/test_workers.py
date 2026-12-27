@@ -114,7 +114,7 @@ class Projects(unittest.TestCase):
         if refuse:
             self.assertNotEqual(proc.returncode, 0)
             self.assertNotIn("Traceback", proc.stderr)
-            return
+            return json.loads(proc.stdout) if proc.stdout else None
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
@@ -189,12 +189,38 @@ class Projects(unittest.TestCase):
                 asyncio.run(worker_runtime.launch(binding.parent, json.loads(binding.read_text())))
             spawn.assert_not_called()
 
+    def test_undeclared_workspace_file_fails_before_launch(self):
+        binding = self.cli("bind", "reviewer", "--context", "code.py")
+        workspace = Path(binding["workspace"])
+        (workspace / "undeclared.txt").write_text("not staged")
+        result = self.cli("run", "reviewer", "Review it", refuse=True)
+        self.assertEqual(result["error"], "Undeclared file in worker workspace")
+        state = self.cli("show", "reviewer", refuse=True)
+        self.assertEqual(state["status"], "failed")
+        self.assertEqual(state["error"], result["error"])
+        self.assertNotIn("sandbox_pid", state)
+        self.assertFalse(state["running"])
+        self.assertFalse((workspace.parent / "control.sock").exists())
+
     def test_invalid_runtime_reports_a_configuration_error(self):
         runtime = self.root / "runtime.json"
         original = json.loads(runtime.read_text())
         for invalid in ({}, dict(original, models_file=[]), dict(original, allowed_models=[])):
             runtime.write_text(json.dumps(invalid))
             self.cli("capabilities", refuse=True)
+
+    def test_invalid_secondary_alias_blocks_existing_binding(self):
+        row = self.cli("bind", "reviewer")
+        folder = Path(row["workspace"]).parent
+        runtime = self.root / "runtime.json"
+        settings = json.loads(runtime.read_text())
+        settings["allowed_models"].append("malformed")
+        runtime.write_text(json.dumps(settings))
+        self.cli("capabilities", refuse=True)
+        with mock.patch.object(worker_runtime.asyncio, "create_subprocess_exec") as spawn:
+            with self.assertRaisesRegex(ValueError, "alias"):
+                asyncio.run(worker_runtime.launch(folder, json.loads((folder / "profile.json").read_text())))
+            spawn.assert_not_called()
 
     def test_symlinked_command_with_python_safe_path(self):
         command = self.root / "pi-workers"
@@ -316,10 +342,30 @@ class Handshake(unittest.IsolatedAsyncioTestCase):
                 worker.relay = mock.AsyncMock()
                 worker.inbox.put_nowait(({"type": "done"}, None))
                 worker.event = mock.Mock(return_value="complete")
-                expected = "Pi tool mismatch" if startup_error else "Pi exited with status 1"
+                expected = "Pi tool mismatch" if startup_error else "Pi exited with status 1 during complete"
                 with self.assertRaisesRegex(RuntimeError, expected):
                     await worker.serve()
                 worker.process.wait.assert_awaited_once()
+
+    async def test_failed_history_keeps_the_reason_without_messages(self):
+        with tempfile.TemporaryDirectory() as directory, contextlib.chdir(directory):
+            folder = Path(directory)
+            (folder / "profile.json").write_text(json.dumps(PROFILE))
+            worker = worker_rpc.Worker(folder, PROFILE)
+            worker.state.update(session_id="sample", result="private reply")
+            worker.serve = mock.AsyncMock(side_effect=RuntimeError("Pi exceeded 32 model turns"))
+            with (
+                socket.socket(socket.AF_UNIX) as listener,
+                (folder / "owner").open("a") as owner,
+                mock.patch.object(worker_rpc, "Worker", return_value=worker),
+            ):
+                listener.bind("control.sock")
+                listener.listen()
+                await worker_rpc.supervise(folder, listener.detach(), owner.fileno())
+            history = json.loads((folder / "history.jsonl").read_text())
+            self.assertEqual(history["status"], "failed")
+            self.assertEqual(history["reason"], "Pi exceeded 32 model turns")
+            self.assertNotIn("result", history)
 
     async def test_controller_publishes_terminal_state_before_unlock(self):
         with tempfile.TemporaryDirectory() as directory, contextlib.chdir(directory):

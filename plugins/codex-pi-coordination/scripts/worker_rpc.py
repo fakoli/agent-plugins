@@ -106,7 +106,6 @@ class Worker:
         self.process.stdin.write(encode(dict(type=command, id=command_id, **data)))
 
     async def start(self):
-        self.record("starting")
         self.before = workspace_hashes(self.directory, self.profile)
         self.process = await launch(self.directory, self.profile)
         self.state["sandbox_pid"] = self.process.pid
@@ -267,8 +266,7 @@ class Worker:
     async def serve(self):
         relay = None
         try:
-            await self.start()
-            relay = asyncio.create_task(self.relay())
+            self.record("starting")
             self.deadline = time.monotonic() + 15
             while True:
                 timeout = None if self.deadline is None else self.deadline - time.monotonic()
@@ -277,6 +275,12 @@ class Worker:
                 except TimeoutError:
                     reason = "idle_timeout" if self.state["status"] == "idle" else "unclaimed"
                     break
+                if relay is None:
+                    # Attach the initiating caller before any synchronous startup check can fail.
+                    self.client = writer
+                    await self.start()
+                    self.client = None
+                    relay = asyncio.create_task(self.relay())
                 reason = self.control(item, writer) if writer else self.event(item)
                 if reason:
                     break
@@ -291,8 +295,8 @@ class Worker:
                     await self.process.wait()
                 if relay:
                     await relay
-        if self.process.returncode:
-            raise RuntimeError(f"Pi exited with status {self.process.returncode}")
+        if self.process and self.process.returncode:
+            raise RuntimeError(f"Pi exited with status {self.process.returncode} during {reason}")
         return reason
 
 
@@ -305,7 +309,10 @@ async def supervise(directory, listener_fd, owner_fd):
             reason = await worker.serve()
             worker.record("closed", reason=reason)
         except (OSError, RuntimeError, TypeError, ValueError, LookupError) as error:
-            worker.record("failed", error=str(error) or type(error).__name__)
+            message = str(error) or type(error).__name__
+            # Keep controller diagnostics in history without copying arbitrary exception payloads.
+            reason = message if type(error) in (RuntimeError, ValueError) else type(error).__name__
+            worker.record("failed", error=message, reason=reason)
         finally:
             server.close()
             (directory / "control.sock").unlink(missing_ok=True)

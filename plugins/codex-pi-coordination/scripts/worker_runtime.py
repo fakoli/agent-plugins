@@ -145,16 +145,14 @@ def runtime(root):
     provider, key = local_provider(settings["models_file"])
     if provider["baseUrl"] != settings["router_url"] or str(key) != settings["key_file"]:
         raise ValueError("Anvil router URL or key reference changed since configuration")
-    return settings, provider
+    approved = {alias: select_model(provider, alias) for alias in settings["allowed_models"]}
+    return settings, provider, approved
 
 
 def capabilities(root):
-    settings, provider = runtime(root)
-    result = {}
-    for alias in settings["allowed_models"]:
-        model = select_model(provider, alias)
-        result[alias] = {"context_window": model["contextWindow"], "thinking": supported_levels(model)}
-    return result
+    _, _, approved = runtime(root)
+    return {alias: {"context_window": model["contextWindow"], "thinking": supported_levels(model)}
+            for alias, model in approved.items()}
 
 
 def worker_workspace(directory, profile):
@@ -167,10 +165,10 @@ def worker_workspace(directory, profile):
 
 async def launch(directory, profile):
     check_scope(profile)
-    settings, provider = runtime(directory.parents[2])
-    if profile["model"] not in settings["allowed_models"]:
+    settings, provider, approved = runtime(directory.parents[2])
+    if profile["model"] not in approved:
         raise ValueError("Worker model is outside the pinned runtime")
-    model = project_model(select_model(provider, profile["model"]), profile["thinking"], profile["context_window"])
+    model = project_model(approved[profile["model"]], profile["thinking"], profile["context_window"])
     catalog = directory / "local-model.json"
     catalog.unlink(missing_ok=True)
     write_private_control(catalog, {"providers": {"anvil": {
