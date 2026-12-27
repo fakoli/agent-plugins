@@ -1,15 +1,15 @@
 {
   "name": "codex-pi-coordination",
-  "version": "0.4.0",
-  "description": "Coordinate bounded Pi tasks inside NVIDIA OpenShell and launch parallel multi-Pi test agents across OpenShell sandbox pools or isolated local Pi workspaces.",
+  "version": "0.5.0",
+  "description": "Coordinate named local Pi RPC workers across Codex sessions and projects, run scoped OpenShell tasks, and test Pi agents in parallel.",
   "author": {
     "name": "Fakoli",
     "url": "https://github.com/fakoli"
   },
   "interface": {
     "displayName": "Codex Pi Coordination",
-    "shortDescription": "Run scoped Pi tasks and continue saved work.",
-    "longDescription": "Codex owns scope, integration and acceptance. Pi executes fresh assignments in an owned OpenShell sandbox, optionally continuing a verified saved conversation. The runner retains bounded artifacts, actual checks and managed cleanup.",
+    "shortDescription": "Delegate to named local Pi workers or scoped sandboxes.",
+    "longDescription": "Choose the model, thinking level, context window, prompt and tools for each role. Run workers in parallel, answer questions, inspect results and close completed conversations. Project workspaces stay separate. OpenShell and one-shot test batches remain available.",
     "developerName": "Fakoli",
     "category": "Productivity",
     "capabilities": [
@@ -17,7 +17,7 @@
       "Interactive"
     ],
     "defaultPrompt": [
-      "Use $codex-pi-coordination to delegate a bounded task to Pi and verify the returned work."
+      "Use $codex-pi-coordination to choose named Pi workers for this task, verify their results and close them when done."
     ]
   },
   "skills": "./skills/",

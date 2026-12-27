@@ -1,4 +1,4 @@
 interface:
   display_name: "Codex Pi Coordination"
-  short_description: "Delegate bounded tasks to Pi with evidence and owned cleanup"
-  default_prompt: "Use $codex-pi-coordination to delegate this task to Pi and verify its returned work."
+  short_description: "Reuse named Pi workers and verify scoped tasks"
+  default_prompt: "Use $codex-pi-coordination to choose Pi workers for this project, verify the returned work and close completed sessions."

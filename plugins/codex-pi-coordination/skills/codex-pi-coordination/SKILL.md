@@ -1,17 +1,32 @@
 ---
 name: codex-pi-coordination
-description: Delegate scoped work from Codex to Pi in a caller-owned NVIDIA OpenShell sandbox, configure a default profile, discover exact-model thinking capabilities, continue an owned saved Pi conversation with a new assignment, inspect returned work, or recover a stopped failed run without replaying it. Use for Codex-Pi collaboration or Pi/GLM assistance; model selection and acceptance remain with the coordinator.
+description: Delegate scoped work from Codex to Pi. Use named local Pi RPC workers across sessions and projects, run workers in parallel, choose a model, thinking level, context window, prompt, input files and tools, answer questions and track or close workers. Also use for owned OpenShell tasks, saved conversations, capability discovery and failed-run recovery.
 ---
 
 # Codex and Pi coordination
 
-Codex owns task scope, integration and acceptance. Pi performs one bounded
-assignment and returns work. Model selection comes from a private runtime
-profile or exact per-task options, including GLM when the configured Pi runtime
-supports it. Selection affects only the dispatched child; this workflow does not
-change routes, provider configuration or global model settings.
+Codex owns scope, integration and acceptance. Inspect returned files and run
+the checks yourself. Preserve existing providers, active sessions and unrelated
+changes. Choose the authorized runner for the task.
 
-## Prepare
+## Named local workers
+
+For named, reusable or interactive Pi workers on a configured Linux host,
+read [Named workers](references/named-workers.md) first. Resolve
+`../../scripts/workers.py` from this skill and invoke its absolute path from the
+target checkout. Start with `capabilities`, `roles` and `list`. Verify an
+existing binding with `show NAME` before reuse. Match the model, thinking,
+window, system instructions, input snapshot and tool grants to this task.
+Use `run` for a complete assignment. Add `--more` only for a known follow-up
+and close any retained worker as soon as its work ends. The private registry
+survives Codex restarts. A closed name opens an empty Pi conversation in the
+same project workspace.
+
+The remaining sections cover the OpenShell runner. Never silently change
+backends when one is unavailable. For one-shot parallel test batches see
+[Parallel Pi testing](../pi-parallel-test/SKILL.md).
+
+## Prepare an OpenShell task
 
 Read [task and runtime contracts](references/task-contract.md). Resolve the
 user's task and existing authorization. Choose implementation, research, review

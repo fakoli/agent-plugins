@@ -21,6 +21,10 @@
 
 ### Added
 
+- Codex Pi Coordination 0.5.0 adds named local Pi RPC workers for Linux.
+  Roles carry across Codex sessions and projects. Each checkout has separate
+  workspaces, context, permissions and conversations. Workers close at completion
+  unless retained for a follow-up, with a five-minute default idle limit.
 - Anvil Delivery 0.2.0 adds `$anvil-swarm` for read-only dispatch previews,
   continuous scheduling across approved PRDs, independent verification and
   optional PR delivery.
