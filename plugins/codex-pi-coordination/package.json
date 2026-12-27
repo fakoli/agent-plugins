@@ -1,11 +1,12 @@
 {
   "name": "codex-pi-coordination",
-  "version": "0.4.0",
-  "description": "Bounded Pi tasks, saved-session continuation, capability discovery, and parallel multi-Pi testing",
+  "version": "0.5.0",
+  "description": "Coordinate named local Pi RPC workers across Codex sessions and projects, run scoped OpenShell tasks, and test Pi agents in parallel.",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=22" },
-  "files": [".antigravity-plugin/plugin.json", ".codex-plugin/plugin.json", "extensions/coordination.js", "scripts/coordinate.py", "scripts/fanout.py", "skills"],
+  "bin": { "pi-workers": "./scripts/workers.py" },
+  "files": [".antigravity-plugin/plugin.json", ".codex-plugin/plugin.json", "extensions/coordination.js", "extensions/worker.mjs", "scripts/*.py", "skills"],
   "pi": { "extensions": ["./extensions/coordination.js"] },
-  "scripts": { "test:extension": "node --test tests/extension.test.mjs" }
+  "scripts": { "test:extension": "node --test tests/extension.test.mjs tests/worker.test.mjs" }
 }

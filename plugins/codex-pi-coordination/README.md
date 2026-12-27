@@ -1,5 +1,31 @@
 # Codex–Pi coordination
 
+Choose named local workers for ongoing collaboration, OpenShell for an owned
+sandbox task, or the parallel test runner for one-shot batches. Codex verifies
+the work and integrates accepted changes.
+
+## Named local workers
+
+Run the installed `scripts/workers.py` from the target checkout. The package
+command is `pi-workers`. On Linux with Bubblewrap, Python 3.11+, Git and a
+standalone Pi with a trusted Anvil provider, configure the runtime once.
+
+```sh
+pi-workers configure
+pi-workers bind reviewer --context README.md --tools read
+pi-workers run reviewer "Identify any missing setup steps."
+pi-workers list --all
+```
+
+A name carries its role across projects. Each checkout gets its own files and
+conversation. Assignments close immediately on completion. Use `run --more`
+for a known next step, then a normal `run` to finish. Retained conversations
+expire after five idle minutes by default. See [the worker guide](skills/codex-pi-coordination/references/named-workers.md)
+for model and context selection, scoped writes, interactive questions, tracking
+and limits.
+
+## OpenShell tasks
+
 Delegate implementation, research, review and validation to Pi inside an owned
 NVIDIA OpenShell sandbox. Codex retains scope, integration and acceptance. A
 native Pi extension returns work; a stdlib runner records actual checks, source

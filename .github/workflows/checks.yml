@@ -15,5 +15,5 @@ jobs:
       - name: Test Codex Pi runner with synthetic fixtures
         run: python -m unittest discover -s plugins/codex-pi-coordination/tests -p 'test_*.py' -v
       - name: Test native Pi extension contract
-        run: node --test plugins/codex-pi-coordination/tests/extension.test.mjs
+        run: node --test plugins/codex-pi-coordination/tests/extension.test.mjs plugins/codex-pi-coordination/tests/worker.test.mjs
       - run: git diff --check

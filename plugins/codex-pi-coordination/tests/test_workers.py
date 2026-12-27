@@ -1,0 +1,337 @@
+"""Offline synthetic checks for the named-worker CLI and Pi RPC boundary."""
+
+import asyncio
+import contextlib
+import fcntl
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+import worker_rpc
+import worker_runtime
+import workers
+
+MODEL = {
+    "id": "llm.primary",
+    "reasoning": True,
+    "contextWindow": 131072,
+    "maxTokens": 65536,
+    "thinkingLevelMap": {"medium": "medium", "low": "low", "off": None, "high": "medium"},
+}
+PROVIDER = {"api": "openai-completions", "models": [MODEL, dict(MODEL, id="llm.other", contextWindow=262144)]}
+PROFILE = {
+    "name": "reader",
+    "scope": "work-one",
+    "model": "anvil/llm.primary",
+    "thinking": "low",
+    "context_window": 65536,
+    "tools": ["read"],
+    "context": [],
+    "writable_paths": [],
+    "source_hashes": {},
+    "idle_seconds": 300,
+}
+
+
+class Catalog(unittest.TestCase):
+    def test_only_explicit_supported_model_settings(self):
+        profile = deepcopy(PROVIDER)
+        projection = worker_runtime.project_model(
+            worker_runtime.select_model(profile, "anvil/llm.other"), "medium", 98304
+        )
+        self.assertEqual(
+            (projection["id"], projection["contextWindow"], projection["maxTokens"]), ("llm.other", 98304, 49152)
+        )
+        self.assertEqual(profile, PROVIDER)
+        for alias in ("another/llm.other", "anvil/other", "anvil/llm.*"):
+            with self.assertRaises(ValueError):
+                worker_runtime.select_model(profile, alias)
+        for setting in ("high", "off", "unknown"):
+            with self.assertRaises(ValueError):
+                worker_runtime.project_model(MODEL, setting, 65536)
+        for window in (-1, True, 32767, 131073):
+            with self.assertRaises(ValueError):
+                worker_runtime.project_model(MODEL, "low", window)
+        for replacement in (
+            [MODEL, MODEL],
+            [dict(MODEL, baseUrl="https://example.invalid/")],
+            [dict(MODEL, api="unused")],
+        ):
+            with self.assertRaises(ValueError):
+                worker_runtime.select_model(dict(PROVIDER, models=replacement), PROFILE["model"])
+
+
+class Projects(unittest.TestCase):
+    def setUp(self):
+        store = tempfile.TemporaryDirectory()
+        self.addCleanup(store.cleanup)
+        self.root = Path(store.name) / "registry"
+        self.root.mkdir(mode=0o700)
+        self.projects = [Path(store.name) / p / "identical" for p in ("one", "two")]
+        reference = self.root / "router-ref"
+        reference.touch(mode=0o600)
+        self.provider = dict(PROVIDER, baseUrl="https://example.invalid/v1", apiKey="!/bin/cat " + str(reference))
+        self.models = self.root / "models.json"
+        self.models.write_text(json.dumps({"providers": {"anvil": self.provider}}))
+        settings = {
+            "pi": "/not-present",
+            "key_file": str(reference),
+            "models_file": str(self.models),
+            "router_url": self.provider["baseUrl"],
+            "allowed_models": ["anvil/llm.primary", "anvil/llm.other"],
+        }
+        (self.root / "runtime.json").write_text(json.dumps(settings))
+        for index, project in enumerate(self.projects):
+            project.mkdir(parents=True)
+            (project / "code.py").write_text(str(index))
+            (project / "link.py").symlink_to("code.py")
+            for command in (["init", "--quiet"], ["add", "code.py", "link.py"], ["commit", "-qm", "Fixture"]):
+                subprocess.run(
+                    ["git", "-c", "user.name=Sample", "-c", "user.email=sample@example.invalid", *command],
+                    cwd=project,
+                    check=True,
+                )
+            (project / "code.py").write_text("dirty")
+
+    def cli(self, *args, project=0, refuse=False):
+        proc = subprocess.run(
+            [sys.executable, str(SCRIPTS / "workers.py"), "--root", self.root, *args],
+            check=False,
+            capture_output=True,
+            text=True,
+            cwd=self.projects[project],
+            timeout=10,
+        )
+        if refuse:
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertNotIn("Traceback", proc.stderr)
+            return
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_shared_role_independent_files(self):
+        self.cli(
+            "define",
+            "reader",
+            "Read code",
+            "--kind",
+            "review",
+            "--tools",
+            "read",
+            "--prompt",
+            "Summarize.",
+            "--model",
+            "anvil/llm.other",
+        )
+        for project in (0, 1):
+            binding = self.cli(
+                "bind", "reader", "--context", "code.py", "--context-window", "98304", project=project
+            )
+            self.assertEqual(binding["idle_seconds"], 300)
+            self.assertEqual(binding["model"], "anvil/llm.other")
+            self.assertEqual(binding["prompt"], "Summarize.")
+            self.assertEqual(binding["tools"], ["read"])
+            self.assertEqual((Path(binding["workspace"]) / "code.py").read_text(), str(project))
+            self.assertEqual(self.cli("show", "reader", project=project)["workspace"], binding["workspace"])
+            self.assertEqual(len(self.cli("--json", "list", project=project)), 1)
+        roster = self.cli("--json", "list", "--all")
+        self.assertEqual(len(roster), 2)
+        self.assertTrue(all("prompt" not in row and "result" not in row for row in roster))
+        self.cli("bind", "reader", "--tools", "none", refuse=True)
+        old = self.cli("show", "reader")
+        folder = Path(old["workspace"]).parent
+        with (folder / "owner").open("a") as owner:
+            fcntl.flock(owner, fcntl.LOCK_EX)
+            self.cli("bind", "reader", "--fresh", refuse=True)
+        new = self.cli("bind", "reader", "--fresh", "--tools", "none")
+        self.assertNotEqual(old["workspace"], new["workspace"])
+        self.assertTrue((Path(old["workspace"]) / "code.py").exists())
+        self.assertFalse((Path(new["workspace"]) / "code.py").exists())
+        self.assertEqual(new["tools"], [])
+
+    def test_existing_outputs_need_explicit_committed_input(self):
+        self.cli("bind", "implementer", "--write", "code.py", refuse=True)
+        (self.projects[0] / "code.py").unlink()
+        self.cli("bind", "implementer", "--write", "code.py", refuse=True)
+        args = ("bind", "implementer", "--context", "code.py", "--write", "code.py", "--write", "new.py")
+        work = Path(self.cli(*args)["workspace"])
+        self.assertEqual((work / "code.py").read_text(), "0")
+        (work / "code.py").write_text("worker change")
+        self.assertEqual(self.cli(*args)["workspace"], str(work))
+        fresh = Path(self.cli(*args, "--fresh")["workspace"])
+        self.assertEqual((fresh / "code.py").read_text(), "0")
+        self.assertEqual((work / "code.py").read_text(), "worker change")
+        self.assertFalse((self.projects[0] / "code.py").exists())
+
+    def test_scope_and_runtime_errors(self):
+        for flags in (
+            ["--context", "link.py"],
+            ["--context", "../file"],
+            ["--context", ".env"],
+            ["--write", "file"],
+            ["--tools", "bash"],
+            ["--tools", "read,read"],
+            ["--context-window", "0"],
+            ["--idle-seconds", "0"],
+            ["--model", "anvil/absent"],
+            ["--context", "code.py", "--tools", "none"],
+        ):
+            self.cli("bind", "reviewer", *flags, refuse=True)
+        self.cli("run", "reviewer", "test", refuse=True)
+        self.cli("bind", "implementer", "--write", "../file", refuse=True)
+        self.cli("bind", "implementer", "--tools", "write", refuse=True)
+        for field, value in [("baseUrl", "https://other.invalid/v1"), ("apiKey", "!unsupported")]:
+            self.models.write_text(json.dumps({"providers": {"anvil": dict(self.provider, **{field: value})}}))
+            self.cli("capabilities", refuse=True)
+
+
+class RetirementRace(unittest.TestCase):
+    def test_new_owner_waits_only_for_a_retiring_controller(self):
+        with tempfile.TemporaryDirectory() as directory, contextlib.chdir(directory):
+            folder = Path("reader")
+            folder.mkdir()
+            (folder / "profile.json").write_text(json.dumps(PROFILE))
+            for status in ("closing", "closed", "failed", "starting", "busy"):
+                worker_rpc.write_status(folder, {"status": status, "scope": "work-one"})
+                with (
+                    mock.patch.object(workers, "claim", return_value=False),
+                    mock.patch.object(fcntl, "flock") as lock,
+                    mock.patch.object(workers.socket, "socket"),
+                    mock.patch.object(subprocess, "Popen") as spawn,
+                ):
+                    workers.connect("reader", True, "work-one")
+                    retiring = status in ("closed", "closing", "failed")
+                    self.assertEqual(spawn.call_count, int(retiring))
+                    locked_files = [Path(call.args[0].name).name for call in lock.call_args_list]
+                    self.assertEqual(locked_files, ["admission", "owner"] if retiring else ["admission"])
+                    if retiring:
+                        self.assertEqual(json.loads((folder / "status.json").read_text())["status"], "starting")
+
+
+IDLE_STATE = {
+    "sessionId": "new",
+    "sessionName": "reader",
+    "messageCount": 0,
+    "isStreaming": False,
+    "pendingMessageCount": 0,
+    "isCompacting": False,
+    "thinkingLevel": "low",
+    "model": {"provider": "anvil", "id": "llm.primary", "contextWindow": 65536},
+}
+
+
+class Handshake(unittest.IsolatedAsyncioTestCase):
+    async def test_runtime_drift_never_sends_prompt(self):
+        good = IDLE_STATE
+        for change in (
+            {"model": dict(good["model"], contextWindow=131072)},
+            {"model": dict(good["model"], id="other")},
+            {"sessionName": "different"},
+            {"messageCount": 1},
+            {"thinkingLevel": "medium"},
+            {"isStreaming": True},
+        ):
+            with self.assertRaises((ValueError, RuntimeError)):
+                worker_rpc.validate_state(dict(good, **change), PROFILE)
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / PROFILE["scope"]).mkdir()
+            worker = worker_rpc.Worker(folder, PROFILE.copy())
+            process = SimpleNamespace(pid=123, stdin=mock.Mock(), stdout=asyncio.StreamReader())
+            sent = []
+
+            def answer(line):
+                command = json.loads(line)
+                sent.append(command["type"])
+                data = good if command["type"] == "get_state" else {"levels": ["low"]}
+                process.stdout.feed_data(
+                    worker_rpc.encode(
+                        {
+                            "id": command["id"],
+                            "type": "response",
+                            "command": command["type"],
+                            "success": True,
+                            "data": data,
+                        }
+                    )
+                )
+
+            process.stdin.write.side_effect = answer
+            process.stdout.feed_data(
+                worker_rpc.encode(
+                    {"type": "extension_ui_request", "method": "notify", "message": "Active tools bash,read"}
+                )
+            )
+            with mock.patch.object(worker_rpc, "launch", return_value=process), self.assertRaises(RuntimeError):
+                await worker.start()
+            self.assertNotIn("prompt", sent)
+
+    async def test_queued_work_questions_and_immediate_close(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / PROFILE["scope"]).mkdir()
+            worker = worker_rpc.Worker(folder, dict(PROFILE, tools=["ask_codex"]))
+            worker.process = SimpleNamespace(stdin=mock.Mock())
+            worker.record("ready", session_id="live")
+
+            def settle(keep):
+                writer = mock.Mock()
+                worker.control({"action": "run", "message": "Question", "more": keep}, writer)
+                self.assertIsNone(worker.deadline)
+
+                def acknowledge(name, data):
+                    command = json.loads(worker.process.stdin.write.call_args.args[0])
+                    self.assertEqual(command["type"], name)
+                    return worker.event(
+                        {"type": "response", "id": command["id"], "command": name, "data": data, "success": True}
+                    )
+
+                acknowledge("prompt", {"disposition": "started"})
+                worker.event(
+                    {"type": "extension_ui_request", "method": "notify", "message": "HTTP 200 req_" + "ab" * 16}
+                )
+                worker.event(
+                    {"type": "extension_ui_request", "method": "input", "id": "current", "title": "Which?"}
+                )
+                self.assertIsNone(worker.deadline)
+                self.assertEqual(json.loads(writer.write.call_args.args[0])["status"], "waiting")
+                worker.control({"action": "reply", "message": "one", "id": "expired"}, mock.Mock())
+                self.assertEqual(worker.state["status"], "waiting")
+                worker.control({"action": "reply", "message": "two", "id": "current"}, mock.Mock())
+                self.assertEqual(json.loads(worker.process.stdin.write.call_args.args[0])["value"], "two")
+                for result in ("first", "last"):
+                    message = {
+                        "role": "assistant",
+                        "provider": "anvil",
+                        "model": "llm.primary",
+                        "stopReason": "stop",
+                        "content": [{"type": "text", "text": result}],
+                    }
+                    worker.event({"type": "message_end", "message": message})
+                worker.event({"type": "agent_settled"})
+                acknowledge("get_state", dict(IDLE_STATE, sessionId="live", messageCount=3))
+                return acknowledge(
+                    "get_session_stats",
+                    {"sessionId": "live", "contextUsage": {"contextWindow": 65536, "tokens": 321}},
+                )
+
+            self.assertIsNone(settle(True))
+            self.assertEqual(worker.state["status"], "idle")
+            self.assertIsNotNone(worker.deadline)
+            self.assertEqual(settle(False), "complete")
+            self.assertIsNone(worker.deadline)
+            self.assertEqual(worker.state["turns"], 2)
+            self.assertEqual(worker.state["previous_results"], ["first"])
+            self.assertEqual(worker.state["result"], "last")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -7,7 +7,11 @@ description: Launch multiple bounded Pi agents in parallel for testing — model
 
 Resolve `PLUGIN_ROOT` from the host-provided `PLUGIN_ROOT` / `CLAUDE_PLUGIN_ROOT`, or relative to this loaded skill (`../..`). Do not assume the current directory is the plugin install root.
 
-Use `scripts/fanout.py` (stdlib-only Python 3.10+) to launch **multiple isolated Pi agents concurrently** with explicit budgets, clean workspace isolation, post-handoff verification checks, and per-worker JSON receipts.
+For reusable names, live questions or continuity across Codex sessions, follow
+[Named workers](../codex-pi-coordination/references/named-workers.md). That
+Linux workflow uses a separate private registry and the native Pi RPC runner.
+
+For one-shot batches, use `scripts/fanout.py` (stdlib-only Python 3.10+) to launch **multiple isolated Pi agents concurrently** with explicit budgets, clean workspace isolation, post-handoff verification checks, and per-worker JSON receipts.
 
 ## 1. Discover available backends on this host
 
