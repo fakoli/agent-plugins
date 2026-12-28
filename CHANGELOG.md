@@ -21,6 +21,8 @@
 
 ### Added
 
+- Codex Board coordinates local Pi workers and independent verification for
+  approved Anvil plans. The Codex catalog pins the canonical Git source.
 - Codex Pi Coordination 0.5.0 adds named local Pi RPC workers for Linux.
   Roles carry across Codex sessions and projects. Each checkout has separate
   workspaces, context, permissions and conversations. Workers close at completion

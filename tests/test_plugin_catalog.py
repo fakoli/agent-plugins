@@ -13,9 +13,21 @@ class PluginCatalogTests(unittest.TestCase):
     def test_marketplace_entries_resolve_to_matching_plugins(self) -> None:
         catalog = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
 
-        self.assertEqual(len(catalog["plugins"]), len({entry["name"] for entry in catalog["plugins"]}))
+        names = [entry["name"] for entry in catalog["plugins"]]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertIn("codex-board", names)
         for entry in catalog["plugins"]:
             self.assertEqual(entry["policy"]["installation"], "AVAILABLE")
+            if entry["name"] == "codex-board":
+                source = entry["source"]
+                self.assertEqual(set(source), {"source", "url", "sha"})
+                self.assertEqual(source["source"], "url")
+                self.assertEqual(source["url"], "https://github.com/fakoli/codex-board.git")
+                self.assertRegex(source["sha"], r"^[0-9a-f]{40}\Z")
+                self.assertEqual(entry["category"], "Productivity")
+                self.assertEqual(entry["policy"], {"installation": "AVAILABLE", "authentication": "ON_INSTALL"})
+                self.assertFalse((ROOT / "plugins" / "codex-board").exists())
+                continue
             if entry["source"]["source"] == "url":
                 self.assertEqual(entry["name"], "repo-graph")
                 self.assertEqual(entry["source"]["url"], "https://github.com/fakoli/repo-graph.git")
@@ -32,13 +44,14 @@ class PluginCatalogTests(unittest.TestCase):
             self.assertEqual(entry["policy"]["installation"], "AVAILABLE")
             self.assertTrue((plugin / "skills").is_dir())
 
-    def test_claude_marketplace_mirrors_codex_catalog(self) -> None:
+    def test_claude_marketplace_mirrors_shared_plugins(self) -> None:
         codex = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
         claude = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
 
         self.assertEqual(claude["name"], codex["name"])
-        self.assertEqual([p["name"] for p in claude["plugins"]], [p["name"] for p in codex["plugins"]])
-        for codex_entry, claude_entry in zip(codex["plugins"], claude["plugins"]):
+        codex_entries = [entry for entry in codex["plugins"] if entry["name"] != "codex-board"]
+        self.assertEqual([p["name"] for p in claude["plugins"]], [p["name"] for p in codex_entries])
+        for codex_entry, claude_entry in zip(codex_entries, claude["plugins"]):
             source = codex_entry["source"]
             if source["source"] == "url":
                 self.assertEqual(claude_entry["source"]["repo"], "fakoli/repo-graph")
