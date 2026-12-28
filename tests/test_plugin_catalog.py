@@ -19,11 +19,11 @@ class PluginCatalogTests(unittest.TestCase):
         for entry in catalog["plugins"]:
             self.assertEqual(entry["policy"]["installation"], "AVAILABLE")
             if entry["name"] == "codex-board":
-                source = entry["source"]
-                self.assertEqual(set(source), {"source", "url", "sha"})
-                self.assertEqual(source["source"], "url")
-                self.assertEqual(source["url"], "https://github.com/fakoli/codex-board.git")
-                self.assertRegex(source["sha"], r"^[0-9a-f]{40}\Z")
+                self.assertEqual(entry["source"], {
+                    "source": "url",
+                    "url": "https://github.com/fakoli/codex-board.git",
+                    "sha": "a992708f0299b65ce0615589caebe90b40861165",
+                })
                 self.assertEqual(entry["category"], "Productivity")
                 self.assertEqual(entry["policy"], {"installation": "AVAILABLE", "authentication": "ON_INSTALL"})
                 self.assertFalse((ROOT / "plugins" / "codex-board").exists())
