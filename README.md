@@ -6,7 +6,9 @@ Every contribution must be useful without private environment context, use synth
 
 ## Marketplace
 
-The Codex marketplace manifest is `.agents/plugins/marketplace.json`; local plugin sources live under `plugins/`. Repo Graph is installed from its pinned canonical repository.
+The Codex marketplace manifest is `.agents/plugins/marketplace.json`. Local
+plugin sources live under `plugins/`. Repo Graph and Codex Board use pinned
+commits from their canonical repositories.
 
 Install the local checkout as a marketplace, then install a plugin:
 
@@ -29,14 +31,33 @@ codex plugin add session-improvement-loop@fakoli-agent-plugins
 | [`product-docs-taste`](plugins/product-docs-taste/README.md) | Apply reusable product, docs, and CLI UX standards: interactive init TUIs, flat onboarding, visual diagrams, spacious typography, readable API references, and live MkDocs viewport checks. |
 | [`fakoli-app-design`](plugins/fakoli-app-design/skills/fakoli-app-design/SKILL.md) | Design and verify responsive application layouts, controls, graphics and offline workflows. |
 | `repo-graph` | Build offline system diagrams and incremental local semantic/keyword search with bounded results. |
+| [`codex-board`](#codex-board) | Coordinate named local Pi workers on approved Anvil plans in Codex and verify each change independently. |
 
 Install any catalog entry with
 `codex plugin add <plugin-name>@fakoli-agent-plugins`.
 
+### Codex Board
+
+Board uses a pinned [Codex Board](https://github.com/fakoli/codex-board)
+checkout on Linux or macOS. Check the
+[prerequisites](https://github.com/fakoli/codex-board#getting-started) first.
+
+Register the Git catalog once with `codex plugin marketplace add fakoli/agent-plugins`.
+If you already use it, run `codex plugin marketplace upgrade fakoli-agent-plugins`.
+
+```sh
+codex plugin add codex-board@fakoli-agent-plugins
+```
+
+Open a fresh Codex session and ask Board to check setup. First use builds the
+Rust executable from the installed checkout with its lockfile. Skip the
+standalone installer. To remove only Board, settle open work and run
+`codex plugin remove codex-board@fakoli-agent-plugins`.
+
 ### Claude Code
 
-The same catalog is published for Claude Code in
-`.claude-plugin/marketplace.json`, and each local plugin carries a
+The Claude Code catalog in `.claude-plugin/marketplace.json` includes all shared
+plugins. Codex Board is exclusive to Codex. Each local plugin carries a
 `.claude-plugin/plugin.json` beside its Codex manifest. Skills are shared.
 
 ```bash
