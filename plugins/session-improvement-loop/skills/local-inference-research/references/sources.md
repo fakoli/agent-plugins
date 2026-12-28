@@ -1,7 +1,8 @@
 # Sources and search recipes
 
 Source directory assembled October 14, 2026; benchmark portals added November 1,
-2026. These are starting points, not
+2026; Blackwell/SM120 quantization publishers and OpenEvals Local LLM
+Leaderboard added December 28, 2026. These are starting points, not
 permanent rankings or endorsements. Refresh the relevant pages at research time;
 repositories, branches, supported models and licenses can change. Read only the
 categories relevant to the question. Use the source-specific checklists in
@@ -135,8 +136,18 @@ prefer canonical GitHub pages over third-party mirrors in search results.
   [DeepSeek](https://huggingface.co/deepseek-ai), [Z.ai](https://huggingface.co/zai-org),
   [Xiaomi MiMo](https://huggingface.co/XiaomiMiMo),
   [MiniMax](https://huggingface.co/MiniMaxAI), [NVIDIA](https://huggingface.co/nvidia),
-  [LiquidAI](https://huggingface.co/LiquidAI). Start from official cards and linked
-  release posts; inspect the exact derivative/quant separately.
+  [LiquidAI](https://huggingface.co/LiquidAI), [Mistral AI](https://huggingface.co/mistralai).
+  Start from official cards and linked release posts; inspect the exact derivative/quant separately.
+- Priority Blackwell / SM120 quantization and speculative-decoding publishers:
+  [Brandon Music (`brandonmusic`)](https://huggingface.co/brandonmusic),
+  [Local Inference Lab (`local-inference-lab`)](https://huggingface.co/local-inference-lab),
+  [Eidonix (`eidonix`)](https://huggingface.co/eidonix), and
+  [jcartu / WARMIND (`jcartu`)](https://huggingface.co/jcartu). Always check
+  [brandonmusic](https://huggingface.co/brandonmusic) for Online-QAD / Student-OPD
+  `TrellisMX v2` Flare quantizations and lossless `LocalSpark` (`MTP-7` / Eagle3)
+  speculative-decoding packages alongside LIL, Eidonix, and WARMIND releases;
+  inspect non-default architecture branches (such as `@gb202`), exact Flare version
+  floors, `DCP` KV-budget tradeoffs, and `600 W` Server versus `300 W` Max-Q speed tables.
 - General runtimes: [vLLM](https://github.com/vllm-project/vllm),
   [SGLang](https://github.com/sgl-project/sglang),
   [llama.cpp](https://github.com/ggml-org/llama.cpp),
@@ -180,6 +191,19 @@ prefer canonical GitHub pages over third-party mirrors in search results.
   [Artificial Analysis checklist](research-guide.md#artificial-analysis).
   Record exact model/reasoning variant, index version, provider and observation
   date; hosted scores and speed do not establish the local quant's quality or speed.
+- [OpenEvals Local LLM Leaderboard](https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard)
+  ([methodology](https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/methodology.html),
+  raw JSON datasets `index.json`, `results.json`, `tb21.json`, `tb41.json`,
+  `automationbench.json`, `ple.json`, `ties.json`, `speed.json` inside Space
+  `OpenEvals/local-llm-leaderboard`): priority companion to Artificial Analysis
+  for evaluating **exact local quants and fine-tunes** (`GGUF`, `EXL3`, `NVFP4`,
+  `MXFP4`, `FP8`) inside a shared agent harness (currently Pi 1.10.0, `262K`
+  context with compaction) on `DeepSWE-113` + `Terminal-Bench 2.1` (50/50 index),
+  plus harder `Terminal-Bench 4.1`, Zapier `AutomationBench`, and `PLE`. Follow
+  the [OpenEvals checklist](research-guide.md#openevals-local-llm-leaderboard);
+  always inspect `ties.json` paired-bootstrap CIs, check `official` versus
+  `provisional` reasoning-effort labels, and note that custom SM120 engines
+  (such as HyperFlare `FLARE` cores) are not yet directly covered.
 - [SWE-bench](https://www.swebench.com/),
   [Terminal-Bench](https://github.com/harbor-framework/terminal-bench),
   [Aider](https://aider.chat/docs/leaderboards/),
@@ -206,7 +230,7 @@ not locally reproduced measurements or permanent endorsements.
 | [Elliot Arledge / @elliotarledge](https://x.com/elliotarledge/status/2098577337407484408), Sep 11 | RTX PRO 6000 KernelBench-CUDA measurements, CUDA education, kernel source/transcript links and explicit roofline interpretation | Kernel synthesis benchmark results are not a full inference-engine speedup; profile reports four cards, not a TP2 Max-Q comparison |
 | [Rico / @DevRico003](https://x.com/DevRico003/status/2108176596695962050), Oct 8 | Builds a four-Spark cluster and his own DSH agent harness; shares model configurations and actual agent-session observations with linked recipes | Explicitly says his one-to-four-node chart uses different workloads, not a head-to-head scaling benchmark; distinguish his implementation work from reused Mia recipes |
 | [Ash Hart / @ashxhart](https://x.com/ashxhart), profile checked Oct 14 | TensorFold builder; profile links tensorfold.dev and github.com/ashhart. Direct implementation source for inference-engine changes, quant integration and experimental adaptation | Author claims need independent tests and pinned code; experimental announcements are not evidence of correctness or production readiness |
-| [Brandon Music / @BrandonMusicKy](https://x.com/BrandonMusicKy/status/2107619278190993831), Oct 6 | Priority LIL contributor source: links the b12x integration into FlashInfer and ongoing LIL fork work. Also reports real GLM serving workloads and [TP5 RTX PRO 6000 experiments with corrections](https://x.com/BrandonMusicKy/status/2106958690058436959) | Profile identifies LIL affiliation, so this is a contributor report, not independent confirmation. Trace linked commits into actual released images; TP5 results do not predict TP2 Max-Q performance |
+| [Brandon Music / @BrandonMusicKy](https://x.com/BrandonMusicKy/status/2107619278190993831), Oct 6 (HF updated Dec 26) | Priority SM120 quantization publisher ([huggingface.co/brandonmusic](https://huggingface.co/brandonmusic)) and LIL contributor: publishes Online-QAD/OPD `TrellisMX v2` and lossless `LocalSpark` `@gb202` Flare packages, links the `b12x` integration into FlashInfer, and reports GLM and [TP5 RTX PRO 6000 experiments with corrections](https://x.com/BrandonMusicKy/status/2106958690058436959) | Author benchmarks on `600 W` Workstation/Server cards or TP5 do not directly predict `300 W` TP2 Max-Q throughput; inspect `@gb202` branch cards, `DCP` KV limits, and speculation caveats separately |
 | [0xSero](https://x.com/0xSero/status/2110496681049661748), Oct 14 | Firsthand homelab workload reports involving four Sparks, four cards described as 6000s and two Intel systems; [NVMe-offload experiment](https://x.com/0xSero/status/2110495065751826628) explores running Qwen EXL3 with limited memory | Hardware edition is unspecified in the inspected homelab post. Security outcomes and offload speeds are self-reported; the inspected offload thread lacks a reproducible topology/recipe and long-context measurements |
 | [Mia / @MiaAI_lab](https://x.com/MiaAI_lab/status/2110477955923313060), Oct 14 | Priority practitioner source for TensorFold recipes and engine-aware quantization (EAQ); reports coding/tool tests on Spark and RTX 5090 and 32k/128k context checks; credits access to an RTX PRO 6000 | EAQ v1 was still undergoing final tests, with release expected in coming days. Compressed embeddings require TensorFold. Lower KL is not proof of better agent outcomes; access to a PRO 6000 is not a published Max-Q result |
 | [Rising Sun / @BizTripper](https://x.com/BizTripper/status/2110524979888669132), Oct 14 | Tests two RTX PRO 6000 Blackwell Server Edition 96 GB cards without NVLink; specifies Strata version, Qwen NVFP4, context and benchmark settings | Evaluation machine, dual Xeon and 504 GB RAM; different from Max-Q. Posted throughput does not clearly establish aggregate versus per-client accounting |
