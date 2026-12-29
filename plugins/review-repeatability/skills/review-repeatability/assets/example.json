@@ -1,0 +1,11 @@
+{
+  "reference": [1, 2, 3],
+  "documented": [1, 3, 4],
+  "runs": [
+    {"group": "A", "seconds": 125, "fix": [1, 2, 3], "minor": [], "proposed": [1, 2, 3], "anchor": true},
+    {"group": "A", "seconds": 95, "fix": [1, 3, 4], "minor": [], "proposed": [1, 3, 4]},
+    {"group": "B", "seconds": 85, "fix": [1, 2], "minor": [3], "proposed": [1, 2, 3]},
+    {"group": "B", "seconds": 103, "fix": [1, 2, 3], "minor": [], "proposed": [1, 2, 3]},
+    {"group": "A", "seconds": 112, "fix": [1, 2], "minor": [], "proposed": [1, 2, 3]}
+  ]
+}

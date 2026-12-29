@@ -1,0 +1,32 @@
+{
+  "name": "review-repeatability",
+  "version": "0.1.0",
+  "description": "Measure how often independent code reviews recover the same issues and export a shareable offline report.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "homepage": "https://github.com/fakoli/agent-plugins",
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "repeatability",
+    "offline",
+    "reports"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Review Repeatability",
+    "shortDescription": "Measure finding stability and time to verdict",
+    "longDescription": "Compare repeated reviews of one pinned change. Track which issues survive independent verification and produce a self-contained HTML report with anonymous configurations.",
+    "developerName": "Fakoli",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Use $review-repeatability:review-repeatability to compare existing reviews of this change and prepare an offline report."
+    ],
+    "capabilities": [
+      "Analysis"
+    ]
+  }
+}

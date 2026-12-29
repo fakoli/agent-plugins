@@ -60,6 +60,11 @@
       "name": "fakoli-app-design",
       "source": "./plugins/fakoli-app-design",
       "description": "Design and verify responsive application layouts, controls, graphics and offline workflows."
+    },
+    {
+      "name": "review-repeatability",
+      "source": "./plugins/review-repeatability",
+      "description": "Measure how often independent code reviews recover the same issues and export a shareable offline report."
     }
   ]
 }

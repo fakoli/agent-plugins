@@ -16,6 +16,7 @@ class PluginCatalogTests(unittest.TestCase):
         names = [entry["name"] for entry in catalog["plugins"]]
         self.assertEqual(len(names), len(set(names)))
         self.assertIn("codex-board", names)
+        self.assertIn("review-repeatability", names)
         for entry in catalog["plugins"]:
             self.assertEqual(entry["policy"]["installation"], "AVAILABLE")
             if entry["name"] == "codex-board":
