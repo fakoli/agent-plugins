@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Repeatability"
+  short_description: "Compare repeated reviews of the same code change"
+  default_prompt: "Use $review-repeatability:review-repeatability to compare repeated reviews of one change and prepare a shareable offline report."

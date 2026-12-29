@@ -32,6 +32,7 @@ codex plugin add session-improvement-loop@fakoli-agent-plugins
 | [`fakoli-app-design`](plugins/fakoli-app-design/skills/fakoli-app-design/SKILL.md) | Design and verify responsive application layouts, controls, graphics and offline workflows. |
 | `repo-graph` | Build offline system diagrams and incremental local semantic/keyword search with bounded results. |
 | [`codex-board`](#codex-board) | Coordinate named local Pi workers on approved Anvil plans in Codex and verify each change independently. |
+| [`review-repeatability`](plugins/review-repeatability/README.md) | Check whether independent reviews find the same issues and compare time to verdict in an offline HTML report. |
 
 Install any catalog entry with
 `codex plugin add <plugin-name>@fakoli-agent-plugins`.

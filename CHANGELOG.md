@@ -21,6 +21,8 @@
 
 ### Added
 
+- Review Repeatability 0.1.0 compares findings and time to verdict across
+  reviews of one change. It includes a synthetic example and an offline HTML report.
 - Codex Board coordinates local Pi workers and independent verification for
   approved Anvil plans. The Codex catalog pins the canonical Git source.
 - Codex Pi Coordination 0.5.0 adds named local Pi RPC workers for Linux.

@@ -1,0 +1,22 @@
+* {box-sizing:border-box}
+body {margin:0;background:#faf9f5;color:#162f35;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main {max-width:1050px;margin:auto;padding:4% 5% 60px}
+small {font-weight:720;color:#0c6359;letter-spacing:.13em}
+h1 {font-size:clamp(2rem,4.7vw,3.05rem);line-height:1.08;letter-spacing:-.048em;margin:.35em 0 .22em;text-wrap:balance}
+h2 {font-size:1.34rem;letter-spacing:-.025em;margin:1.65em 0 .25em}
+p {max-width:77ch;color:#41565a;margin:.35em 0 1em}
+div {overflow:auto;border:1px solid #d7dfda;border-radius:9px;background:#fff}
+table {border-collapse:collapse;text-align:right;width:100%;font-size:.92rem}
+th,td {white-space:nowrap;padding:11px 12px;border-bottom:1px solid #dae3de}
+thead {color:#234e52;background:#edf1eb;font-size:.86rem}
+th:first-child {text-align:left;position:sticky;left:0;background:white;box-shadow:1px 0 #e1e7e2}
+thead th:first-child {background:#edf1eb}
+tbody tr:last-child>* {border-bottom:none}
+.Fix {background:#e0f4e8;color:#085443;font-weight:600}
+.Minor {background:#fff3d8;color:#734407}
+.Absent,.Invalid,.Dropped {background:#fdf0e9;color:#853819}
+.key,footer {font-size:.86rem;margin-top:1em;max-width:none;color:#4a5a5d}
+footer {border-top:1px solid #c5d3ce;padding-top:1.3em;margin-top:2em}
+@media(max-width:680px){main{padding:25px 15px}table{font-size:.83rem}th,td{padding:9px 8px}body{font-size:.95rem}}
+@media print{main{padding:0}div{overflow:visible;break-inside:avoid}th,td,thead{font-size:8pt;padding:4px}th:first-child{position:static}h2,p{break-after:avoid}}
+.result {max-width:none;background:#eaf1ed;border-left:4px solid #1d7565;padding:1em;color:#133c36;font-weight:620}
