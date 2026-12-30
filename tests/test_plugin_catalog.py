@@ -23,7 +23,7 @@ class PluginCatalogTests(unittest.TestCase):
                 self.assertEqual(entry["source"], {
                     "source": "url",
                     "url": "https://github.com/fakoli/codex-board.git",
-                    "sha": "4d13e5c9e87f88b96efb675aecfc514817de196f",
+                    "sha": "b2a7329bbd77c05e1fb2901eae92706719e134f0",
                 })
                 self.assertEqual(entry["category"], "Productivity")
                 self.assertEqual(entry["policy"], {"installation": "AVAILABLE", "authentication": "ON_INSTALL"})
