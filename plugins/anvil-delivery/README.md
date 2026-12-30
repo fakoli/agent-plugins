@@ -8,6 +8,18 @@ agents. Anvil State tracks the work across sessions.
 | `$anvil-continuous-delivery` | Start with a PRD, resolve decisions, plan tasks and deliver reviewed changes. |
 | `$anvil-swarm` | Start with existing tasks. Coordinate workers and independent reviewers across one or more approved PRDs. |
 
+## Handle review fixes
+
+With `$anvil-continuous-delivery`, group findings on the same commit before
+requesting another review. For example, two reviewers report the same parser
+bug and a third reports a missing error message. Reproduce both failures,
+check each fix with a focused test, and submit the two repairs together
+when the task scope allows. Keep required checks running.
+
+Run full qualification on the combined candidate and share the results before
+sign-off. If a late finding changes the commit, qualify the new version and
+obtain fresh approvals. See the [review workflow](skills/anvil-continuous-delivery/SKILL.md#group-fixes-by-reviewed-commit).
+
 ## Run a swarm
 
 In your project, replace the example PRD IDs with your own. In Claude Code,

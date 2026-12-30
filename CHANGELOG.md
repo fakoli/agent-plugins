@@ -4,6 +4,11 @@
 
 ### Changed
 
+- Anvil Delivery 0.2.3 groups review findings by commit in
+  `$anvil-continuous-delivery`, runs focused checks between fixes and reserves
+  full qualification for the combined candidate. Required checks and independent
+  approvals still apply.
+
 - Anvil Delivery 0.2.2 updates `$anvil-swarm` and `$anvil-continuous-delivery`
   for `anvil-rs` (`--cwd`, `--prd`, `list --waves`), adds the speed, quota, and
   reliability playbook (stacked slices, operator-neutral local-first

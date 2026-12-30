@@ -74,10 +74,32 @@ Authors are never independent reviewers. Every PR requires:
    - Always reuse the same `--out` directory without `--fresh` and push **direct commits (no force-push)** across Round 2+ deltas.
    - Only when multiple PRs queue simultaneously behind single-GPU local serialization, burst overflow concurrent PR reviews onto enabled subscription harnesses with `--concurrency-preset parallel` (never bypass `disabled_harnesses`).
 2. **Three distinct independent review angles** recorded on the PR for whole-task acceptance:
-   - **Angle 1 (`verifier`):** Build, lint, full tests, live CLI/E2E/container checks, policy guards, and public-safe hygiene.
+   - **Angle 1 (`verifier`):** Check affected behavior during repairs. For final approval, verify the build, lint, full tests, live CLI/E2E/container checks, policy guards and public-safe hygiene.
    - **Angle 2 (`rev-security`):** Auth, injection/SSRF/CSRF, symlink/TOCTOU/lock safety, concurrency, crash recovery, and secret hygiene.
    - **Angle 3 (`rev-design`):** PRD/API contract fidelity, schema/replay parity, architecture cleanliness, and acceptance criteria coverage.
-3. Any blocking finding (`MUST FIX` or `Request Changes`) fails the gate: fix in the worktree with a direct commit, push, re-verify, and obtain fresh `Approve` / `PASS` on the new head SHA before merge.
+3. A blocking finding (`MUST FIX` or `Request Changes`) holds the merge. Use the following workflow for review fixes.
+
+#### Group fixes by reviewed commit
+
+- **Collect findings.** Record reports as they arrive. Let reviews and checks
+  already running on that commit finish. Combine duplicates and track each
+  distinct issue to a fix or an authorized disposition. Address confirmed
+  security or data-loss risks immediately. Retry missing or timed-out reviews
+  before accepting the candidate.
+- **Test each repair.** Reproduce the failure and run the regression test and
+  checks for affected behavior. Group related fixes into one direct commit
+  where claims permit. Request fresh review of the combined head once per
+  round. Keep required task checks, submission evidence and CI on schedule.
+  Focused tests alone cannot authorize a merge.
+- **Qualify the final candidate.** Once focused tests pass and no actionable
+  findings remain, run the full suite and required platform and end-to-end
+  checks once on the combined commit. Run any checks needed for review early.
+  Give the verifier the results before final sign-off. Reuse a passing check
+  only if the gate allows it and the commit, base, inputs and environment match.
+- **Recheck late findings.** If a finding still applies, resolve it before
+  merging. A changed head requires fresh qualification, Anvil Review approval,
+  all three independent passes and required CI on the new SHA. Recheck affected
+  evidence and reviews if the base or inputs change. Keep all owner gates.
 
 ### Step 4: Active CI Watch, Serialized Merge, and Strict Closeout
 Use one serialized merge shepherd to prevent `main` races:
