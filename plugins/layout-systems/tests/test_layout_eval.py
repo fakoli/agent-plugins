@@ -227,6 +227,37 @@ class TestLayoutEvalCLI(unittest.TestCase):
             self.assertTrue(payload["winner_eligible"])
             self.assertGreater(payload["rankings"][0]["total_score"], payload["rankings"][1]["total_score"])
 
+    def test_text_outputs_errors_and_max_dimension_precision(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            btn = self._write(
+                root,
+                "btn.css",
+                ".button { max-width: 32px; max-height: 32px; min-width: 48px; min-height: 48px; }\n",
+            )
+            bad = self._write(root, "bad.css", ".btn { min-height: 32px; padding: 15px; }\n")
+
+            scan_m3 = json.loads(run_eval("scan", "--system", "material-3", str(btn), "--json").stdout)
+            self.assertEqual(scan_m3["total_score"], 100, msg=scan_m3["findings"])
+            scan_f2 = json.loads(run_eval("scan", "--system", "fluent-2", str(btn), "--json").stdout)
+            self.assertEqual(scan_f2["total_score"], 100, msg=scan_f2["findings"])
+
+            scan_txt = run_eval("scan", "--system", "fluent-2", str(bad))
+            self.assertEqual(scan_txt.returncode, 0, msg=scan_txt.stderr)
+            self.assertIn("## Layout Eval — `fluent-2`", scan_txt.stdout)
+            self.assertIn("### Findings", scan_txt.stdout)
+
+            cmp_txt = run_eval("compare-variants", "--system", "fluent-2", str(btn), str(bad))
+            self.assertEqual(cmp_txt.returncode, 0, msg=cmp_txt.stderr)
+            self.assertIn("## Variant Comparison — `fluent-2`", cmp_txt.stdout)
+            self.assertIn("Top-ranked:", cmp_txt.stdout)
+
+            missing = run_eval("scan", "--system", "fluent-2", str(root / "nope.css"))
+            self.assertNotEqual(missing.returncode, 0)
+
+            too_few = run_eval("compare-variants", "--system", "fluent-2", str(btn))
+            self.assertNotEqual(too_few.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

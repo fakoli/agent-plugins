@@ -125,6 +125,31 @@ class TestLayoutRefCLI(unittest.TestCase):
             for sys_id in ("apple-hig", "material-3", "fluent-2", "carbon", "ant-design"):
                 self.assertIn(f"`{sys_id}`", cmp_res.stdout)
 
+    def test_full_format_raw_doc_category_and_error_exits(self) -> None:
+        full_res = run_cli("get", "material-3:canonical-list-detail", "--format", "full")
+        self.assertEqual(full_res.returncode, 0, msg=full_res.stderr)
+        self.assertIn("When to use:", full_res.stdout)
+        self.assertIn("Source:", full_res.stdout)
+
+        raw_res = run_cli("doc", "material-3:density", "--raw")
+        self.assertEqual(raw_res.returncode, 0, msg=raw_res.stderr)
+        self.assertTrue(raw_res.stdout.startswith("---\n"))
+
+        cat_res = run_cli("index", "--category", "breakpoints", "--json")
+        self.assertEqual(cat_res.returncode, 0, msg=cat_res.stderr)
+        cat_rows = json.loads(cat_res.stdout)
+        self.assertTrue(cat_rows)
+        self.assertTrue(all(r["category"] == "breakpoints" for r in cat_rows))
+
+        for bad_args in (
+            ("get", "apple-hig:does-not-exist"),
+            ("doc", "apple-hig/does-not-exist"),
+            ("doc", "apple-hig/right-to-left", "--section", "No Such Heading"),
+            ("compare", "no-such-topic"),
+        ):
+            res = run_cli(*bad_args)
+            self.assertNotEqual(res.returncode, 0, msg=f"Expected failure for {bad_args}")
+
 
 if __name__ == "__main__":
     unittest.main()
