@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Layout Systems logo">
+  <!-- 10% empty margin baked in: active artboard sits within x:14..114, y:14..114 -->
+  <rect x="14" y="14" width="100" height="100" rx="18" fill="#111827" stroke="#60A5FA" stroke-width="4"/>
+  <!-- Top bar region -->
+  <rect x="26" y="26" width="76" height="14" rx="4" fill="#38BDF8"/>
+  <!-- Leading rail / sidebar region -->
+  <rect x="26" y="48" width="22" height="54" rx="4" fill="#A78BFA"/>
+  <!-- Primary pane region -->
+  <rect x="56" y="48" width="46" height="28" rx="4" fill="#F8FAFC"/>
+  <!-- Supporting dual modules -->
+  <rect x="56" y="82" width="20" height="20" rx="4" fill="#34D399"/>
+  <rect x="82" y="82" width="20" height="20" rx="4" fill="#FBBF24"/>
+</svg>

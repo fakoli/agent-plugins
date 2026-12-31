@@ -1,0 +1,235 @@
+{
+  "schema_version": "layout-reference/v1",
+  "system": "fluent-2",
+  "skill": "fluent-2-layout",
+  "spec_version": "Fluent 2 Layout",
+  "retrieved_at": "2026-12-31",
+  "source_urls": [
+    "https://fluent2.microsoft.design/layout"
+  ],
+  "entries": [
+    {
+      "id": "fluent-2:spacing-ramp",
+      "system": "fluent-2",
+      "component": "Global Spacing Ramp",
+      "category": "spacing",
+      "title": "Apply the 4px multi-platform spacing ramp (sizeNone to size560; no size440)",
+      "summary": "17-step 4px ramp (token suffix = value×10) mapped to iOS PT, Android DP, and Web React PX; 2/6/10 compensate for Fluent icon padding; measured from bounding boxes; no size440 exists.",
+      "when_to_use": [
+        "Setting internal component padding, pattern gaps, layout separation, and responsive spacer step-ups"
+      ],
+      "rules": [
+        "Use all 17 tokens: sizeNone (0), size20 (2), size40 (4), size60 (6), size80 (8), size100 (10), size120 (12), size160 (16), size200 (20), size240 (24), size280 (28), size320 (32), size360 (36), size400 (40), size480 (48), size520 (52), size560 (56).",
+        "Do NOT invent size440 (44) — ramp jumps from size400 to size480; suffix = value×10 (size160 = 16, not 160px).",
+        "Reserve 2, 6, and 10 specifically for aligning Fluent icons onto the 4px grid.",
+        "Measure from element bounding boxes; apply Responsive spacing across components, patterns, AND layouts.",
+        "Protect mobile touch targets: 44×44 (iOS/Web PT/PX) and 48×48 (Android DP)."
+      ],
+      "tokens_used": ["sizeNone..size560 (no size440)", "2/6/10 icon steps", "PT/DP/PX", "44x44 iOS/Web", "48x48 Android"],
+      "do": [
+        "Use the complete 17-token ramp and scale spacers across component, pattern, and layout tiers."
+      ],
+      "dont": [
+        "Hallucinate size440, size140, size600, or shrink touch targets below 44×44 / 48×48."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Complete 17-token Fluent 2 Global Spacing Ramp",
+        "code": ":root {\n  --f2-size-none: 0px; --f2-size-20: 2px; --f2-size-40: 4px; --f2-size-60: 6px; --f2-size-80: 8px;\n  --f2-size-100: 10px; --f2-size-120: 12px; --f2-size-160: 16px; --f2-size-200: 20px;\n  --f2-size-240: 24px; --f2-size-280: 28px; --f2-size-320: 32px; --f2-size-360: 36px;\n  --f2-size-400: 40px; /* no size440 */ --f2-size-480: 48px; --f2-size-520: 52px; --f2-size-560: 56px;\n}"
+      },
+      "tags": ["spacing", "ramp", "4px-grid", "tokens", "touch-targets", "multi-platform"],
+      "detail_doc": "references/global-spacing-ramp.md",
+      "source_url": "https://fluent2.microsoft.design/layout"
+    },
+    {
+      "id": "fluent-2:spacing-hierarchy",
+      "system": "fluent-2",
+      "component": "Spacing, Proximity & Optical Rhythm",
+      "category": "hierarchy",
+      "title": "Use empty space for hierarchy and adjust spacers optically for rhythm",
+      "summary": "Close proximity binds items, uniform spacing signals equal weight without dividers, tight packing causes item invisibility, and spacers should adjust optically rather than repeat blindly.",
+      "when_to_use": [
+        "Separating sections without divider lines or aligning lists with uneven icon widths"
+      ],
+      "rules": [
+        "Close proximity creates groups without lines; equal spacing patterns signal equal weight and implied connection.",
+        "Give high-importance elements extra surrounding white space; tightly packed items may be overlooked individually.",
+        "Adjust spacers for consistent visual rhythm — do not use identical spacers if it breaks a pattern (e.g., lists: center icons, left-align text)."
+      ],
+      "tokens_used": ["proximity", "equal-weight cadence", "optical spacer adjustment"],
+      "do": [
+        "Adjust spacers around variable-width icons so icons center-align and labels share one crisp left edge."
+      ],
+      "dont": [
+        "Blindly repeat identical gaps if uneven icons stagger text labels."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Optical list alignment: centered icon slot + uniform left text edge",
+        "code": ".f2-nav-item { display: grid; grid-template-columns: 24px 1fr; align-items: center; column-gap: var(--f2-size-120); min-height: 44px; }\n.f2-nav-item__icon { justify-self: center; }"
+      },
+      "tags": ["proximity", "hierarchy", "white-space", "optical-alignment", "lists"],
+      "detail_doc": "references/spacing-and-proximity.md",
+      "source_url": "https://fluent2.microsoft.design/layout"
+    },
+    {
+      "id": "fluent-2:grid-anatomy",
+      "system": "fluent-2",
+      "component": "Grid Anatomy",
+      "category": "grid",
+      "title": "Build grids from 3 elements (columns, gutters, margins) grouped into regions",
+      "summary": "Fluent 2 grids combine three elements—columns (commonly 12), 4px-multiple gutters, and fixed/percentage margins outside columns AND rows—grouped into regions using fixed, stretch, or hybrid scaling.",
+      "when_to_use": [
+        "Establishing page-level structural grids and choosing fixed, stretch, or hybrid scaling"
+      ],
+      "rules": [
+        "Combine the 3 grid elements: columns (12-col default divides by 2, 3, 4, 6), 4px-multiple gutters, and fixed/percentage margins outside columns AND rows.",
+        "Group columns/rows/modules into regions; give the most important content the largest grid region.",
+        "Choose fixed, stretch, or hybrid grid behavior to match content type."
+      ],
+      "tokens_used": ["3 elements: columns, gutters, margins", "regions", "fixed | stretch | hybrid"],
+      "do": [
+        "Allocate the widest region to primary workspace content (illustrative: 8 of 12 columns)."
+      ],
+      "dont": [
+        "Use non-4px-multiple gutters or equal-size regions for unequal-priority content."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Illustrative 12-column grid with base-unit gutters",
+        "code": ".f2-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--f2-size-160); padding-inline: var(--f2-size-160); }\n.f2-region-primary { grid-column: span 8; } .f2-region-side { grid-column: span 4; }"
+      },
+      "tags": ["grid", "columns", "gutters", "margins", "regions", "12-column"],
+      "detail_doc": "references/grid-anatomy.md",
+      "source_url": "https://fluent2.microsoft.design/layout"
+    },
+    {
+      "id": "fluent-2:grid-types",
+      "system": "fluent-2",
+      "component": "Four Grid Types",
+      "category": "grid",
+      "title": "Select Baseline, 12-Column, Manuscript, or Modular grids by content shape",
+      "summary": "Choose Baseline (absolute horizontal rows for multi-column text), Column (12-col web default), Manuscript (single-column optimal line length), or Modular (column-grid matrix of combinable cells).",
+      "when_to_use": [
+        "Matching grid topology to editorial reading, web apps, dashboards, or card matrices"
+      ],
+      "rules": [
+        "Baseline grid: align text baselines to a specific absolute horizontal grid (best across multiple columns).",
+        "Column grid: default 12-col web scaffold divisible into halves, thirds, fourths, and sixths.",
+        "Manuscript grid: single continuous column framed by margins for optimal line length.",
+        "Modular grid: variation of column grid with intersecting rows creating combinable cell modules."
+      ],
+      "tokens_used": ["baseline", "12-column", "manuscript", "modular"],
+      "do": [
+        "Use Manuscript grids for long-form prose and Modular grids for KPI/asset matrices."
+      ],
+      "dont": [
+        "Stretch long-form body text across all 12 columns of an ultra-wide screen."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Illustrative Manuscript vs. Modular grid patterns",
+        "code": ".f2-manuscript { max-width: 68ch; margin-inline: auto; }\n.f2-modular { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--f2-size-160); }"
+      },
+      "tags": ["grid-types", "baseline", "column-grid", "manuscript", "modular"],
+      "detail_doc": "references/grid-types.md",
+      "source_url": "https://fluent2.microsoft.design/layout"
+    },
+    {
+      "id": "fluent-2:alignment-model",
+      "system": "fluent-2",
+      "component": "Alignment Model",
+      "category": "alignment",
+      "title": "Use opposite-axis mental model across vertical, horizontal, object & central",
+      "summary": "Position foreground active elements using Vertical (horizontal plane), Horizontal (vertical edges), Object (center variable icons/graphics, left-align text), and Central (focus away from other UI).",
+      "when_to_use": [
+        "Polishing mixed icon/avatar + text rows, toolbars, empty states, and spotlight cards"
+      ],
+      "rules": [
+        "Remember alignment by how objects move: Vertical aligns top/center/bottom on one horizontal plane; Horizontal aligns left/center/right edges.",
+        "Consistent horizontal rhythm drives legibility and ease of use for foreground active elements.",
+        "Object alignment: center-align variable-width images/graphics/icons; left-align accompanying text.",
+        "Central alignment: concentrate focus on one element and away from surrounding UI."
+      ],
+      "tokens_used": ["vertical", "horizontal", "object", "central"],
+      "do": [
+        "Center icons inside a fixed leading slot while left-aligning adjacent text."
+      ],
+      "dont": [
+        "Confuse vertical alignment with column stacking or center-align dense forms."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Object alignment (centered icon + start text) and central spotlight",
+        "code": ".f2-object-row { display: flex; align-items: center; gap: var(--f2-size-120); }\n.f2-object-row__media { width: 32px; height: 32px; display: grid; place-items: center; flex: none; }\n.f2-spotlight { display: grid; place-items: center; text-align: center; }"
+      },
+      "tags": ["alignment", "vertical", "horizontal", "object-alignment", "central-alignment"],
+      "detail_doc": "references/alignment-system.md",
+      "source_url": "https://fluent2.microsoft.design/layout"
+    },
+    {
+      "id": "fluent-2:breakpoints-composition",
+      "system": "fluent-2",
+      "component": "Breakpoints & Responsive vs. Adaptive Composition",
+      "category": "breakpoints",
+      "title": "Target 6 size classes (320–1920+) with inclusive CSS queries & hybrid shells",
+      "summary": "Respond to screen size, platform, and orientation across 6 ranges (small 320–479 to xxx-large 1920+) avoiding the upstream strict </> 1px dead-zone quirk; compose via responsive, adaptive (progressive enhancement), or hybrid.",
+      "when_to_use": [
+        "Defining CSS media queries and deciding between fluid responsive vs. adaptive progressive enhancement"
+      ],
+      "rules": [
+        "Use 6 ranges: small 320–479, medium 480–639, large 640–1023, x-large 1024–1365, xx-large 1366–1919, xxx-large 1920+.",
+        "Avoid 1px dead zones from upstream strict </> table text; use inclusive mobile-first min-width queries.",
+        "Responsive = single fluid layout; Adaptive = multiple fixed layouts + capability markup ('progressive enhancement'); Hybrid mixes both."
+      ],
+      "tokens_used": ["320-479", "480-639", "640-1023", "1024-1365", "1366-1919", "1920+"],
+      "do": [
+        "Combine fluid responsive content grids inside adaptive breakpoint shells."
+      ],
+      "dont": [
+        "Copy strict < 479 / > 1024 queries verbatim and create 1px dead-zone gaps."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Inclusive mobile-first Fluent 2 breakpoint queries",
+        "code": "/* small: base (<= 479px) */\n@media (min-width: 480px)  { /* medium */ }\n@media (min-width: 640px)  { /* large */ }\n@media (min-width: 1024px) { /* x-large */ }\n@media (min-width: 1366px) { /* xx-large */ }\n@media (min-width: 1920px) { /* xxx-large */ }"
+      },
+      "tags": ["breakpoints", "responsive", "adaptive", "progressive-enhancement", "media-queries"],
+      "detail_doc": "references/breakpoints-and-composition.md",
+      "source_url": "https://fluent2.microsoft.design/layout"
+    },
+    {
+      "id": "fluent-2:responsive-techniques",
+      "system": "fluent-2",
+      "component": "Five Responsive Techniques",
+      "category": "adaptability",
+      "title": "Apply Reposition, Resize, Reflow, Show/Hide, and Re-architect systematically",
+      "summary": "Five viewport/orientation responses: Reposition (vertical→horizontal), Resize (hero + varied margins), Reflow (1→2 columns), Show/Hide (lean vs rich metadata), Re-architect (progressive disclosure).",
+      "when_to_use": [
+        "Designing deliberate viewport and orientation transitions across devices"
+      ],
+      "rules": [
+        "Reposition: move stacked elements horizontally to follow natural LTR reading order.",
+        "Resize: stretch hero full-width and vary margins on content underneath for hierarchy.",
+        "Reflow: flow 1 column of text into 2 columns above the fold based on size & orientation.",
+        "Show/hide: show image/title/link on small screens; add persona/date/description when space permits.",
+        "Re-architect: fork/collapse topology (e.g., list beside details ↔ single focused view) as viewport progressive disclosure."
+      ],
+      "tokens_used": ["reposition", "resize", "reflow", "show/hide", "re-architect"],
+      "do": [
+        "Vary margins between hero and body sections during Resize to maintain clear hierarchy."
+      ],
+      "dont": [
+        "Hide essential actions with Show/hide without an accessible path to reach them."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Fluent 2 Show/Hide + Re-architect pattern",
+        "code": ".f2-split { display: grid; grid-template-columns: 1fr; gap: var(--f2-size-160); }\n.f2-card-meta-extra { display: none; }\n@media (min-width: 640px) { .f2-card-meta-extra { display: flex; gap: var(--f2-size-80); } }\n@media (min-width: 1024px) { .f2-split { grid-template-columns: 320px 1fr; } }"
+      },
+      "tags": ["responsive-techniques", "reposition", "resize", "reflow", "show-hide", "re-architect"],
+      "detail_doc": "references/responsive-techniques.md",
+      "source_url": "https://fluent2.microsoft.design/layout"
+    }
+  ]
+}

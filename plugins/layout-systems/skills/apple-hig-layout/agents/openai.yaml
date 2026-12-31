@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple HIG Layout"
+  short_description: "Apple HIG layout, spatial visionOS, safe area, tvOS, and RTL guidance"
+  default_prompt: "Use $apple-hig-layout to design or review an Apple layout for size classes, safe areas, Dynamic Type, and RTL mirroring."

@@ -1,0 +1,404 @@
+{
+  "schema_version": "layout-reference/v1",
+  "system": "material-3",
+  "skill": "material-3-layout",
+  "spec_version": "Material Design 3 Layout (2026)",
+  "retrieved_at": "2026-12-31",
+  "source_urls": [
+    "https://m3.material.io/foundations/layout/scaffold/bars",
+    "https://m3.material.io/foundations/layout/scaffold/rails",
+    "https://m3.material.io/foundations/layout/scaffold/panes",
+    "https://m3.material.io/foundations/layout/breakpoints",
+    "https://m3.material.io/foundations/layout/canonical-examples/overview",
+    "https://m3.material.io/foundations/layout/canonical-examples/feed",
+    "https://m3.material.io/foundations/layout/canonical-examples/list-detail",
+    "https://m3.material.io/foundations/layout/canonical-examples/supporting-pane",
+    "https://m3.material.io/foundations/layout/grids-spacing/grids",
+    "https://m3.material.io/foundations/layout/grids-spacing/spacing",
+    "https://m3.material.io/foundations/layout/grids-spacing/density",
+    "https://m3.material.io/foundations/layout/bidirectionality-rtl"
+  ],
+  "entries": [
+    {
+      "id": "material-3:layout-scaffold",
+      "system": "material-3",
+      "component": "Layout Scaffold & Bars",
+      "category": "scaffold",
+      "title": "Frame screens with safety regions, top/bottom bars, rails, and panes",
+      "summary": "M3 structures every screen into safety regions, bars (single-pane or full-window span; top app bar below safety, bottom nav 3–5 views above safety), rails, and panes.",
+      "when_to_use": [
+        "Bootstrapping any M3 app shell across phone, tablet, foldable, and desktop"
+      ],
+      "rules": [
+        "Place bars adjacent to safety regions; never put primary content inside safety regions.",
+        "Bars may span either a single pane or the full window width.",
+        "Top app bar sits below the top safety region with a title and 1–2 essential actions (e.g., search, back).",
+        "Bottom navigation bar holds 3–5 primary views on Compact/Medium, above the bottom safety region."
+      ],
+      "tokens_used": ["safety-region", "bar (single-pane | full-window)", "1-2 top actions", "3-5 bottom views"],
+      "do": [
+        "Keep one shared scaffold per app shell and swap slot contents by breakpoint."
+      ],
+      "dont": [
+        "Place primary controls inside OS status/gesture safety regions or stretch bottom nav bars onto desktops."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "M3 four-region scaffold in responsive CSS Grid",
+        "code": ".m3-scaffold { display: grid; min-height: 100dvh; grid-template-areas: \"bar\" \"pane\" \"nav\"; grid-template-rows: auto 1fr auto; }\n@media (min-width: 600px) { .m3-scaffold { grid-template-areas: \"rail bar\" \"rail pane\"; grid-template-columns: 80px 1fr; grid-template-rows: auto 1fr; } }"
+      },
+      "tags": ["scaffold", "bars", "safety-region", "top-app-bar", "navigation-bar"],
+      "detail_doc": "references/scaffold-bars.md",
+      "source_url": "https://m3.material.io/foundations/layout/scaffold/bars"
+    },
+    {
+      "id": "material-3:scaffold-rails",
+      "system": "material-3",
+      "component": "Scaffold Rails & XR Orbiters",
+      "category": "scaffold",
+      "title": "Populate compact top/bottom rails, 4-side large rails, and XR orbiters",
+      "summary": "Rails fill perimeter space around panes (or float above them): compact screens use top/bottom rails for toolbars, chat inputs, and FABs; large screens add leading nav rails, trailing companion rails, and XR orbiters.",
+      "when_to_use": [
+        "Placing floating toolbars, chat input bars, FABs, navigation rails, vertical toolbars, or XR orbiters"
+      ],
+      "rules": [
+        "Compact screens use top/bottom rail slots for toolbars (above nav bar), chat inputs, FABs, and primary controls.",
+        "Larger screens support rails on all 4 sides: leading navigation rail + trailing companion rail (e.g., vertical toolbar).",
+        "In Android XR full space, rails can adapt into orbiters floating outside the main visible pane."
+      ],
+      "tokens_used": ["top/bottom rail (compact)", "leading nav rail", "trailing companion rail", "XR orbiter"],
+      "do": [
+        "Place pane-modifying secondary tools in a trailing companion rail on large screens."
+      ],
+      "dont": [
+        "Assume rails only exist as left-hand desktop navigation columns."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Compact bottom toolbar rail promoting to leading + trailing rails",
+        "code": ".m3-rail-layout { display: grid; grid-template-areas: \"pane\" \"bottom-rail\" \"nav\"; grid-template-rows: 1fr auto auto; }\n@media (min-width: 840px) { .m3-rail-layout { grid-template-areas: \"nav-rail pane companion-rail\"; grid-template-columns: 80px minmax(0, 1fr) 72px; grid-template-rows: 1fr; } }"
+      },
+      "tags": ["scaffold", "rails", "companion-rail", "fab", "toolbar", "xr-orbiter"],
+      "detail_doc": "references/scaffold-rails.md",
+      "source_url": "https://m3.material.io/foundations/layout/scaffold/rails"
+    },
+    {
+      "id": "material-3:scaffold-panes",
+      "system": "material-3",
+      "component": "Scaffold Panes, Resizing & Accessibility",
+      "category": "scaffold",
+      "title": "Enforce 1–3 panes, 50% split math, 412dp/400dp XL specs, and focus rules",
+      "summary": "All M3 layouts use 1–3 visible panes (>=1 flexible): split-pane centers the spacer (nav + pane1 = 50%, pane2 = 50%), XL 3-pane uses 412dp fixed + 400dp side sheet max, drag handles snap to 360/412dp, and modes enforce focus order.",
+      "when_to_use": [
+        "Architecting resizable multi-pane apps, foldables, 3-pane XL desktops, or XR spatial panels"
+      ],
+      "rules": [
+        "Show 1–3 visible panes max (XL rec 2, other 1 or 3); every layout needs >=1 flexible pane.",
+        "Split-pane with nav rail/drawer: nav + pane1 = 50% and pane2 = 50% (bottom nav/no nav = 50%/50%).",
+        "XL 3-pane adds a standard side sheet (default max 400dp) alongside a 412dp recommended fixed pane; expanded rail stays visible, collapses, or hides.",
+        "Drag handles snap to 360dp, 412dp, or centered spacer via tap/double-tap/long-press; default resizing is persistent (Supporting Pane is temporary).",
+        "Match accessibility focus order to display mode (co-planar visual, modal floating trap+return, non-modal free, docked)."
+      ],
+      "tokens_used": ["1-3 panes max", "nav+pane1=50%", "360dp/412dp snap", "400dp side sheet max", "co-planar|floating|docked"],
+      "do": [
+        "Use explicit containment on disconnected Android XR spatial panels."
+      ],
+      "dont": [
+        "Ship >3 visible panes or make every pane fixed width with zero flexible canvas."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Split-pane 50% centered-spacer math compensating for 80px rail",
+        "code": ".m3-split-pane {\n  display: grid;\n  grid-template-columns: 80px minmax(0, calc(50% - 40px)) minmax(0, 50%);\n}"
+      },
+      "tags": ["panes", "split-pane", "drag-handle", "360dp", "412dp", "side-sheet", "focus-order"],
+      "detail_doc": "references/scaffold-panes.md",
+      "source_url": "https://m3.material.io/foundations/layout/scaffold/panes"
+    },
+    {
+      "id": "material-3:breakpoints",
+      "system": "material-3",
+      "component": "Breakpoints & Component Swapping",
+      "category": "breakpoints",
+      "title": "Adapt across 5 width breakpoints using Reveal, Divide, Resize, Reposition, Swap",
+      "summary": "Target Compact (<600dp), Medium (600–839), Expanded (840–1199), Large (1200–1599), and XL (1600+) plus Android height breakpoints using M3's 5 adaptation levers and both equivalent Navigation swap tracks.",
+      "when_to_use": [
+        "Planning multi-device responsiveness across phones, foldables, tablets, and desktops"
+      ],
+      "rules": [
+        "Use 5 width breakpoints: <600, 600–839, 840–1199, 1200–1599, 1600+ dp (plus Android height breakpoints).",
+        "Keep Medium 2-pane only for low-density views; keep immersive tasks single-pane even at Expanded.",
+        "Resize cards/margins to preserve 40–60 characters per line for body prose.",
+        "Swap only equivalent components across two nav tracks: Nav Bar ↔ Collapsed Rail; Modal Expanded Rail ↔ Standard Expanded Rail."
+      ],
+      "tokens_used": ["<600", "600-839", "840-1199", "1200-1599", "1600+ dp", "40-60ch"],
+      "do": [
+        "Promote collapsed nav rail to standard expanded rail on Large/XL screens."
+      ],
+      "dont": [
+        "Swap non-equivalent roles (button ↔ menu) or leave a phone bottom bar untouched on desktop."
+      ],
+      "sample": {
+        "language": "kotlin",
+        "title": "Jetpack Compose adaptive navigation suite",
+        "code": "val navType = when {\n    windowWidthDp < 600 -> NavigationSuiteType.NavigationBar\n    windowWidthDp < 1200 -> NavigationSuiteType.NavigationRail\n    else -> NavigationSuiteType.NavigationDrawer\n}"
+      },
+      "tags": ["breakpoints", "window-size-classes", "navigation-rail", "swappable-components"],
+      "detail_doc": "references/breakpoints.md",
+      "source_url": "https://m3.material.io/foundations/layout/breakpoints"
+    },
+    {
+      "id": "material-3:canonical-feed",
+      "system": "material-3",
+      "component": "Canonical Feed Layout",
+      "category": "pattern",
+      "title": "Configurable card-grid feed that reflows cleanly across breakpoints",
+      "summary": "Arrange browsable cards (news, photos, courses, social) in a single-column Compact stack expanding to multi-column, varied-proportion grids on Medium through Extra-large while preserving position-based order.",
+      "when_to_use": [
+        "Discovery-heavy surfaces: news feeds, course catalogs, photo galleries, social streams"
+      ],
+      "rules": [
+        "Compact (<600dp): stack feed cards vertically at full pane width.",
+        "Medium (600–839dp): multi-column grid or mixed-proportion panes (small cards + 1 large card).",
+        "Expanded+ (840dp+): increase column count and column width.",
+        "Reflow cards automatically on rotate/unfold/resize while keeping position-based order."
+      ],
+      "tokens_used": ["1-col compact", "2-4 col medium", "multi-span lead card"],
+      "do": [
+        "Keep horizontal gaps consistent across variable-height feed cards."
+      ],
+      "dont": [
+        "Force 4 tiny columns onto a compact phone screen."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "M3 Feed grid reflowing compact → medium → expanded",
+        "code": ".m3-feed { display: grid; gap: 16px; grid-template-columns: 1fr; }\n@media (min-width: 600px) { .m3-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); } .m3-feed__lead { grid-column: span 2; } }\n@media (min-width: 840px) { .m3-feed { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }"
+      },
+      "tags": ["canonical-layout", "feed", "cards", "grid", "reflow"],
+      "detail_doc": "references/canonical-feed.md",
+      "source_url": "https://m3.material.io/foundations/layout/canonical-examples/feed"
+    },
+    {
+      "id": "material-3:canonical-list-detail",
+      "system": "material-3",
+      "component": "Canonical List-Detail Layout",
+      "category": "pattern",
+      "title": "Two-pane parent-child exploration with state-preserving 1↔2 pane transitions",
+      "summary": "Pair list + detail panes (1 pane Compact, 1 rec / 2 Medium with bottom nav or modal rail, 2 Expanded+), showing Back only in 1-pane and selection only in 2-pane, preserving scroll and multi-select MRU pane.",
+      "when_to_use": [
+        "Parent-child hierarchies: inbox + email, threads + chat, file browser + preview, settings"
+      ],
+      "rules": [
+        "Compact = 1 pane; Medium = 1 (rec.) or 2 (use bottom nav bar or modal rail); Expanded+ = 2 panes.",
+        "Show Back button in detail view ONLY in 1-pane mode; show selected row state ONLY in 2-pane mode.",
+        "1→2 unselected shows placeholder detail; 2→1 selected shows detail+app bar (multi-select keeps MRU pane).",
+        "Persist scroll position and read/unread state across item switches."
+      ],
+      "tokens_used": ["1 pane (<600dp)", "1-2 panes (600-839dp)", "2 panes (840dp+)", "Back vs Selection"],
+      "do": [
+        "Preserve detail scroll position when toggling between list items."
+      ],
+      "dont": [
+        "Render both a detail Back button and active list selection simultaneously in 2-pane mode."
+      ],
+      "sample": {
+        "language": "tsx",
+        "title": "M3 List-Detail chrome parity logic",
+        "code": "<div className={isTwoPane ? 'grid grid-cols-[360px_1fr] gap-6' : 'grid grid-cols-1'}>\n  {(isTwoPane || !selectedId) && <ItemList activeId={isTwoPane ? selectedId : null} onSelect={onSelect} />}\n  {(isTwoPane || selectedId) && <DetailPane itemId={selectedId} showBackButton={!isTwoPane} onBack={onBack} />}\n</div>"
+      },
+      "tags": ["canonical-layout", "list-detail", "two-pane", "foldables", "selection"],
+      "detail_doc": "references/canonical-list-detail.md",
+      "source_url": "https://m3.material.io/foundations/layout/canonical-examples/list-detail"
+    },
+    {
+      "id": "material-3:canonical-supporting-pane",
+      "system": "material-3",
+      "component": "Canonical Supporting Pane Layout",
+      "category": "pattern",
+      "title": "Primary focus pane (~2/3) paired with below or fixed 360dp supporting pane",
+      "summary": "Dedicate ~2/3 to primary content and place context-dependent secondary info below (or in a bottom sheet on Compact) at Compact/Medium, or fixed 360dp leading/trailing at Expanded+ with temporary resizing.",
+      "when_to_use": [
+        "Document editing + comments/outline, video/course player + up-next lessons"
+      ],
+      "rules": [
+        "Use only when secondary content has meaning relative to primary focus (use List-Detail for parent-child).",
+        "Compact: below focus pane or inside a bottom sheet; Medium: below focus pane (flexible width).",
+        "Expanded+: leading or trailing side at fixed 360 dp (mirrors in RTL); resizing is typically temporary."
+      ],
+      "tokens_used": ["primary ~2/3", "supporting 360dp (expanded+)", "bottom sheet (compact)", "temporary resize"],
+      "do": [
+        "Keep the primary focus pane visually dominant (~2/3) on Expanded+ screens."
+      ],
+      "dont": [
+        "Split Supporting Pane 50/50 like equal peers."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "M3 Supporting Pane shifting stacked → fixed 360px side panel",
+        "code": ".m3-supporting-layout { display: grid; gap: 24px; grid-template-columns: 1fr; }\n@media (min-width: 840px) { .m3-supporting-layout { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } }"
+      },
+      "tags": ["canonical-layout", "supporting-pane", "360dp", "bottom-sheet", "focus-pane"],
+      "detail_doc": "references/canonical-supporting-pane.md",
+      "source_url": "https://m3.material.io/foundations/layout/canonical-examples/supporting-pane"
+    },
+    {
+      "id": "material-3:layered-levitate",
+      "system": "material-3",
+      "component": "Layered Custom Layout (Levitate)",
+      "category": "pattern",
+      "title": "Float a focused task pane above canonical layouts with optional scrim",
+      "summary": "Use the levitate strategy to float bounded task panes (cart review, comment reply, event compose) above context; floating is default on large screens with optional scrim, and docked panes graduate to floating/co-planar.",
+      "when_to_use": [
+        "Short self-contained subtasks benefiting from visible background context"
+      ],
+      "rules": [
+        "Extend canonical layouts using levitate floating panes (default on large screens; scrim optional).",
+        "Compact docked panes adapt to floating or co-planar at Medium/Expanded (prefer co-planar on Large).",
+        "Provide accessible controls if a floating pane supports dragging or resizing, and honor modal/non-modal focus rules."
+      ],
+      "tokens_used": ["levitate", "optional scrim (large)", "docked -> co-planar", "accessible drag/resize"],
+      "do": [
+        "Float dismissible shopping carts or quick-compose panes above product/calendar canvases."
+      ],
+      "dont": [
+        "Force full-page navigation for short contextual subtasks."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Levitate floating task pane over canonical scaffold",
+        "code": ".m3-levitate-pane { position: fixed; inset-block: 24px; inset-inline-end: 24px; width: min(400px, calc(100vw - 32px)); border-radius: 28px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); z-index: 40; }"
+      },
+      "tags": ["custom-layout", "layering", "levitate", "floating-pane", "overlay"],
+      "detail_doc": "references/layering-levitate.md",
+      "source_url": "https://m3.material.io/foundations/layout/canonical-examples/overview"
+    },
+    {
+      "id": "material-3:grids-and-rulers",
+      "system": "material-3",
+      "component": "Grids & Global Rulers",
+      "category": "grid",
+      "title": "Combine 4/8/12 column grids with 9-slot global alignment rulers",
+      "summary": "Build in sequence (columns → bars/rails → panes) and align screens using M3's 9-slot global ruler diagram (Margin, top/bottom Bar/Safety, Title, Content 1–4, Rail) plus Jetpack Compose Ruler.",
+      "when_to_use": [
+        "Aligning app bar titles, hero blocks, carousels, and full-bleed grids across screens"
+      ],
+      "rules": [
+        "Follow construction order: (1) Grid columns (4 → 8 → 12), (2) Edge bars & rails, (3) Interior panes.",
+        "Anchor key tracks on Margin, Bar/Safety (top & bottom), Title, Content 1–4, and Rail rulers.",
+        "Adjust margin rulers intentionally to pair full-bleed media with wide-margin controls like search."
+      ],
+      "tokens_used": ["4/8/12 columns", "9-slot ruler anatomy", "Compose Ruler"],
+      "do": [
+        "Align titles on a shared Title ruler across sibling screens."
+      ],
+      "dont": [
+        "Pick ad-hoc per-screen title X-offsets that jump during navigation."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Named CSS grid tracks modeling M3 margin and content rulers",
+        "code": ".m3-ruled-page { display: grid; grid-template-columns: [full-start] minmax(16px, 1fr) [content-start] minmax(0, 1120px) [content-end] minmax(16px, 1fr) [full-end]; }\n.m3-bleed { grid-column: full; } .m3-title, .m3-body { grid-column: content; }"
+      },
+      "tags": ["grid", "rulers", "alignment", "margins", "compose-rulers"],
+      "detail_doc": "references/grids-and-rulers.md",
+      "source_url": "https://m3.material.io/foundations/layout/grids-spacing/grids"
+    },
+    {
+      "id": "material-3:spacing-grouping",
+      "system": "material-3",
+      "component": "Expressive Spacing & Grouping",
+      "category": "spacing",
+      "title": "Apply explicit vs. implicit grouping, Gestalt cues, and focal surfaces",
+      "summary": "Group via outlines/cards (explicit) or proximity/negative space (implicit), direct attention via Rhythm, Similarity, Proximity, and Continuity, and pair generous space with the brightest surfaces on focal points.",
+      "when_to_use": [
+        "Choosing between bordered cards and whitespace grouping across mobile and desktop"
+      ],
+      "rules": [
+        "Use explicit grouping (outlines, dividers, cards) for clear boundaries/interactivity; implicit proximity for carousels and captions.",
+        "Enforce Rhythm, Similarity (uniform thumbnail alignment), Proximity (actions beside target), and Continuity (unified chip rows).",
+        "Pair generous negative space with the brightest surfaces on focal points; open up spacing on desktop."
+      ],
+      "tokens_used": ["explicit vs implicit", "rhythm", "similarity", "proximity", "continuity"],
+      "do": [
+        "Standardize thumbnail sizes and leading edges even when source photos differ in aspect ratio."
+      ],
+      "dont": [
+        "Wrap every text group in an outlined card when proximity alone groups it."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Explicit card vs implicit proximity grouping",
+        "code": ".m3-implicit-carousel { display: flex; gap: 8px; padding-block: 16px 24px; }\n.m3-explicit-card { border: 1px solid var(--md-sys-color-outline-variant); border-radius: 12px; padding: 16px; display: grid; gap: 12px; }"
+      },
+      "tags": ["spacing", "explicit-grouping", "implicit-grouping", "gestalt", "negative-space"],
+      "detail_doc": "references/spacing-and-grouping.md",
+      "source_url": "https://m3.material.io/foundations/layout/grids-spacing/spacing"
+    },
+    {
+      "id": "material-3:density",
+      "system": "material-3",
+      "component": "Information Density, Component Scaling & dp",
+      "category": "spacing",
+      "title": "Apply opt-in 0..-3 density (-4dp steps), preserve 48dp hit targets & dp math",
+      "summary": "Never auto-change density across breakpoints; scale steps 0..-3 (-4dp height/padding) keeping text size fixed, forbid high density on menus/snackbars/dialogs, keep opt-in defaults >=48x48dp/CSS px, and compute dp=(px*160)/density.",
+      "when_to_use": [
+        "Designing compact data tables/forms, user density toggles, or cross-DPI Android layouts"
+      ],
+      "rules": [
+        "Separate information density (spacing/margins) from component scaling; never auto-change across breakpoints/orientation.",
+        "Use steps 0, -1, -2, -3 (-4dp per step) while keeping text size constant and grouped elements centered (e.g., 20dp label-input gap).",
+        "Never apply high density to focused menus, snackbars, or dialogs.",
+        "Require opt-in below 48x48dp (48x48 CSS px); keep revert controls at 48x48; decouple visual (24dp icon / 36dp button) from 48dp hit target.",
+        "Convert pixels via dp = (width_px * 160) / screen_density (1dp = 1px @ 160dpi)."
+      ],
+      "tokens_used": ["density 0..-3", "-4dp/step", "48x48dp floor", "20dp label-input", "1dp=1px @ 160dpi"],
+      "do": [
+        "Keep a 48x48dp interaction wrapper around compact 24dp icons or 36dp-tall buttons."
+      ],
+      "dont": [
+        "Shrink dropdown menus to 38dp or drop font sizes when increasing layout density."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Opt-in M3 density scale preserving 48px hit target and fixed text size",
+        "code": ".m3-item { --md-density-step: 0; display: flex; align-items: center; min-height: 48px; font-size: 1rem; }\n.m3-item__visual { height: calc(48px + var(--md-density-step) * 4px); }"
+      },
+      "tags": ["density", "component-scaling", "touch-targets", "dp-formula", "accessibility"],
+      "detail_doc": "references/density.md",
+      "source_url": "https://m3.material.io/foundations/layout/grids-spacing/density"
+    },
+    {
+      "id": "material-3:bidirectionality-rtl",
+      "system": "material-3",
+      "component": "Bidirectionality & RTL Layout",
+      "category": "adaptability",
+      "title": "Mirror via leading/trailing while honoring media, clock, Hebrew & Persian rules",
+      "summary": "Use leading/trailing tokens with both RTL alignment and directionality (email @domain stays right); keep media players LTR, circular time clockwise, Hebrew timelines/linear progress LTR, Persian/Urdu charts LTR & ? mirrored.",
+      "when_to_use": [
+        "Supporting Arabic, Hebrew, Farsi/Persian, or Urdu interfaces across Android, Flutter, and Web"
+      ],
+      "rules": [
+        "Mirror flow from top-right using leading/trailing tokens; set both alignment AND directionality (never reverse email @domain).",
+        "Always keep media player controls/progress LTR and clock/refresh/circular progress clockwise.",
+        "Hebrew exception: timelines, media controls, and linear progress stay LTR; Persian/Urdu: graphs/charts stay LTR and ? mirrors.",
+        "Mirror badges (top-left), toolbar FAB (left), nav rails (right), text-field/chip slots, swipes, and Predictive Back."
+      ],
+      "tokens_used": ["leading/trailing", "always-LTR media", "clockwise time", "Hebrew LTR progress", "top-left badge"],
+      "do": [
+        "Use CSS logical properties (inset-inline-start/end) and explicitly mark media players direction: ltr."
+      ],
+      "dont": [
+        "Mirror clocks, circular refresh spinners, media playback bars, or email username/@domain order."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Logical RTL properties with always-LTR media exception",
+        "code": ".m3-badge { position: absolute; inset-block-start: 0; inset-inline-end: 0; }\n.m3-media-controls { direction: ltr; }\n[dir=\"rtl\"] .m3-icon-directional { transform: scaleX(-1); }"
+      },
+      "tags": ["rtl", "bidirectionality", "arabic", "hebrew", "persian", "urdu", "predictive-back"],
+      "detail_doc": "references/bidirectionality-rtl.md",
+      "source_url": "https://m3.material.io/foundations/layout/bidirectionality-rtl"
+    }
+  ]
+}

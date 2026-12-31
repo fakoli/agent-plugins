@@ -1,0 +1,403 @@
+{
+  "schema_version": "layout-reference/v1",
+  "system": "apple-hig",
+  "skill": "apple-hig-layout",
+  "spec_version": "Apple HIG Layout, Spatial Layout & Right to Left (updated 2026-09-09)",
+  "retrieved_at": "2026-12-31",
+  "source_urls": [
+    "https://developer.apple.com/design/human-interface-guidelines/layout",
+    "https://developer.apple.com/design/human-interface-guidelines/spatial-layout",
+    "https://developer.apple.com/design/human-interface-guidelines/right-to-left"
+  ],
+  "entries": [
+    {
+      "id": "apple-hig:visual-hierarchy",
+      "system": "apple-hig",
+      "component": "Visual Hierarchy",
+      "category": "hierarchy",
+      "title": "Reading order, alignment, grouping, and progressive disclosure",
+      "summary": "Place highest-priority items top-leading (auto-mirroring for RTL), align siblings to aid scanning, indent subordinate items, group via negative space/containers/separators, and defer secondary detail with progressive disclosure.",
+      "when_to_use": [
+        "Structuring any primary screen, list, inspector, or media library",
+        "Reducing choice overload without removing functionality"
+      ],
+      "rules": [
+        "Order content top-to-bottom and leading-to-trailing by importance; use leading/trailing semantics for automatic RTL mirroring.",
+        "Align peer elements along shared key lines; use deliberate indentation to signal parent-child subordination.",
+        "Group related information with negative space, container shapes, or separator lines.",
+        "Apply progressive disclosure via disclosure triangles, menus, nested views, or scrollable media shelves."
+      ],
+      "tokens_used": ["leading/trailing alignment", "DisclosureGroup", "Apple Design Resources"],
+      "do": [
+        "Use standard system containers that auto-flip leading and trailing edges in RTL."
+      ],
+      "dont": [
+        "Pin left/right coordinates manually or expose every secondary setting inline on first load."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "SwiftUI top-leading hierarchy with progressive disclosure",
+        "code": "VStack(alignment: .leading, spacing: 16) {\n    Text(\"Project Summary\").font(.title2.bold())\n    DisclosureGroup(\"Advanced Settings\") {\n        Toggle(\"Auto-sync\", isOn: $autoSync).padding(.leading, 12)\n    }\n}.padding()"
+      },
+      "tags": ["hierarchy", "reading-order", "rtl", "alignment", "indentation", "progressive-disclosure"],
+      "detail_doc": "references/visual-hierarchy.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy"
+    },
+    {
+      "id": "apple-hig:liquid-glass-chrome",
+      "system": "apple-hig",
+      "component": "Liquid Glass & Background Extension",
+      "category": "hierarchy",
+      "title": "Differentiate floating controls from full-bleed content",
+      "summary": "Use Liquid Glass and scroll-edge effects to elevate controls above scrolling content instead of solid opaque slabs; extend full-bleed media under bars and mirror-blur with backgroundExtensionEffect() when sidebars clip key imagery.",
+      "when_to_use": [
+        "Full-bleed photo, video, map, or editorial screens with toolbars, tab bars, or sidebars"
+      ],
+      "rules": [
+        "Use Liquid Glass materials on supporting platforms for distinct floating control chrome.",
+        "Prefer scroll-edge effects over solid or semi-opaque color slabs beneath toolbars and tab bars.",
+        "Extend full-screen background artwork beneath sidebars, toolbars, and tab bars edge-to-edge.",
+        "Apply backgroundExtensionEffect() or UIBackgroundExtensionView to flip and blur media under adjacent sidebars/inspectors."
+      ],
+      "tokens_used": ["Liquid Glass", "scroll edge effect", "backgroundExtensionEffect()", "UIBackgroundExtensionView"],
+      "do": [
+        "Let scrolling content pass behind floating controls with a scroll-edge effect."
+      ],
+      "dont": [
+        "Wrap toolbars in solid opaque rectangles or distort image aspect ratio to avoid sidebar overlap."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "Full-bleed hero with backgroundExtensionEffect under sidebar",
+        "code": "NavigationSplitView {\n    SidebarList()\n} detail: {\n    ScrollView {\n        Image(\"HeroLandscape\").resizable().scaledToFill().backgroundExtensionEffect()\n        ArticleBody().padding()\n    }.ignoresSafeArea(edges: .top)\n}"
+      },
+      "tags": ["liquid-glass", "controls", "scroll-edge", "background-extension", "sidebar"],
+      "detail_doc": "references/liquid-glass-and-chrome.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy"
+    },
+    {
+      "id": "apple-hig:size-classes",
+      "system": "apple-hig",
+      "component": "Size Classes",
+      "category": "breakpoints",
+      "title": "Adapt iOS/iPadOS layouts across all four horizontal × vertical size classes",
+      "summary": "Drive layout from compact/regular horizontal and vertical size classes on iOS/iPadOS (incl. Slide Over, macOS iPad-app resizing, and iPhone Mirroring) rather than device idiom or orientation, preserving identical functionality.",
+      "when_to_use": [
+        "iOS/iPadOS apps supporting multitasking, Slide Over, Split View, external displays, or iPhone Mirroring"
+      ],
+      "rules": [
+        "Branch on horizontalSizeClass and verticalSizeClass, never UIDevice idiom or portrait/landscape orientation.",
+        "Handle all 4 combinations: C×C, C×R, R×C, and R×R.",
+        "Keep functionality invariant across size classes; vary only visible chrome density (e.g., tab bar ↔ sidebar).",
+        "Keep platform idiom recognizable when windows resize."
+      ],
+      "tokens_used": ["UserInterfaceSizeClass.compact", "UserInterfaceSizeClass.regular", "UITraitChangeObservable"],
+      "do": [
+        "Switch from TabView to NavigationSplitView when horizontalSizeClass is .regular."
+      ],
+      "dont": [
+        "Gate column counts on UIDevice.current.userInterfaceIdiom or hide features in compact width."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "Size-class driven navigation switching in SwiftUI",
+        "code": "if hSize == .regular {\n    NavigationSplitView { SidebarView() } detail: { DetailView(isShort: vSize == .compact) }\n} else {\n    TabView { PrimaryTab(); SecondaryTab() }\n}"
+      },
+      "tags": ["size-classes", "compact", "regular", "multitasking", "adaptability", "ios", "ipados"],
+      "detail_doc": "references/size-classes.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#Size-classes"
+    },
+    {
+      "id": "apple-hig:dynamic-type-adaptability",
+      "system": "apple-hig",
+      "component": "Dynamic Type & Artwork Scaling",
+      "category": "adaptability",
+      "title": "Reflow for Dynamic Type, resize locked apps, and scale artwork proportionally",
+      "summary": "Stack horizontal pairs vertically and expand rows for Dynamic Type (incl. Unity Apple.Accessibility), keep orientation-locked apps resizable, test extremes in Device Hub, and fill aspect ratios proportionally with bleed artwork.",
+      "when_to_use": [
+        "Views with text rows, paired labels/controls, orientation-locked games, or full-bleed background artwork"
+      ],
+      "rules": [
+        "Switch horizontal stacks to vertical stacks and grow row heights multi-line at large Dynamic Type sizes.",
+        "Even orientation-locked apps (e.g., landscape-only games) must resize across devices and windows.",
+        "In Unity games, use Apple's Apple.Accessibility plug-in for Dynamic Type support.",
+        "Scale background artwork proportionally to fill (no letterboxing/pillarboxing) using extra off-aspect bleed.",
+        "Test smallest/largest layouts first in Xcode Device Hub (iPad resize & iPhone Mirroring on Mac)."
+      ],
+      "tokens_used": ["DynamicTypeSize.isAccessibilitySize", "AnyLayout", "Apple.Accessibility (Unity)", "Device Hub"],
+      "do": [
+        "Use semantic Dynamic Type styles and flexible row heights across all localizations."
+      ],
+      "dont": [
+        "Lock multi-word rows to fixed point heights or stretch background aspect ratios."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "Dynamic Type horizontal-to-vertical reflow",
+        "code": "let layout = typeSize.isAccessibilitySize\n    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))\n    : AnyLayout(HStackLayout(alignment: .firstTextBaseline))\nlayout { Text(label); if !typeSize.isAccessibilitySize { Spacer() }; Text(value) }"
+      },
+      "tags": ["dynamic-type", "accessibility", "reflow", "device-hub", "artwork-scaling", "unity"],
+      "detail_doc": "references/dynamic-type-and-adaptability.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#Adaptability"
+    },
+    {
+      "id": "apple-hig:guides-safe-areas",
+      "system": "apple-hig",
+      "component": "Layout Guides & Safe Areas",
+      "category": "scaffold",
+      "title": "Constrain readable measure with layout guides and protect controls via safe areas",
+      "summary": "Use system layout guides (UILayoutGuide/NSLayoutGuide, readableContentGuide) for margins and optimal text width, and keep interactive controls strictly inside SafeAreaRegions clear of Dynamic Island, home indicator, and bars.",
+      "when_to_use": [
+        "Positioning content margins, readable prose columns, and edge-anchored floating controls"
+      ],
+      "rules": [
+        "Use system layout guides for standard outer margins and readable text width limits.",
+        "Keep every interactive control and essential label strictly inside SafeAreaRegions.",
+        "Ignore safe areas selectively ONLY for decorative/full-bleed backgrounds.",
+        "Use custom layout guides instead of dummy spacer views for complex alignment geometry."
+      ],
+      "tokens_used": ["SafeAreaRegions", "UILayoutGuide", "NSLayoutGuide", "readableContentGuide"],
+      "do": [
+        "Use .safeAreaInset(edge:) for persistent floating bars so scroll insets adjust automatically."
+      ],
+      "dont": [
+        "Call .ignoresSafeArea() on root containers holding interactive navigation or hardcode notch offsets."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "Full-bleed canvas with safe-area protected content",
+        "code": "ZStack {\n    Color(.systemGroupedBackground).ignoresSafeArea()\n    ScrollView { ContentBlocks().padding(.horizontal).frame(maxWidth: 680) }\n        .safeAreaInset(edge: .bottom) { PrimaryActionBar().padding(.horizontal) }\n}"
+      },
+      "tags": ["safe-area", "layout-guides", "dynamic-island", "readable-width", "insets"],
+      "detail_doc": "references/guides-and-safe-areas.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#Guides-and-safe-areas"
+    },
+    {
+      "id": "apple-hig:macos-window-safety",
+      "system": "apple-hig",
+      "component": "macOS Window Layout",
+      "category": "platform",
+      "title": "Avoid bottom-edge critical controls and camera housing occlusion on macOS",
+      "summary": "On macOS, keep critical controls and info away from the bottom window edge (windows frequently slide below the screen) and keep content clear of the top camera housing.",
+      "when_to_use": [
+        "Designing desktop macOS document, utility, or full-screen windows"
+      ],
+      "rules": [
+        "Avoid placing controls or critical info at the bottom edge of a macOS window.",
+        "Avoid displaying content behind the top camera housing; use NSPrefersDisplaySafeAreaCompatibilityMode when needed.",
+        "Anchor primary actions in top window toolbars or sidebars."
+      ],
+      "tokens_used": ["NSPrefersDisplaySafeAreaCompatibilityMode", "toolbar placement"],
+      "do": [
+        "Place primary commands in the top toolbar so they stay visible even when a window slides low."
+      ],
+      "dont": [
+        "Port an iOS bottom tab bar or critical bottom confirmation bar directly to macOS."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "macOS toolbar placement avoiding bottom-edge controls",
+        "code": "NavigationSplitView { Sidebar() } detail: {\n    EditorCanvas().toolbar {\n        ToolbarItemGroup(placement: .primaryAction) { Button(\"Export\", action: exportDoc) }\n    }\n}.frame(minWidth: 720, minHeight: 480)"
+      },
+      "tags": ["macos", "platform", "camera-housing", "window", "toolbar"],
+      "detail_doc": "references/macos-layout.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#macOS"
+    },
+    {
+      "id": "apple-hig:tvos-safe-zone-grids",
+      "system": "apple-hig",
+      "component": "tvOS Safe Zone & 2–9 Column Grids",
+      "category": "grid",
+      "title": "Enforce 60/80pt overscan safe zone and focus-safe 2–9 column grids",
+      "summary": "Inset tvOS content 60pt top/bottom and 80pt sides, use 40pt H / >=100pt V spacing for focus scaling with Apple's 2–9 column width table (860pt to 160pt), add dual titled-row clearances, and keep offscreen peeks symmetrical.",
+      "when_to_use": [
+        "Apple TV / 10-foot UI media shelves, catalogs, and focus-driven grids"
+      ],
+      "rules": [
+        "Inset primary content 60 pt top/bottom and 80 pt leading/trailing for overscan safety.",
+        "Keep 40 pt horizontal and >=100 pt vertical spacing between unfocused grid rows for focus expansion.",
+        "Use exact unfocused widths: 2-col 860, 3-col 560, 4-col 410, 5-col 320, 6-col 260, 7-col 217, 8-col 184, 9-col 160 pt.",
+        "Add vertical clearance both between previous unfocused row bottom → title center AND title bottom → row items top.",
+        "Keep spacing consistent and partially hidden offscreen peeks symmetrical on both sides."
+      ],
+      "tokens_used": ["60pt top/bottom", "80pt sides", "40pt h-gap", "100pt min v-gap", "860..160pt"],
+      "do": [
+        "Use UICollectionViewFlowLayout or matching fixed-width GridItems with generous focus padding."
+      ],
+      "dont": [
+        "Pack focusable media cards with mobile-sized 12–16pt gaps or asymmetric edge peeks."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "tvOS 4-column focus-safe grid with 60/80pt overscan insets",
+        "code": "let cols = Array(repeating: GridItem(.fixed(410), spacing: 40), count: 4)\nScrollView {\n    LazyVGrid(columns: cols, spacing: 100) { ForEach(items) { MediaCard(item: $0) } }\n        .padding(.vertical, 60).padding(.horizontal, 80)\n}"
+      },
+      "tags": ["tvos", "safe-zone", "overscan", "grid", "focus-padding", "titled-rows"],
+      "detail_doc": "references/tvos-grids-and-safe-zone.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#tvOS"
+    },
+    {
+      "id": "apple-hig:visionos-windows-ornaments",
+      "system": "apple-hig",
+      "component": "visionOS Windows, Volumes & Ornaments",
+      "category": "platform",
+      "title": "Size resizable windows/volumes, inset 3D, and separate ornaments from supplements",
+      "summary": "Support resizable visionOS windows and frameless RealityKit volumes, center large content, cap ornament max sizes (like Safari), open supplements in adjacent windows, and enforce >=60pt center / >=16pt clear button gaps with zero overlap.",
+      "when_to_use": [
+        "Designing visionOS windows, bounded 3D volumes, toolbars, and ornament controls"
+      ],
+      "rules": [
+        "Support resizing with min/max bounds (e.g., capping ornament max size like Safari) without blocking resizing; center large layouts horizontally.",
+        "Inset inline 3D sparingly inside 2D windows; move 3D-first content to frameless RealityKit volumes or immersive spaces.",
+        "Reserve ornaments for interactive controls; open supplemental content in adjacent windows via defaultWindowPlacement(_:).",
+        "Space regular buttons >=60 pt center-to-center AND >=16 pt clear gap; never overlap interactive controls.",
+        "Limit total open windows so surroundings remain calm and apps stay easy to relocate."
+      ],
+      "tokens_used": [">=60pt centers", ">=16pt clear gap", "zero overlap", "defaultWindowPlacement(_:)", "RealityKit volume"],
+      "do": [
+        "Open inspectors or reference docs in an adjacent window alongside the main canvas."
+      ],
+      "dont": [
+        "Stuff supplemental content into ornaments or overlap gaze-hoverable views."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "visionOS bottom ornament with safe gaze spacing",
+        "code": "ContentView().ornament(attachmentAnchor: .scene(.bottom)) {\n    HStack(spacing: 24) { PlayButton(); ShareButton() }\n        .padding(.horizontal, 20).padding(.vertical, 12)\n        .glassBackgroundEffect()\n}"
+      },
+      "tags": ["visionos", "windows", "ornaments", "volumes", "gaze-spacing", "realitykit"],
+      "detail_doc": "references/visionos-spatial-layout.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#visionOS"
+    },
+    {
+      "id": "apple-hig:visionos-spatial-fov-depth-scale",
+      "system": "apple-hig",
+      "component": "visionOS Spatial FOV, Depth, Scale & Gestures",
+      "category": "scales",
+      "title": "Design for 30°/60°/90° FOV, angular points, dynamic scale, and eye-safe depth",
+      "summary": "Center UI in 30°/60°/90° FOV (tilt when reclining), anchor in space, use angular points & dynamic scale, keep text flat with minimal depth planes, prefer indirect gestures, and align floor scenes.",
+      "when_to_use": [
+        "Building spatial visionOS layouts, immersive scenes, depth hierarchies, or 3D object previews"
+      ],
+      "rules": [
+        "Center key content in FOV (30°/60°/90° zones); raise and tilt windows when reclining; keep periphery calm.",
+        "Never head-anchor content — anchor in space; Digital Crown handles recentering automatically.",
+        "Treat points as angular units; use dynamic scale by default for interactive UI and fixed scale sparingly for noninteractive life-size realism.",
+        "Recede parent window on z-axis for sheets; avoid depth on text and small glyphs; limit depth planes to prevent eye-refocus fatigue.",
+        "Prefer indirect gestures (any distance) over tiring direct finger gestures; support stationary use and align floor-rising scenes to a flat horizontal floor plane."
+      ],
+      "tokens_used": ["30/60/90 deg FOV", "angular points", "dynamic vs fixed scale", "no head-anchoring", "indirect gestures"],
+      "do": [
+        "Apply depth selectively to separate major chrome (e.g., toolbar from window) while keeping body text flat."
+      ],
+      "dont": [
+        "Head-lock HUD windows, lift text off its surface, or require standing/walking for routine tasks."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "RealityKit bounded volume with spatial dynamic-scale anchor",
+        "code": "WindowGroup(id: \"model\") {\n    Model3D(named: \"Rover\")\n        .padding(32)\n}\n.windowStyle(.volumetric)\n.defaultSize(width: 0.6, height: 0.4, depth: 0.4, in: .meters)"
+      },
+      "tags": ["visionos", "spatial-layout", "fov", "depth", "angular-points", "dynamic-scale", "gestures"],
+      "detail_doc": "references/visionos-spatial-layout.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/spatial-layout"
+    },
+    {
+      "id": "apple-hig:watchos-compact-layout",
+      "system": "apple-hig",
+      "component": "watchOS Compact Layout",
+      "category": "platform",
+      "title": "Cap watchOS button rows (<=3 glyph / <=2 text) and support shareable autorotation",
+      "summary": "Display at most 3 glyph buttons or 2 short-label text buttons side by side (non-scrolling screens only), prefer full-width stacked text buttons, and enable isAutorotating for views shown to others (images, QR codes).",
+      "when_to_use": [
+        "Designing Apple Watch screens, action rows, and shareable passes/QR codes"
+      ],
+      "rules": [
+        "Place at most 3 glyph buttons side by side in a row.",
+        "Place at most 2 short-label text buttons side by side — and ONLY when the screen does not scroll.",
+        "Prefer full-width stacked text buttons so labels never truncate.",
+        "Enable WKExtension.isAutorotating for views people tilt toward others (QR codes, photos)."
+      ],
+      "tokens_used": ["<=3 glyph buttons", "<=2 text buttons (non-scrolling)", "WKExtension.isAutorotating"],
+      "do": [
+        "Stack full-width text buttons vertically on scrolling watchOS screens."
+      ],
+      "dont": [
+        "Place 4 icon buttons or 3 text buttons in one horizontal watchOS row."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "watchOS non-scrolling 2-button action row",
+        "code": "HStack(spacing: 8) {\n    Button(\"Cancel\", role: .cancel) {}\n    Button(\"Start\") {}.buttonStyle(.borderedProminent)\n}"
+      },
+      "tags": ["watchos", "platform", "compact-controls", "autorotation"],
+      "detail_doc": "references/watchos-layout.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout#watchOS"
+    },
+    {
+      "id": "apple-hig:rtl-text-and-numbers",
+      "system": "apple-hig",
+      "component": "RTL Text Alignment & Numbers",
+      "category": "alignment",
+      "title": "Apply >=3-line paragraph rule, uniform mixed lists, literal digits, and +2pt boost",
+      "summary": "Align 1–2 line UI text to context and >=3-line paragraphs to own language, keep mixed lists uniform, never reverse literal digits, reverse directional sequences, and boost Arabic/Hebrew ~2pt beside ALL-CAPS.",
+      "when_to_use": [
+        "Localizing any Apple UI for Arabic, Hebrew, or mixed LTR/RTL content"
+      ],
+      "rules": [
+        "Align 1–2 line blocks to interface context (RTL → right), but >=3-line paragraphs to the paragraph's own language.",
+        "Use one uniform interface-context alignment for every row in a mixed-script list.",
+        "Hebrew uses Western Arabic numerals; Arabic uses Western or Eastern Arabic numerals by region (prefer system formatters).",
+        "Never reverse digits inside literal numbers (phone, credit card, '541'); reverse positional order of counting/progress sequences without flipping glyphs.",
+        "Increase Arabic/Hebrew font size ~2 pt next to ALL-CAPS Latin text for optical parity."
+      ],
+      "tokens_used": ["1-2 lines = context", ">=3 lines = language", "+~2pt optical boost", "Western/Eastern Arabic numerals"],
+      "do": [
+        "Keep phone numbers and '541' left-to-right while reversing 1–5 star rating order in RTL."
+      ],
+      "dont": [
+        "Mix left- and right-aligned rows inside one mixed-script list or mirror numeral glyphs."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "SwiftUI RTL-safe alignment and localized numeral formatting",
+        "code": "VStack(alignment: .leading, spacing: 6) {\n    Text(verbatim: \"541-555-0199\").environment(\\.layoutDirection, .leftToRight)\n    Text(label).font(.body) // aligns to interface context; paragraph handles own script\n}"
+      },
+      "tags": ["rtl", "arabic", "hebrew", "text-alignment", "numerals", "optical-sizing"],
+      "detail_doc": "references/right-to-left.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left"
+    },
+    {
+      "id": "apple-hig:rtl-controls-images-icons",
+      "system": "apple-hig",
+      "component": "RTL Controls, Images & SF Symbols",
+      "category": "adaptability",
+      "title": "Mirror directional controls/icons while preserving photos, logos, and tool angles",
+      "summary": "Flip progress/value/nav controls, reading/motion icons, and ordered image positions in RTL; localize script-bearing icons; never flip photos, logos, universal marks, clocks, right-handed tools, or negation backslashes.",
+      "when_to_use": [
+        "Designing custom icons, SF Symbols, sliders, navigation arrows, or image carousels for RTL locales"
+      ],
+      "rules": [
+        "Flip progress/value controls (with start/end glyphs), navigation/ordered arrows (back points right), reading/motion icons, and ordered image positions.",
+        "Localize icons displaying actual letters/words for script concepts (font A, signature, I-beam); remove text if unrelated to reading.",
+        "Never flip literal direction controls ('to the right'), photos/maps/illustrations, logos, checkmarks, clocks, controllers, or right-handed tools (pencils).",
+        "Decompose custom icons: keep negation backslashes (e.g., speaker.slash.fill) and right-handed tool angles unflipped while flipping base content and rebalancing badges."
+      ],
+      "tokens_used": ["SF Symbols RTL", "unflipped negation backslash", "badge corner rebalance", "unflipped right-handed tools"],
+      "do": [
+        "Use SF Symbols so standard directional and localized Arabic/Hebrew glyphs adapt automatically."
+      ],
+      "dont": [
+        "Horizontally flip an entire app screenshot, company logo, globe, or negation slash icon."
+      ],
+      "sample": {
+        "language": "swift",
+        "title": "RTL-safe SF Symbol usage preserving negation backslash",
+        "code": "HStack(spacing: 8) {\n    Image(systemName: \"speaker.slash.fill\") // flips speaker; keeps backslash unflipped\n    Text(\"Muted\").frame(maxWidth: .infinity, alignment: .leading)\n}"
+      },
+      "tags": ["rtl", "mirroring", "sf-symbols", "icons", "controls", "images"],
+      "detail_doc": "references/right-to-left.md",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left"
+    }
+  ]
+}

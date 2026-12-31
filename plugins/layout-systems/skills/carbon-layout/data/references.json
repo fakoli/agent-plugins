@@ -1,0 +1,297 @@
+{
+  "schema_version": "layout-reference/v1",
+  "system": "carbon",
+  "skill": "carbon-layout",
+  "spec_version": "IBM Carbon Spacing & 2x Grid Overview",
+  "retrieved_at": "2026-12-31",
+  "source_urls": [
+    "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview",
+    "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview"
+  ],
+  "entries": [
+    {
+      "id": "carbon:spacing-scale",
+      "system": "carbon",
+      "component": "Spacing Scale & Non-Token Methods",
+      "category": "spacing",
+      "title": "Use $spacing-01–$spacing-13 (no $spacing-00), center/auto/gutter & stepping",
+      "summary": "13 static spacing tokens ($spacing-01 2px → $spacing-13 160px, +64px jump at end), bare 0 for zero edges, center/auto/gutter/percentages (50%/33% + min/max), grid horizontal spacing encouraged, and explicit breakpoint stepping.",
+      "when_to_use": [
+        "Setting margins, padding, or gaps inside Carbon components and across breakpoints"
+      ],
+      "rules": [
+        "Stay on $spacing-01–$spacing-13: 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 160px (no $spacing-00 — use bare 0).",
+        "Use center, auto, gutter, or percentages (50%, 33%, plus min/max widths); Carbon grid for horizontal spacing is encouraged.",
+        "Tokens are static: jump steps at breakpoints (e.g., $spacing-05 @ 1440px → $spacing-03 @ 768px).",
+        "Avoid off-scale exceptions whenever possible."
+      ],
+      "tokens_used": ["$spacing-01..$spacing-13", "bare 0", "center", "auto", "gutter", "50%/33%"],
+      "do": [
+        "Step tokens explicitly at breakpoints and use the 2x Grid for horizontal spacing."
+      ],
+      "dont": [
+        "Invent $spacing-00, $spacing-14, or assume tokens auto-scale responsively."
+      ],
+      "sample": {
+        "language": "scss",
+        "title": "Approved Carbon Sass spacing shorthand syntax",
+        "code": "@use '@carbon/styles/scss/spacing' as *;\n.cds-panel { padding: $spacing-05 $spacing-03; margin: $spacing-07 0 $spacing-04 0; }"
+      },
+      "tags": ["spacing", "tokens", "rem", "margin", "padding", "faq"],
+      "detail_doc": "references/spacing-scale.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview#spacing-scale"
+    },
+    {
+      "id": "carbon:stacking",
+      "system": "carbon",
+      "component": "Stack Component",
+      "category": "spacing",
+      "title": "Delegate sibling spacing to parent Stack components instead of child margins",
+      "summary": "Carbon's Stack utility spaces vertical or horizontal siblings using the spacing scale (or a custom gap prop), keeping leaf components margin-free and reusable.",
+      "when_to_use": [
+        "Vertical form groups, button bars, card lists, and reusable compositions"
+      ],
+      "rules": [
+        "Delegate sibling rhythm to parent Stack containers instead of child outer margins.",
+        "Pass spacing-scale steps to gap (or custom gap only for justified exceptions).",
+        "Use vertical (default) or horizontal orientation."
+      ],
+      "tokens_used": ["Stack", "gap (scale 1..13 or custom)", "orientation"],
+      "do": [
+        "Keep leaf inputs/buttons margin-free inside nested Stacks."
+      ],
+      "dont": [
+        "Bake margin-bottom into reusable child components."
+      ],
+      "sample": {
+        "language": "tsx",
+        "title": "Carbon Stack for vertical form and horizontal action rows",
+        "code": "<Stack gap={6}>\n  <TextInput id=\"name\" labelText=\"Display name\" />\n  <Stack orientation=\"horizontal\" gap={4}>\n    <Button kind=\"secondary\">Cancel</Button>\n    <Button kind=\"primary\">Save</Button>\n  </Stack>\n</Stack>"
+      },
+      "tags": ["stack", "gap", "composition", "parent-owned-spacing", "react"],
+      "detail_doc": "references/stack-component.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview#stacking"
+    },
+    {
+      "id": "carbon:designing-with-space",
+      "system": "carbon",
+      "component": "Designing with Space",
+      "category": "hierarchy",
+      "title": "Build relationships, descending header hierarchy, and resting white space",
+      "summary": "Proximity and equal-weight spacing form divider-free sections; extra space elevates major headings; tight packing risks item blindness; dense sections are fine when the full page retains resting white space.",
+      "when_to_use": [
+        "Structuring docs, dashboards, settings panels, and enterprise forms"
+      ],
+      "rules": [
+        "Use proximity and repeated spacing cadence to signal peer groups without divider lines.",
+        "Give higher-level headers more surrounding space and step down for subordinate levels.",
+        "Avoid packing distinct items so tightly they blur together; balance dense sections with page-level white space."
+      ],
+      "tokens_used": ["$spacing-09/$spacing-10", "$spacing-05/$spacing-06", "$spacing-03"],
+      "do": [
+        "Frame dense enterprise tables inside generous page white space."
+      ],
+      "dont": [
+        "Assign identical margins to H1/H2/H3/body or crowd every quadrant wall-to-wall."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Descending vertical rhythm for Carbon heading hierarchy",
+        "code": ".cds-doc h1 { margin-block: var(--cds-spacing-10) var(--cds-spacing-07); }\n.cds-doc h2 { margin-block: var(--cds-spacing-09) var(--cds-spacing-05); }\n.cds-doc p  { margin-block: 0 var(--cds-spacing-05); max-width: 66ch; }"
+      },
+      "tags": ["hierarchy", "proximity", "white-space", "density", "typography-rhythm"],
+      "detail_doc": "references/designing-with-space.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview#designing-with-space"
+    },
+    {
+      "id": "carbon:2x-grid-mini-unit",
+      "system": "carbon",
+      "component": "2x Grid & 8px Mini Unit",
+      "category": "grid",
+      "title": "Anchor geometry to the 8px mini unit, 16px padding, and 32px gutters",
+      "summary": "1 m.u. = 8px; fluid grids divide by 2 and fixed grids multiply by 2; fixed 16px box padding (strip default tool text padding); gutter = 16×2 = 32px (or gutterless); align on clear key lines.",
+      "when_to_use": [
+        "Constructing 2x Grid containers, dense mini-unit alignments, and gutters"
+      ],
+      "rules": [
+        "Anchor margins/padding to fixed 8px mini-unit multiples; use mini units for dense content alignment.",
+        "Keep box padding fixed at 16px across breakpoints; place type against (never on) padding and strip design-tool text-box padding.",
+        "Use 32px total gutter (16px box margin × 2) for separation, or gutterless for closely related content.",
+        "Maintain visible horizontal and vertical key lines."
+      ],
+      "tokens_used": ["8px mini unit", "16px padding", "32px gutter / gutterless", "key lines"],
+      "do": [
+        "Use gutterless mode for tightly related tile walls and 32px gutters for distinct items."
+      ],
+      "dont": [
+        "Place text on top of the 16px padding edge or leave default tool text-box padding."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Carbon 2x Grid with 16px padding and 32px gutter",
+        "code": ".cds-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; }\n@media (min-width: 672px)  { .cds-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); padding-inline: 16px; } }\n@media (min-width: 1056px) { .cds-grid { grid-template-columns: repeat(16, minmax(0, 1fr)); } }"
+      },
+      "tags": ["2x-grid", "mini-unit", "8px", "16px-padding", "32px-gutter", "key-lines"],
+      "detail_doc": "references/mini-unit-and-2x-grid.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview#mini-unit"
+    },
+    {
+      "id": "carbon:breakpoints-16-col",
+      "system": "carbon",
+      "component": "Carbon 5 Breakpoints (4 / 8 / 16 Columns)",
+      "category": "breakpoints",
+      "title": "Scale across Small 320, Medium 672, Large 1056, X-Large 1312, Max 1584",
+      "summary": "5 breakpoints obey breakpoint = 2×margin + cols×col_px: 4/8/16 columns, Small margin 0px, Large col-width dip (80→64px), Max margin 24px, custom breakpoints allowed via @carbon/grid.",
+      "when_to_use": [
+        "Setting responsive 4/8/16-column spans and outer margins"
+      ],
+      "rules": [
+        "Small 320px (20rem): 4 col × 80px, margin 0px; Medium 672px (42rem): 8 col × 80px, margin 16px.",
+        "Large 1056px (66rem): 16 col × 64px (dips from 80px!), margin 16px.",
+        "X-Large 1312px (82rem): 16 col × 80px, margin 16px; Max 1584px (99rem): 16 col × 96px, margin 24px.",
+        "Test at all 5 breakpoints; custom breakpoints permitted via @carbon/grid."
+      ],
+      "tokens_used": ["320/4col", "672/8col", "1056/16col (64px)", "1312/16col", "1584/16col"],
+      "do": [
+        "Preserve Carbon's 16-column desktop breakpoints to keep exact mini-unit sync."
+      ],
+      "dont": [
+        "Swap in Bootstrap/Tailwind breakpoints or assume 12 desktop columns."
+      ],
+      "sample": {
+        "language": "tsx",
+        "title": "Carbon React 4/8/16-column responsive Grid spans",
+        "code": "<Grid>\n  <Column sm={4} md={8} lg={10} xlg={12}><PrimaryChart /></Column>\n  <Column sm={4} md={8} lg={6}  xlg={4}><MetricSummary /></Column>\n</Grid>"
+      },
+      "tags": ["breakpoints", "16-column", "responsive", "grid", "carbon-react"],
+      "detail_doc": "references/breakpoints-and-columns.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview#breakpoints"
+    },
+    {
+      "id": "carbon:grid-behaviors",
+      "system": "carbon",
+      "component": "Fluid, Fixed & Hybrid Grid Behaviors",
+      "category": "grid",
+      "title": "Choose fluid vs. fixed by user goal; apply hybrid chrome matrix",
+      "summary": "Fluid columns scale percentages between breakpoints (mini-unit locked only at boundaries); fixed boxes tile/wrap like text or scroll; hybrid UI chrome (incl. Content & Data Table) never uses aspect ratios.",
+      "when_to_use": [
+        "Deciding between fluid scaling vs. fixed card tiling, or sizing headers/side panels/tables"
+      ],
+      "rules": [
+        "More detail per item → fluid columns; more visible items → fixed boxes (wrap like text or overflow scroll).",
+        "Between breakpoints, fluid columns are percentages of grid area — NOT mini-unit multiples.",
+        "Hybrid matrix (no aspect ratio): Header/Toolbar = Fluid(Grid)×Fixed; Side Panel = Fixed×Fluid(Grid); Menu/Content = Fixed×Fluid(Content); Data Table = Fluid(Grid)×Fluid(Content)."
+      ],
+      "tokens_used": ["Fluid (Grid)", "Fluid (Content)", "fixed tiling + overflow scroll", "no aspect ratios on hybrid"],
+      "do": [
+        "Let Data Table width follow the grid and height follow content."
+      ],
+      "dont": [
+        "Quantize intermediate fluid columns to 8px steps or lock a Data Table to an aspect ratio."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Carbon hybrid Header, Side Panel, and Data Table rules",
+        "code": ".cds-header { width: 100%; height: 48px; }\n.cds-side-panel { width: 256px; height: 100%; }\n.cds-data-table { width: 100%; height: auto; }"
+      },
+      "tags": ["grid-behaviors", "fluid", "fixed", "hybrid", "data-table"],
+      "detail_doc": "references/grid-behaviors-fluid-fixed-hybrid.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview#grid-behaviors"
+    },
+    {
+      "id": "carbon:sizing-scale-ratios",
+      "system": "carbon",
+      "component": "Sizing Scale & Aspect Ratios",
+      "category": "scales",
+      "title": "Size uniform boxes with 8–80px fixed scale (no 5x/7x/9x) and 6 aspect ratios",
+      "summary": "Fixed scale: 8/16/24/32/48/64/80px (1x–10x, skipping 5x/7x/9x); fluid base = 1 column (leading section, editorial, modals); 6 aspect ratios (1:1, 2:1, 2:3, 3:2, 4:3, 16:9); 2:1 worked examples 4col×2 & 320×160px.",
+      "when_to_use": [
+        "Sizing icons, uniform card tiles, editorial sections, and modals"
+      ],
+      "rules": [
+        "Use fixed sizing scale: 8 (1×), 16 (2×), 24 (3×), 32 (4×), 48 (6×), 64 (8×), 80px (10×) — 40/56/72px are absent.",
+        "Fluid base unit = 1 col width (for leading sections, editorial divisions, modals).",
+        "Apply 6 ratios in portrait or landscape: 1:1, 2:1, 2:3, 3:2, 4:3, 16:9 (e.g., 2:1 fixed = 80×4×2 = 320×160px)."
+      ],
+      "tokens_used": ["8/16/24/32/48/64/80px", "1:1, 2:1, 2:3, 3:2, 4:3, 16:9", "320x160px worked 2:1"],
+      "do": [
+        "Keep cross-product tile sizes aligned to multiples of one base unit."
+      ],
+      "dont": [
+        "Confuse $spacing-04 (12px) or $spacing-08 (40px) with the 2x Grid fixed sizing scale."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Carbon worked 2:1 fixed box and 16:9 media card",
+        "code": ".cds-card-2x1 { width: 320px; aspect-ratio: 2 / 1; padding: var(--cds-spacing-05); }\n.cds-card-16x9 { aspect-ratio: 16 / 9; }"
+      },
+      "tags": ["sizing-scale", "aspect-ratios", "mini-unit", "tiles"],
+      "detail_doc": "references/sizing-scale-and-aspect-ratios.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview#sizing-scale"
+    },
+    {
+      "id": "carbon:vertical-rhythm-components",
+      "system": "carbon",
+      "component": "Vertical Rhythm & Component Text-Box Hygiene",
+      "category": "alignment",
+      "title": "Snap spacers to Figma Auto-height text boxes and use minor scale in cramped UI",
+      "summary": "Set section rhythm from the fixed sizing scale; in Figma use Auto height and snap spacers to text boxes (not rigidly to mini units); strip tool text padding; use minor scale inside cramped components for emergent form grids.",
+      "when_to_use": [
+        "Aligning vertical section rhythm, Figma specs, and dense checkbox/radio form controls"
+      ],
+      "rules": [
+        "Set vertical section margins from the fixed sizing scale.",
+        "In Figma, always use Auto height in Text panel and strip default text-box padding.",
+        "Snap spacers to the text-box edge — spacers do NOT need to snap rigidly to the 8px mini unit.",
+        "Use the minor sizing scale inside cramped components to form emergent checkbox/radio grids."
+      ],
+      "tokens_used": ["Figma Auto height", "spacer-to-text-box", "minor sizing scale"],
+      "do": [
+        "Keep form control interior spacing consistent so checkboxes and radios align naturally."
+      ],
+      "dont": [
+        "Leave fixed-height Figma text boxes or distort gaps chasing an 8px text baseline."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Vertical section rhythm with tight minor component spacing",
+        "code": ".cds-section { margin-block-end: var(--cds-spacing-09); }\n.cds-field { display: grid; gap: var(--cds-spacing-02); }"
+      },
+      "tags": ["vertical-rhythm", "figma", "auto-height", "text-box", "components"],
+      "detail_doc": "references/vertical-rhythm-and-components.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview#vertical-rhythm"
+    },
+    {
+      "id": "carbon:screen-regions-panels",
+      "system": "carbon",
+      "component": "Screen Regions & Panel Behaviors",
+      "category": "scaffold",
+      "title": "Coordinate 7 regions with Flexible (hover-expand), Fixed & Floating panels",
+      "summary": "Standardize 7 screen regions (Header, Global/Local sidenav, Dropdown, Content, Footer, Dialog); vertical panels span full height; Flexible expands on hover over any portion; inline menus, dropdowns, tooltips float.",
+      "when_to_use": [
+        "Architecting Carbon UI Shell navigation, side rails, drawers, and dialogs"
+      ],
+      "rules": [
+        "Use the 7 regions: Header, Global sidenav, Local sidenav, Dropdown menu, Content, Footer, Dialog.",
+        "All vertical panels span full browser window height.",
+        "Flexible panels: fixed non-user-adjustable expanded width; collapsed expands on hover over any portion; condense or push content.",
+        "Fixed panels sit outside the responsive grid; Floating panels (plus inline menus, dropdowns, tooltips) conceal below, ignore grid, and must be dismissible."
+      ],
+      "tokens_used": ["7 regions", "flexible (hover-expand)", "fixed", "floating (+inline menus)"],
+      "do": [
+        "Use Floating sidenav panels on narrow screens so navigation doesn't crush 4-column grids."
+      ],
+      "dont": [
+        "Let users drag Flexible panel widths arbitrarily or ship non-dismissible Floating panels."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Carbon UI Shell with Fixed/Floating sidenav",
+        "code": ".cds-shell { display: grid; grid-template-rows: 48px 1fr; min-height: 100dvh; }\n.cds-shell__body { display: grid; grid-template-columns: 256px minmax(0, 1fr); }\n@media (max-width: 1055px) { .cds-shell__body { grid-template-columns: 1fr; } .cds-sidenav { position: fixed; inset: 48px auto 0 0; width: 256px; z-index: 30; } }"
+      },
+      "tags": ["screen-regions", "panels", "sidenav", "ui-shell", "hover-expand"],
+      "detail_doc": "references/screen-regions-and-panels.md",
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview#grid-influencers"
+    }
+  ]
+}

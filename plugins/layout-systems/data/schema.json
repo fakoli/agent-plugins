@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.antigravity/layout-systems/schema/v1",
+  "title": "Layout Systems Token-Efficient Reference Schema v1",
+  "description": "Normalized three-tier data structure for design-system layout skills: Tier 0 master index (data/index.json), Tier 1 per-skill tokens (data/tokens.json) and sample entries (data/references.json), and Tier 2 atomic offline markdown guides (references/*.md).",
+  "type": "object",
+  "$defs": {
+    "systemId": {
+      "type": "string",
+      "enum": [
+        "apple-hig",
+        "material-3",
+        "fluent-2",
+        "carbon",
+        "ant-design"
+      ]
+    },
+    "docSystemId": {
+      "type": "string",
+      "enum": [
+        "apple-hig",
+        "material-3",
+        "fluent-2",
+        "carbon",
+        "ant-design",
+        "cross-system"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "hierarchy",
+        "spacing",
+        "grid",
+        "breakpoints",
+        "adaptability",
+        "pattern",
+        "alignment",
+        "platform",
+        "scaffold",
+        "scales"
+      ]
+    },
+    "docStatus": {
+      "type": "string",
+      "enum": ["active", "provisional", "superseded"]
+    },
+    "referenceEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "system",
+        "component",
+        "category",
+        "title",
+        "summary",
+        "when_to_use",
+        "rules",
+        "tokens_used",
+        "do",
+        "dont",
+        "sample",
+        "tags",
+        "detail_doc",
+        "source_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+:[a-z0-9-]+$",
+          "description": "Stable globally unique entry key formatted as <system>:<slug>."
+        },
+        "system": { "$ref": "#/$defs/systemId" },
+        "component": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Canonical component or element name from the source design system."
+        },
+        "category": { "$ref": "#/$defs/category" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 90 },
+        "summary": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 240,
+          "description": "One-to-two sentence dense summary suitable for low-token index expansion."
+        },
+        "when_to_use": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": { "type": "string" }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": { "type": "string" },
+          "description": "Crisp, actionable imperative layout rules."
+        },
+        "tokens_used": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Exact token names, dimensions, or unit anchors referenced by this entry."
+        },
+        "do": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "type": "string" }
+        },
+        "dont": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "type": "string" }
+        },
+        "sample": {
+          "type": "object",
+          "required": ["language", "title", "code"],
+          "additionalProperties": false,
+          "properties": {
+            "language": {
+              "type": "string",
+              "enum": ["swift", "kotlin", "tsx", "css", "scss", "json", "html"]
+            },
+            "title": { "type": "string" },
+            "code": { "type": "string", "minLength": 20 }
+          }
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": { "type": "string" }
+        },
+        "detail_doc": {
+          "type": "string",
+          "description": "Relative path within the skill folder to the Tier-2 atomic markdown file (e.g. references/size-classes.md)."
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "skillReferencesFile": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "system",
+        "skill",
+        "spec_version",
+        "retrieved_at",
+        "source_urls",
+        "entries"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "layout-reference/v1" },
+        "system": { "$ref": "#/$defs/systemId" },
+        "skill": { "type": "string" },
+        "spec_version": { "type": "string", "minLength": 2 },
+        "retrieved_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source_urls": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "format": "uri" }
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 4,
+          "items": { "$ref": "#/$defs/referenceEntry" }
+        }
+      }
+    },
+    "docFrontmatter": {
+      "type": "object",
+      "required": ["system", "topic", "spec_version", "source_url", "retrieved_at", "status"],
+      "description": "Standardized YAML frontmatter header required on every Tier-2 atomic Markdown reference file. Include 'id' (single entry) or 'ids' (list of entries) for system-specific docs.",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+:[a-z0-9-]+$" },
+        "ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+:[a-z0-9-]+$" }
+        },
+        "system": { "$ref": "#/$defs/docSystemId" },
+        "topic": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "spec_version": { "type": "string", "minLength": 2 },
+        "source_url": { "type": "string", "format": "uri" },
+        "retrieved_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "status": { "$ref": "#/$defs/docStatus" }
+      }
+    },
+    "indexEntry": {
+      "type": "object",
+      "required": ["id", "system", "skill", "component", "category", "title", "tags", "est_tokens", "detail_doc"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "system": { "$ref": "#/$defs/systemId" },
+        "skill": { "type": "string" },
+        "component": { "type": "string" },
+        "category": { "$ref": "#/$defs/category" },
+        "title": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "est_tokens": { "type": "integer", "minimum": 1 },
+        "detail_doc": { "type": "string" }
+      }
+    },
+    "indexDoc": {
+      "type": "object",
+      "required": ["path", "system", "skill", "topic", "est_tokens", "spec_version", "retrieved_at", "entry_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string" },
+        "system": { "$ref": "#/$defs/docSystemId" },
+        "skill": { "type": "string" },
+        "topic": { "type": "string" },
+        "est_tokens": { "type": "integer", "minimum": 1 },
+        "spec_version": { "type": "string" },
+        "retrieved_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "entry_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

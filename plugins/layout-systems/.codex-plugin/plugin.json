@@ -1,0 +1,39 @@
+{
+  "name": "layout-systems",
+  "version": "1.2.0",
+  "description": "Design-system layout skills, deterministic layout evaluation, and offline-first reference library for Apple HIG, Material Design 3, Microsoft Fluent 2, IBM Carbon, and Ant Design.",
+  "author": {
+    "name": "Fakoli",
+    "url": "https://github.com/fakoli"
+  },
+  "homepage": "https://github.com/fakoli/agent-plugins",
+  "repository": "https://github.com/fakoli/agent-plugins",
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "design-systems",
+    "layout",
+    "evaluation",
+    "apple-hig",
+    "material-3",
+    "fluent-2",
+    "carbon",
+    "ant-design",
+    "offline-references"
+  ],
+  "interface": {
+    "displayName": "Layout Systems",
+    "shortDescription": "Offline layout skills, references, and evaluator for 5 design systems.",
+    "longDescription": "Provides individually callable layout skills, structured token catalogs, 46 atomic offline Markdown references, and a deterministic dual-assessment layout evaluator across Apple HIG, Material Design 3, Microsoft Fluent 2, IBM Carbon, and Ant Design.",
+    "developerName": "Fakoli",
+    "category": "Design",
+    "capabilities": [
+      "Analysis",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $layout-systems to compare layout breakpoints and spacing scales across Apple HIG, Material 3, Fluent 2, Carbon, and Ant Design."
+    ]
+  }
+}
