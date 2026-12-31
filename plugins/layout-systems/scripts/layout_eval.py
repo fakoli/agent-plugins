@@ -61,8 +61,14 @@ def inspect_file(path, system, t, findings):
                 emit(m,1,ADAPT,'fixed-width-overflow',rubric,
                      f'Fixed width `{n}px` without `max-width` or `min()` risks horizontal overflow on narrow viewports.')
     if path.suffix.lower() in web and not search(r'@media|@container|useBreakpoint|sizeClass|\b(?:xs|sm|md|lg|x{1,3}l)\s*='):
-        if search(r'grid-template-columns\s*:\s*(?!none|1fr\b|minmax\([^,]+,\s*1fr\)\s*;)[^;]*\s+[^;]*') or len(re.findall(r'<Col\b',text))>=2:
-            emit(search(r'grid-template-columns|<Col\b'),2,ADAPT,'missing-responsive-rules',rubric,
+        multi_grid = next((
+            m for m in matches(r'grid-template-columns\s*:\s*([^;{}]+)', re.I)
+            if not re.fullmatch(r'(?:none|1fr|minmax\([^,]+,\s*1fr\))', m[1].strip(), re.I)
+            and re.search(r'\s', m[1].strip())
+        ), None)
+        col_m = multi_grid or (search(r'<Col\b') if len(re.findall(r'<Col\b', text)) >= 2 else None)
+        if col_m:
+            emit(col_m, 2, ADAPT, 'missing-responsive-rules', rubric,
                  'Multi-column layout has no responsive breakpoints (`@media`, `@container`, `useBreakpoint`, or size-class/span props).')
 
     if system == 'apple-hig':

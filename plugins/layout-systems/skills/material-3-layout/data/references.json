@@ -109,7 +109,7 @@
       "sample": {
         "language": "css",
         "title": "Split-pane 50% centered-spacer math compensating for 80px rail",
-        "code": ".m3-split-pane {\n  display: grid;\n  grid-template-columns: 80px minmax(0, calc(50% - 40px)) minmax(0, 50%);\n}"
+        "code": ".m3-split-pane {\n  display: grid;\n  grid-template-columns: 80px minmax(0, calc(50% - 80px)) minmax(0, 50%);\n}"
       },
       "tags": ["panes", "split-pane", "drag-handle", "360dp", "412dp", "side-sheet", "focus-order"],
       "detail_doc": "references/scaffold-panes.md",

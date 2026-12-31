@@ -258,6 +258,15 @@ class TestLayoutEvalCLI(unittest.TestCase):
             too_few = run_eval("compare-variants", "--system", "fluent-2", str(btn))
             self.assertNotEqual(too_few.returncode, 0)
 
+            fr_grid = self._write(root, "fr_grid.css", ".g { grid-template-columns: 1fr 1fr; gap: 16px; }\n")
+            fr_data = json.loads(run_eval("scan", "--system", "fluent-2", str(fr_grid), "--json").stdout)
+            fr_ids = {f["rule_id"] for f in fr_data["findings"]}
+            self.assertIn("univ:missing-responsive-rules", fr_ids)
+
+            single_col = self._write(root, "single.css", ".g { grid-template-columns: 1fr; gap: 16px; }\n")
+            single_data = json.loads(run_eval("scan", "--system", "fluent-2", str(single_col), "--json").stdout)
+            self.assertEqual(single_data["findings"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

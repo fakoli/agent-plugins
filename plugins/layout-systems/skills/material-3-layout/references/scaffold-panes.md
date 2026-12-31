@@ -54,6 +54,6 @@ Panes are the primary layout containers inside the scaffold holding screens, com
 /* nav rail + pane 1 = 50% of window; pane 2 = 50% */
 .m3-split-pane {
   display: grid;
-  grid-template-columns: 80px minmax(0, calc(50% - 40px)) minmax(0, 50%);
+  grid-template-columns: 80px minmax(0, calc(50% - 80px)) minmax(0, 50%);
 }
 ```
