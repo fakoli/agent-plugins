@@ -45,8 +45,8 @@ questions, gather performance and quality evidence separately before synthesis.
 | --- | --- | --- |
 | What changed recently? | LIL daily summaries | Original release, issue, run or author post |
 | What is fast on this hardware? | LocalMaxxing reports/matrices; LIL benchmark runs | Individual matched runs and raw artifacts |
-| Does a quant retain quality? | LIL Aiderboard; named evaluation sites | Exact quant, suite/version, attempt policy and scored tasks |
-| Which models merit local evaluation? | Artificial Analysis model and capability comparisons | Exact variant, relevant component benchmarks, reasoning budget and local feasibility evidence |
+| Does a quant retain quality? | OpenEvals Local LLM Leaderboard; LIL Aiderboard; named evaluation sites | Exact quant, suite/version, attempt policy, paired-bootstrap ties and scored tasks |
+| Which models merit local evaluation? | Artificial Analysis and OpenEvals Local LLM Leaderboard comparisons | Exact model/quant variant, agent/component benchmarks, VRAM/file size, reasoning budget and local feasibility evidence |
 | Will it fit or work? | Model card and runtime release/code | Weight/host/KV requirements, supported geometry and configuration |
 | Who has useful experiments? | Practitioner list, X/Reddit/Discord | Author's original worklog, code, failures and corrections |
 | Why might it work? | Paper and kernel/runtime repository | Mechanism, actual experiment scope and implementation |
@@ -179,6 +179,33 @@ questions, gather performance and quality evidence separately before synthesis.
 5. Use public pages or an already-authorized documented API/export if available.
    Do not assume public chart data implies an unauthenticated API or request new
    account access just to complete a public-source review.
+
+### OpenEvals Local LLM Leaderboard
+
+1. Use [OpenEvals Local LLM Leaderboard](https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard)
+   as a priority companion to Artificial Analysis whenever comparing exact local
+   quants or fine-tunes (`GGUF`, `EXL3`, `NVFP4`, `MXFP4`, `FP8`) on real
+   agentic coding (`DeepSWE-113`, `Terminal-Bench 2.1`, harder `Terminal-Bench
+   4.1`), workflow automation (`AutomationBench`), or long-context recall (`PLE`).
+2. Read the Space's structured raw JSON datasets (`index.json`, `results.json`,
+   `tb21.json`, `tb41.json`, `automationbench.json`, `ple.json`, `ties.json`,
+   `speed.json`) and `methodology.html` directly rather than relying on UI rank
+   alone. Record the Space revision SHA and `last_modified` timestamp, exact
+   Hugging Face repository, quant, runtime, harness version (such as Pi 1.10.0),
+   `min_vram_gb`, `file_gb`, and whether the reasoning effort is `official` or
+   `provisional`.
+3. Inspect `ties.json` paired-bootstrap confidence intervals before calling one
+   quant better than a neighbor; adjacent entries within roughly four to five
+   points on 50-task or 113-task suites are often statistically tied.
+4. Keep `DeepSWE`, `TB 2.1`, `TB 4.1`, `AutomationBench`, and `PLE` separate.
+   Small specialist models or aggressive low-bit quants can rank high on one
+   slice while collapsing on harder multi-step tasks, and uncensored or
+   harness-adapted fine-tunes can diverge substantially from stock quants.
+5. Treat OpenEvals results as quant-level quality priors, not local hardware
+   qualification. Its throughput table reflects the evaluation cluster and
+   tested runtimes (`vLLM`, `llama.cpp`, `ExLlamaV3`, etc.), not power-limited
+   RTX PRO 6000 Max-Q or RTX 5090 deployments, and custom SM120 engines (such
+   as HyperFlare `FLARE` cores) are not yet directly represented.
 
 ### LIL daily summaries
 
