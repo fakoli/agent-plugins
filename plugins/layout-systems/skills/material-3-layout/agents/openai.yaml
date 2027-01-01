@@ -1,0 +1,4 @@
+interface:
+  display_name: "Material 3 Layout"
+  short_description: "Material Design 3 adaptive scaffold, canonical layouts, density, and RTL"
+  default_prompt: "Use $material-3-layout to design an adaptive multi-pane layout using M3 breakpoints, scaffold regions, canonical panes, and density rules."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Layout Systems"
+  short_description: "Route, compare, and query offline layout specs across 5 design systems"
+  default_prompt: "Use $layout-systems to compare breakpoints, spacing ramps, grids, and RTL rules across Apple HIG, Material 3, Fluent 2, Carbon, and Ant Design."

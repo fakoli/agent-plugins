@@ -1,0 +1,4 @@
+interface:
+  display_name: "Layout Evaluator"
+  short_description: "Score layout designs and compare variants against 5 design-system rubrics"
+  default_prompt: "Use $layout-eval to audit my layout code, score it out of 100 across the rubric, and recommend concrete fixes."

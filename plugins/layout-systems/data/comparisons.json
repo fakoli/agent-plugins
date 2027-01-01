@@ -1,0 +1,137 @@
+{
+  "schema_version": "layout-comparisons/v1",
+  "topics": {
+    "spacing": [
+      {
+        "system": "apple-hig",
+        "guidance": "System layout guides & dynamic margins (pt); optical alignment, 40pt/100pt tvOS focus gaps, >=60pt center / >=16pt clear visionOS button spacing."
+      },
+      {
+        "system": "material-3",
+        "guidance": "4dp rhythm; explicit (cards/outlines) vs. implicit (proximity) grouping; opt-in component density 0..-3 (-4dp/step, never auto-changing across breakpoints)."
+      },
+      {
+        "system": "fluent-2",
+        "guidance": "4px ramp sizeNone (0) to size560 (56) across PT/DP/PX (no size440); 2/6/10 reserved for icon alignment; bounding-box measured."
+      },
+      {
+        "system": "carbon",
+        "guidance": "13 static tokens $spacing-01 (2px) to $spacing-13 (160px); no $spacing-00 (bare 0); parent-owned Stack; explicit breakpoint stepping."
+      },
+      {
+        "system": "ant-design",
+        "guidance": "8px base unit; even numbers only; Row gutter formula (16 + 8n)px; two 8-fold golden arrays A [4..1920] and B [8..1440]."
+      }
+    ],
+    "breakpoints": [
+      {
+        "system": "apple-hig",
+        "guidance": "4 iOS/iPadOS size-class pairs: (compact|regular) x (compact|regular) horizontal x vertical — never device idiom or orientation."
+      },
+      {
+        "system": "material-3",
+        "guidance": "5 width breakpoints: Compact <600dp, Medium 600-839, Expanded 840-1199, Large 1200-1599, Extra-large 1600+ (plus Android height breakpoints)."
+      },
+      {
+        "system": "fluent-2",
+        "guidance": "6 classes: small 320-479, medium 480-639, large 640-1023, x-large 1024-1365, xx-large 1366-1919, xxx-large 1920+ (use inclusive min-width CSS queries)."
+      },
+      {
+        "system": "carbon",
+        "guidance": "5 breakpoints: Small 320px (4 col), Medium 672px (8 col), Large 1056px (16 col), X-Large 1312px (16 col), Max 1584px (16 col)."
+      },
+      {
+        "system": "ant-design",
+        "guidance": "7 Grid breakpoints: xs <576, sm >=576, md >=768, lg >=992, xl >=1200, xxl >=1600, xxxl >=1920px (v6.3.0) + 1440px board (1920/1440/1366/1280)."
+      }
+    ],
+    "grid": [
+      {
+        "system": "apple-hig",
+        "guidance": "SwiftUI/Auto Layout guides + tvOS 2-9 column media grid tables (860pt down to 160pt unfocused widths; 40pt H / >=100pt V)."
+      },
+      {
+        "system": "material-3",
+        "guidance": "Adaptive 4 -> 8 -> 12 column grid paired with 9-slot global Bar/Safety, Title, Content 1-4, Margin, and Rail rulers."
+      },
+      {
+        "system": "fluent-2",
+        "guidance": "3 elements (columns, gutters, margins) + regions; 4 types (Baseline, 12-Col, Manuscript, Modular); fixed, stretch, or hybrid scaling."
+      },
+      {
+        "system": "carbon",
+        "guidance": "8px mini-unit 2x Grid (4/8/16 cols): divide-by-2 fluid vs multiply-by-2 fixed vs hybrid; 16px fixed padding, 32px gutter or gutterless."
+      },
+      {
+        "system": "ant-design",
+        "guidance": "24-column Flex Row/Col raster (1168px on 1440px board): fixed even gutters, elastic columns, span 1-24 (0=none), 1-4 horizontal boxes."
+      }
+    ],
+    "touch-targets": [
+      {
+        "system": "apple-hig",
+        "guidance": "44x44 pt minimum on iOS/iPadOS (HIG controls); >=60 pt center spacing AND >=16 pt clear gap on visionOS; <=3 glyph / <=2 text watchOS row."
+      },
+      {
+        "system": "material-3",
+        "guidance": "48x48 dp (48x48 CSS px) minimum target with >=8 dp separation; opt-in only below floor; revert controls stay 48x48; decouple visual (24/36dp) from hit box."
+      },
+      {
+        "system": "fluent-2",
+        "guidance": "44x44 minimum on iOS & Web (pt/px); 48x48 minimum on Android (dp)."
+      },
+      {
+        "system": "carbon",
+        "guidance": "Fixed 8px mini-unit scale (32/40/48px controls); parent Stack preserves target separation."
+      },
+      {
+        "system": "ant-design",
+        "guidance": "Desktop-first enterprise targets aligned to 8px multiples (64px top header; 208/272/64px sidebar widths)."
+      }
+    ],
+    "adaptation": [
+      {
+        "system": "apple-hig",
+        "guidance": "Keep functionality identical across size classes; tab bar <-> sidebar, Dynamic Type HStack->VStack reflow, proportional background scaling, reclining visionOS tilt."
+      },
+      {
+        "system": "material-3",
+        "guidance": "5 levers (Reveal, Divide, Resize, Reposition, Swap) across 1-3 panes (split-pane 50% vs fixed-and-flexible 412dp/400dp), Feed/List-Detail/Supporting/Levitate."
+      },
+      {
+        "system": "fluent-2",
+        "guidance": "5 techniques: Reposition, Resize, Reflow, Show/Hide, Re-architect (progressive disclosure); responsive, adaptive, or hybrid composition."
+      },
+      {
+        "system": "carbon",
+        "guidance": "Fluid (percentage between breakpoints, mini-unit locked at boundaries) vs fixed tiling vs hybrid chrome; Flexible (hover-expand), Fixed, Floating panels."
+      },
+      {
+        "system": "ant-design",
+        "guidance": "Left-Right (fixed nav + elastic workspace) and Top-Bottom (min side margin floor + elastic center); responsive Row/Col props & Grid.useBreakpoint()."
+      }
+    ],
+    "rtl": [
+      {
+        "system": "apple-hig",
+        "guidance": "1-2 line context vs >=3-line paragraph own-language alignment; uniform mixed-script lists; never reverse literal digits; +~2pt Arabic/Hebrew boost beside ALL-CAPS; keep negation backslash & right-handed tools unflipped."
+      },
+      {
+        "system": "material-3",
+        "guidance": "Logical leading/trailing edges; alignment + directionality both required (email @domain stays right); media players always LTR, circular time clockwise, Hebrew timelines/linear progress LTR, Persian/Urdu charts LTR & mirrored ?."
+      },
+      {
+        "system": "fluent-2",
+        "guidance": "Not explicitly detailed on the scraped Layout page; pair natural reading-order Reposition rules with logical CSS properties (start/end, inline-start/end)."
+      },
+      {
+        "system": "carbon",
+        "guidance": "Not explicitly detailed on the scraped Spacing / 2x Grid pages; use logical CSS margin/padding inline properties when localizing Carbon grids."
+      },
+      {
+        "system": "ant-design",
+        "guidance": "Not explicitly detailed on the scraped Layout / Grid pages; verify push/pull/offset and ConfigProvider direction='rtl' in Ant Design runtime docs when shipping RTL."
+      }
+    ]
+  }
+}

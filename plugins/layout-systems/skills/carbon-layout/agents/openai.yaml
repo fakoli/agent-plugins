@@ -1,0 +1,4 @@
+interface:
+  display_name: "IBM Carbon Layout"
+  short_description: "IBM Carbon spacing scale, Stack, 8px mini unit, and 2x Grid rules"
+  default_prompt: "Use $carbon-layout to design an enterprise interface using Carbon spacing tokens, Stack spacing, 2x Grid breakpoints, and screen regions."

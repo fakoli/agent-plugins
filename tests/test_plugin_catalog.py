@@ -80,6 +80,30 @@ class PluginCatalogTests(unittest.TestCase):
         for skill in ("anvil-continuous-delivery", "anvil-swarm"):
             self.assertTrue((skill_root / skill / "SKILL.md").is_file(), skill)
 
+    def test_layout_systems_distributes_all_skills_and_eval_cli(self) -> None:
+        plugin = ROOT / "plugins" / "layout-systems"
+        manifests = [
+            json.loads((plugin / f".{host}-plugin" / "plugin.json").read_text(encoding="utf-8"))
+            for host in ("codex", "claude", "antigravity")
+        ]
+        for field in ("name", "version", "description"):
+            self.assertEqual(len({manifest[field] for manifest in manifests}), 1, field)
+
+        skill_root = (plugin / manifests[0]["skills"]).resolve()
+        self.assertEqual(skill_root, (plugin / "skills").resolve())
+        for skill in (
+            "layout-systems",
+            "layout-eval",
+            "apple-hig-layout",
+            "material-3-layout",
+            "fluent-2-layout",
+            "carbon-layout",
+            "ant-design-layout",
+        ):
+            self.assertTrue((skill_root / skill / "SKILL.md").is_file(), skill)
+        self.assertTrue((plugin / "scripts" / "layout_ref.py").is_file())
+        self.assertTrue((plugin / "scripts" / "layout_eval.py").is_file())
+
     def test_skills_have_complete_frontmatter_and_ui_prompts(self) -> None:
         catalog = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
         plugin_names = {entry["name"] for entry in catalog["plugins"] if entry["source"]["source"] == "local"}

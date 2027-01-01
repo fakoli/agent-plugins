@@ -1,0 +1,1487 @@
+{
+  "schema_version": "layout-index/v1",
+  "systems": {
+    "apple-hig": {
+      "skill": "apple-hig-layout",
+      "entry_count": 12,
+      "doc_count": 10,
+      "token_sections": [
+        "unit_system",
+        "size_classes",
+        "adaptability",
+        "safe_areas",
+        "tvos_grids",
+        "visionos",
+        "watchos",
+        "right_to_left",
+        "key_apis"
+      ]
+    },
+    "material-3": {
+      "skill": "material-3-layout",
+      "entry_count": 12,
+      "doc_count": 12,
+      "token_sections": [
+        "unit_system",
+        "breakpoints",
+        "height_breakpoints_android",
+        "scaffold_regions",
+        "scaffold_bars",
+        "scaffold_rails",
+        "scaffold_panes",
+        "pane_types",
+        "canonical_layouts",
+        "rulers",
+        "density",
+        "bidirectionality_rtl"
+      ]
+    },
+    "fluent-2": {
+      "skill": "fluent-2-layout",
+      "entry_count": 7,
+      "doc_count": 7,
+      "token_sections": [
+        "unit_system",
+        "spacing_ramp",
+        "spacing_ramp_metadata",
+        "breakpoints",
+        "breakpoints_boundary_note",
+        "grid_elements",
+        "grid_composition_units",
+        "grid_scaling_models",
+        "composition_modes",
+        "grid_types",
+        "alignment_types",
+        "responsive_techniques"
+      ]
+    },
+    "carbon": {
+      "skill": "carbon-layout",
+      "entry_count": 9,
+      "doc_count": 9,
+      "token_sections": [
+        "unit_system",
+        "spacing_scale",
+        "spacing_syntax",
+        "non_token_spacing",
+        "breakpoints",
+        "fixed_sizing_scale_px",
+        "aspect_ratios",
+        "aspect_ratio_examples",
+        "hybrid_behaviors",
+        "design_tool_rules",
+        "screen_regions",
+        "panel_behaviors"
+      ]
+    },
+    "ant-design": {
+      "skill": "ant-design-layout",
+      "entry_count": 8,
+      "doc_count": 6,
+      "token_sections": [
+        "unit_system",
+        "target_resolutions_px",
+        "raster",
+        "breakpoints",
+        "grid_component_api",
+        "adaptation_archetypes",
+        "common_scales"
+      ]
+    }
+  },
+  "total_entries": 48,
+  "total_docs": 46,
+  "entries": [
+    {
+      "id": "ant-design:adaptation-left-right",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "component": "Left-Right Adaptation Layout",
+      "category": "adaptability",
+      "title": "Fix the left navigation bar and dynamically scale the right workspace",
+      "tags": [
+        "left-right",
+        "sidebar",
+        "adaptation",
+        "console",
+        "elastic-workspace"
+      ],
+      "est_tokens": 220,
+      "detail_doc": "references/adaptation-archetypes.md"
+    },
+    {
+      "id": "ant-design:adaptation-top-bottom",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "component": "Top-Bottom Adaptation Layout",
+      "category": "adaptability",
+      "title": "Enforce minimum outer side margins before dynamically scaling central content",
+      "tags": [
+        "top-bottom",
+        "centered",
+        "margins",
+        "adaptation",
+        "fluid-center"
+      ],
+      "est_tokens": 216,
+      "detail_doc": "references/adaptation-archetypes.md"
+    },
+    {
+      "id": "ant-design:common-scales",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "component": "Two 8-Fold Common Scale Arrays & 1440px Compositions",
+      "category": "scales",
+      "title": "Compose enterprise panels from Ant Design's two 8-fold Fibonacci arrays",
+      "tags": [
+        "common-scales",
+        "fibonacci",
+        "8-fold",
+        "1440px",
+        "compositions"
+      ],
+      "est_tokens": 241,
+      "detail_doc": "references/common-scales-and-1440-compositions.md"
+    },
+    {
+      "id": "ant-design:grid-breakpoints",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "component": "Grid Responsive Breakpoints & useBreakpoint",
+      "category": "breakpoints",
+      "title": "Adapt 24-column grids across 7 breakpoints (xs\u2013xxxl) and screen tokens",
+      "tags": [
+        "breakpoints",
+        "responsive",
+        "xs",
+        "xxxl",
+        "useBreakpoint",
+        "screen-tokens"
+      ],
+      "est_tokens": 288,
+      "detail_doc": "references/grid-breakpoints-and-responsive.md"
+    },
+    {
+      "id": "ant-design:grid-row-col-api",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "component": "Row & Col Flex Grid API",
+      "category": "grid",
+      "title": "Control 24-column Flex layout with Row gutter/align/justify and Col span/flex",
+      "tags": [
+        "grid",
+        "row",
+        "col",
+        "gutter",
+        "flex",
+        "offset",
+        "push-pull",
+        "order"
+      ],
+      "est_tokens": 316,
+      "detail_doc": "references/grid-row-col-api.md"
+    },
+    {
+      "id": "ant-design:grid-unit-24-raster",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "component": "8px Grid Unit & 24-Column Raster",
+      "category": "grid",
+      "title": "Divide workspaces into 24 elastic columns with fixed 8-multiple gutters & 1\u20134 boxes",
+      "tags": [
+        "24-column",
+        "raster",
+        "8px-grid",
+        "fixed-gutter",
+        "elastic-columns"
+      ],
+      "est_tokens": 228,
+      "detail_doc": "references/24-column-raster-and-handoff.md"
+    },
+    {
+      "id": "ant-design:handoff-rules",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "component": "Designer\u2013Engineer Handoff Contract",
+      "category": "grid",
+      "title": "Eliminate visual-restoration drift with Ant Design's 4 grid handoff rules",
+      "tags": [
+        "handoff",
+        "even-numbers",
+        "column-bounds",
+        "gutter",
+        "spec-contract"
+      ],
+      "est_tokens": 228,
+      "detail_doc": "references/24-column-raster-and-handoff.md"
+    },
+    {
+      "id": "ant-design:unified-canvas",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "component": "Unified Design Board & Resolutions",
+      "category": "scaffold",
+      "title": "Standardize design reviews on a 1440px board covering 1280\u20131920px viewports",
+      "tags": [
+        "canvas",
+        "1440px",
+        "resolutions",
+        "enterprise",
+        "le-corbusier"
+      ],
+      "est_tokens": 202,
+      "detail_doc": "references/unified-canvas-and-resolutions.md"
+    },
+    {
+      "id": "apple-hig:dynamic-type-adaptability",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "Dynamic Type & Artwork Scaling",
+      "category": "adaptability",
+      "title": "Reflow for Dynamic Type, resize locked apps, and scale artwork proportionally",
+      "tags": [
+        "dynamic-type",
+        "accessibility",
+        "reflow",
+        "device-hub",
+        "artwork-scaling",
+        "unity"
+      ],
+      "est_tokens": 322,
+      "detail_doc": "references/dynamic-type-and-adaptability.md"
+    },
+    {
+      "id": "apple-hig:guides-safe-areas",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "Layout Guides & Safe Areas",
+      "category": "scaffold",
+      "title": "Constrain readable measure with layout guides and protect controls via safe areas",
+      "tags": [
+        "safe-area",
+        "layout-guides",
+        "dynamic-island",
+        "readable-width",
+        "insets"
+      ],
+      "est_tokens": 277,
+      "detail_doc": "references/guides-and-safe-areas.md"
+    },
+    {
+      "id": "apple-hig:liquid-glass-chrome",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "Liquid Glass & Background Extension",
+      "category": "hierarchy",
+      "title": "Differentiate floating controls from full-bleed content",
+      "tags": [
+        "liquid-glass",
+        "controls",
+        "scroll-edge",
+        "background-extension",
+        "sidebar"
+      ],
+      "est_tokens": 294,
+      "detail_doc": "references/liquid-glass-and-chrome.md"
+    },
+    {
+      "id": "apple-hig:macos-window-safety",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "macOS Window Layout",
+      "category": "platform",
+      "title": "Avoid bottom-edge critical controls and camera housing occlusion on macOS",
+      "tags": [
+        "macos",
+        "platform",
+        "camera-housing",
+        "window",
+        "toolbar"
+      ],
+      "est_tokens": 231,
+      "detail_doc": "references/macos-layout.md"
+    },
+    {
+      "id": "apple-hig:rtl-controls-images-icons",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "RTL Controls, Images & SF Symbols",
+      "category": "adaptability",
+      "title": "Mirror directional controls/icons while preserving photos, logos, and tool angles",
+      "tags": [
+        "rtl",
+        "mirroring",
+        "sf-symbols",
+        "icons",
+        "controls",
+        "images"
+      ],
+      "est_tokens": 353,
+      "detail_doc": "references/right-to-left.md"
+    },
+    {
+      "id": "apple-hig:rtl-text-and-numbers",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "RTL Text Alignment & Numbers",
+      "category": "alignment",
+      "title": "Apply >=3-line paragraph rule, uniform mixed lists, literal digits, and +2pt boost",
+      "tags": [
+        "rtl",
+        "arabic",
+        "hebrew",
+        "text-alignment",
+        "numerals",
+        "optical-sizing"
+      ],
+      "est_tokens": 333,
+      "detail_doc": "references/right-to-left.md"
+    },
+    {
+      "id": "apple-hig:size-classes",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "Size Classes",
+      "category": "breakpoints",
+      "title": "Adapt iOS/iPadOS layouts across all four horizontal \u00d7 vertical size classes",
+      "tags": [
+        "size-classes",
+        "compact",
+        "regular",
+        "multitasking",
+        "adaptability",
+        "ios",
+        "ipados"
+      ],
+      "est_tokens": 269,
+      "detail_doc": "references/size-classes.md"
+    },
+    {
+      "id": "apple-hig:tvos-safe-zone-grids",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "tvOS Safe Zone & 2\u20139 Column Grids",
+      "category": "grid",
+      "title": "Enforce 60/80pt overscan safe zone and focus-safe 2\u20139 column grids",
+      "tags": [
+        "tvos",
+        "safe-zone",
+        "overscan",
+        "grid",
+        "focus-padding",
+        "titled-rows"
+      ],
+      "est_tokens": 317,
+      "detail_doc": "references/tvos-grids-and-safe-zone.md"
+    },
+    {
+      "id": "apple-hig:visionos-spatial-fov-depth-scale",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "visionOS Spatial FOV, Depth, Scale & Gestures",
+      "category": "scales",
+      "title": "Design for 30\u00b0/60\u00b0/90\u00b0 FOV, angular points, dynamic scale, and eye-safe depth",
+      "tags": [
+        "visionos",
+        "spatial-layout",
+        "fov",
+        "depth",
+        "angular-points",
+        "dynamic-scale",
+        "gestures"
+      ],
+      "est_tokens": 365,
+      "detail_doc": "references/visionos-spatial-layout.md"
+    },
+    {
+      "id": "apple-hig:visionos-windows-ornaments",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "visionOS Windows, Volumes & Ornaments",
+      "category": "platform",
+      "title": "Size resizable windows/volumes, inset 3D, and separate ornaments from supplements",
+      "tags": [
+        "visionos",
+        "windows",
+        "ornaments",
+        "volumes",
+        "gaze-spacing",
+        "realitykit"
+      ],
+      "est_tokens": 346,
+      "detail_doc": "references/visionos-spatial-layout.md"
+    },
+    {
+      "id": "apple-hig:visual-hierarchy",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "Visual Hierarchy",
+      "category": "hierarchy",
+      "title": "Reading order, alignment, grouping, and progressive disclosure",
+      "tags": [
+        "hierarchy",
+        "reading-order",
+        "rtl",
+        "alignment",
+        "indentation",
+        "progressive-disclosure"
+      ],
+      "est_tokens": 288,
+      "detail_doc": "references/visual-hierarchy.md"
+    },
+    {
+      "id": "apple-hig:watchos-compact-layout",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "component": "watchOS Compact Layout",
+      "category": "platform",
+      "title": "Cap watchOS button rows (<=3 glyph / <=2 text) and support shareable autorotation",
+      "tags": [
+        "watchos",
+        "platform",
+        "compact-controls",
+        "autorotation"
+      ],
+      "est_tokens": 257,
+      "detail_doc": "references/watchos-layout.md"
+    },
+    {
+      "id": "carbon:2x-grid-mini-unit",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "2x Grid & 8px Mini Unit",
+      "category": "grid",
+      "title": "Anchor geometry to the 8px mini unit, 16px padding, and 32px gutters",
+      "tags": [
+        "2x-grid",
+        "mini-unit",
+        "8px",
+        "16px-padding",
+        "32px-gutter",
+        "key-lines"
+      ],
+      "est_tokens": 269,
+      "detail_doc": "references/mini-unit-and-2x-grid.md"
+    },
+    {
+      "id": "carbon:breakpoints-16-col",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "Carbon 5 Breakpoints (4 / 8 / 16 Columns)",
+      "category": "breakpoints",
+      "title": "Scale across Small 320, Medium 672, Large 1056, X-Large 1312, Max 1584",
+      "tags": [
+        "breakpoints",
+        "16-column",
+        "responsive",
+        "grid",
+        "carbon-react"
+      ],
+      "est_tokens": 256,
+      "detail_doc": "references/breakpoints-and-columns.md"
+    },
+    {
+      "id": "carbon:designing-with-space",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "Designing with Space",
+      "category": "hierarchy",
+      "title": "Build relationships, descending header hierarchy, and resting white space",
+      "tags": [
+        "hierarchy",
+        "proximity",
+        "white-space",
+        "density",
+        "typography-rhythm"
+      ],
+      "est_tokens": 243,
+      "detail_doc": "references/designing-with-space.md"
+    },
+    {
+      "id": "carbon:grid-behaviors",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "Fluid, Fixed & Hybrid Grid Behaviors",
+      "category": "grid",
+      "title": "Choose fluid vs. fixed by user goal; apply hybrid chrome matrix",
+      "tags": [
+        "grid-behaviors",
+        "fluid",
+        "fixed",
+        "hybrid",
+        "data-table"
+      ],
+      "est_tokens": 277,
+      "detail_doc": "references/grid-behaviors-fluid-fixed-hybrid.md"
+    },
+    {
+      "id": "carbon:screen-regions-panels",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "Screen Regions & Panel Behaviors",
+      "category": "scaffold",
+      "title": "Coordinate 7 regions with Flexible (hover-expand), Fixed & Floating panels",
+      "tags": [
+        "screen-regions",
+        "panels",
+        "sidenav",
+        "ui-shell",
+        "hover-expand"
+      ],
+      "est_tokens": 298,
+      "detail_doc": "references/screen-regions-and-panels.md"
+    },
+    {
+      "id": "carbon:sizing-scale-ratios",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "Sizing Scale & Aspect Ratios",
+      "category": "scales",
+      "title": "Size uniform boxes with 8\u201380px fixed scale (no 5x/7x/9x) and 6 aspect ratios",
+      "tags": [
+        "sizing-scale",
+        "aspect-ratios",
+        "mini-unit",
+        "tiles"
+      ],
+      "est_tokens": 260,
+      "detail_doc": "references/sizing-scale-and-aspect-ratios.md"
+    },
+    {
+      "id": "carbon:spacing-scale",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "Spacing Scale & Non-Token Methods",
+      "category": "spacing",
+      "title": "Use $spacing-01\u2013$spacing-13 (no $spacing-00), center/auto/gutter & stepping",
+      "tags": [
+        "spacing",
+        "tokens",
+        "rem",
+        "margin",
+        "padding",
+        "faq"
+      ],
+      "est_tokens": 276,
+      "detail_doc": "references/spacing-scale.md"
+    },
+    {
+      "id": "carbon:stacking",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "Stack Component",
+      "category": "spacing",
+      "title": "Delegate sibling spacing to parent Stack components instead of child margins",
+      "tags": [
+        "stack",
+        "gap",
+        "composition",
+        "parent-owned-spacing",
+        "react"
+      ],
+      "est_tokens": 195,
+      "detail_doc": "references/stack-component.md"
+    },
+    {
+      "id": "carbon:vertical-rhythm-components",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "component": "Vertical Rhythm & Component Text-Box Hygiene",
+      "category": "alignment",
+      "title": "Snap spacers to Figma Auto-height text boxes and use minor scale in cramped UI",
+      "tags": [
+        "vertical-rhythm",
+        "figma",
+        "auto-height",
+        "text-box",
+        "components"
+      ],
+      "est_tokens": 275,
+      "detail_doc": "references/vertical-rhythm-and-components.md"
+    },
+    {
+      "id": "fluent-2:alignment-model",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "component": "Alignment Model",
+      "category": "alignment",
+      "title": "Use opposite-axis mental model across vertical, horizontal, object & central",
+      "tags": [
+        "alignment",
+        "vertical",
+        "horizontal",
+        "object-alignment",
+        "central-alignment"
+      ],
+      "est_tokens": 269,
+      "detail_doc": "references/alignment-system.md"
+    },
+    {
+      "id": "fluent-2:breakpoints-composition",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "component": "Breakpoints & Responsive vs. Adaptive Composition",
+      "category": "breakpoints",
+      "title": "Target 6 size classes (320\u20131920+) with inclusive CSS queries & hybrid shells",
+      "tags": [
+        "breakpoints",
+        "responsive",
+        "adaptive",
+        "progressive-enhancement",
+        "media-queries"
+      ],
+      "est_tokens": 277,
+      "detail_doc": "references/breakpoints-and-composition.md"
+    },
+    {
+      "id": "fluent-2:grid-anatomy",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "component": "Grid Anatomy",
+      "category": "grid",
+      "title": "Build grids from 3 elements (columns, gutters, margins) grouped into regions",
+      "tags": [
+        "grid",
+        "columns",
+        "gutters",
+        "margins",
+        "regions",
+        "12-column"
+      ],
+      "est_tokens": 254,
+      "detail_doc": "references/grid-anatomy.md"
+    },
+    {
+      "id": "fluent-2:grid-types",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "component": "Four Grid Types",
+      "category": "grid",
+      "title": "Select Baseline, 12-Column, Manuscript, or Modular grids by content shape",
+      "tags": [
+        "grid-types",
+        "baseline",
+        "column-grid",
+        "manuscript",
+        "modular"
+      ],
+      "est_tokens": 256,
+      "detail_doc": "references/grid-types.md"
+    },
+    {
+      "id": "fluent-2:responsive-techniques",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "component": "Five Responsive Techniques",
+      "category": "adaptability",
+      "title": "Apply Reposition, Resize, Reflow, Show/Hide, and Re-architect systematically",
+      "tags": [
+        "responsive-techniques",
+        "reposition",
+        "resize",
+        "reflow",
+        "show-hide",
+        "re-architect"
+      ],
+      "est_tokens": 299,
+      "detail_doc": "references/responsive-techniques.md"
+    },
+    {
+      "id": "fluent-2:spacing-hierarchy",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "component": "Spacing, Proximity & Optical Rhythm",
+      "category": "hierarchy",
+      "title": "Use empty space for hierarchy and adjust spacers optically for rhythm",
+      "tags": [
+        "proximity",
+        "hierarchy",
+        "white-space",
+        "optical-alignment",
+        "lists"
+      ],
+      "est_tokens": 268,
+      "detail_doc": "references/spacing-and-proximity.md"
+    },
+    {
+      "id": "fluent-2:spacing-ramp",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "component": "Global Spacing Ramp",
+      "category": "spacing",
+      "title": "Apply the 4px multi-platform spacing ramp (sizeNone to size560; no size440)",
+      "tags": [
+        "spacing",
+        "ramp",
+        "4px-grid",
+        "tokens",
+        "touch-targets",
+        "multi-platform"
+      ],
+      "est_tokens": 335,
+      "detail_doc": "references/global-spacing-ramp.md"
+    },
+    {
+      "id": "material-3:bidirectionality-rtl",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Bidirectionality & RTL Layout",
+      "category": "adaptability",
+      "title": "Mirror via leading/trailing while honoring media, clock, Hebrew & Persian rules",
+      "tags": [
+        "rtl",
+        "bidirectionality",
+        "arabic",
+        "hebrew",
+        "persian",
+        "urdu",
+        "predictive-back"
+      ],
+      "est_tokens": 319,
+      "detail_doc": "references/bidirectionality-rtl.md"
+    },
+    {
+      "id": "material-3:breakpoints",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Breakpoints & Component Swapping",
+      "category": "breakpoints",
+      "title": "Adapt across 5 width breakpoints using Reveal, Divide, Resize, Reposition, Swap",
+      "tags": [
+        "breakpoints",
+        "window-size-classes",
+        "navigation-rail",
+        "swappable-components"
+      ],
+      "est_tokens": 279,
+      "detail_doc": "references/breakpoints.md"
+    },
+    {
+      "id": "material-3:canonical-feed",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Canonical Feed Layout",
+      "category": "pattern",
+      "title": "Configurable card-grid feed that reflows cleanly across breakpoints",
+      "tags": [
+        "canonical-layout",
+        "feed",
+        "cards",
+        "grid",
+        "reflow"
+      ],
+      "est_tokens": 237,
+      "detail_doc": "references/canonical-feed.md"
+    },
+    {
+      "id": "material-3:canonical-list-detail",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Canonical List-Detail Layout",
+      "category": "pattern",
+      "title": "Two-pane parent-child exploration with state-preserving 1\u21942 pane transitions",
+      "tags": [
+        "canonical-layout",
+        "list-detail",
+        "two-pane",
+        "foldables",
+        "selection"
+      ],
+      "est_tokens": 276,
+      "detail_doc": "references/canonical-list-detail.md"
+    },
+    {
+      "id": "material-3:canonical-supporting-pane",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Canonical Supporting Pane Layout",
+      "category": "pattern",
+      "title": "Primary focus pane (~2/3) paired with below or fixed 360dp supporting pane",
+      "tags": [
+        "canonical-layout",
+        "supporting-pane",
+        "360dp",
+        "bottom-sheet",
+        "focus-pane"
+      ],
+      "est_tokens": 254,
+      "detail_doc": "references/canonical-supporting-pane.md"
+    },
+    {
+      "id": "material-3:density",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Information Density, Component Scaling & dp",
+      "category": "spacing",
+      "title": "Apply opt-in 0..-3 density (-4dp steps), preserve 48dp hit targets & dp math",
+      "tags": [
+        "density",
+        "component-scaling",
+        "touch-targets",
+        "dp-formula",
+        "accessibility"
+      ],
+      "est_tokens": 323,
+      "detail_doc": "references/density.md"
+    },
+    {
+      "id": "material-3:grids-and-rulers",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Grids & Global Rulers",
+      "category": "grid",
+      "title": "Combine 4/8/12 column grids with 9-slot global alignment rulers",
+      "tags": [
+        "grid",
+        "rulers",
+        "alignment",
+        "margins",
+        "compose-rulers"
+      ],
+      "est_tokens": 231,
+      "detail_doc": "references/grids-and-rulers.md"
+    },
+    {
+      "id": "material-3:layered-levitate",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Layered Custom Layout (Levitate)",
+      "category": "pattern",
+      "title": "Float a focused task pane above canonical layouts with optional scrim",
+      "tags": [
+        "custom-layout",
+        "layering",
+        "levitate",
+        "floating-pane",
+        "overlay"
+      ],
+      "est_tokens": 260,
+      "detail_doc": "references/layering-levitate.md"
+    },
+    {
+      "id": "material-3:layout-scaffold",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Layout Scaffold & Bars",
+      "category": "scaffold",
+      "title": "Frame screens with safety regions, top/bottom bars, rails, and panes",
+      "tags": [
+        "scaffold",
+        "bars",
+        "safety-region",
+        "top-app-bar",
+        "navigation-bar"
+      ],
+      "est_tokens": 262,
+      "detail_doc": "references/scaffold-bars.md"
+    },
+    {
+      "id": "material-3:scaffold-panes",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Scaffold Panes, Resizing & Accessibility",
+      "category": "scaffold",
+      "title": "Enforce 1\u20133 panes, 50% split math, 412dp/400dp XL specs, and focus rules",
+      "tags": [
+        "panes",
+        "split-pane",
+        "drag-handle",
+        "360dp",
+        "412dp",
+        "side-sheet",
+        "focus-order"
+      ],
+      "est_tokens": 343,
+      "detail_doc": "references/scaffold-panes.md"
+    },
+    {
+      "id": "material-3:scaffold-rails",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Scaffold Rails & XR Orbiters",
+      "category": "scaffold",
+      "title": "Populate compact top/bottom rails, 4-side large rails, and XR orbiters",
+      "tags": [
+        "scaffold",
+        "rails",
+        "companion-rail",
+        "fab",
+        "toolbar",
+        "xr-orbiter"
+      ],
+      "est_tokens": 262,
+      "detail_doc": "references/scaffold-rails.md"
+    },
+    {
+      "id": "material-3:spacing-grouping",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "component": "Expressive Spacing & Grouping",
+      "category": "spacing",
+      "title": "Apply explicit vs. implicit grouping, Gestalt cues, and focal surfaces",
+      "tags": [
+        "spacing",
+        "explicit-grouping",
+        "implicit-grouping",
+        "gestalt",
+        "negative-space"
+      ],
+      "est_tokens": 272,
+      "detail_doc": "references/spacing-and-grouping.md"
+    }
+  ],
+  "docs": [
+    {
+      "path": "skills/ant-design-layout/references/24-column-raster-and-handoff.md",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "topic": "24-column-raster-and-handoff",
+      "est_tokens": 429,
+      "spec_version": "Ant Design Layout Spec & Grid Docs",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "ant-design:grid-unit-24-raster",
+        "ant-design:handoff-rules"
+      ]
+    },
+    {
+      "path": "skills/ant-design-layout/references/adaptation-archetypes.md",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "topic": "adaptation-archetypes",
+      "est_tokens": 400,
+      "spec_version": "Ant Design Layout Spec",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "ant-design:adaptation-left-right",
+        "ant-design:adaptation-top-bottom"
+      ]
+    },
+    {
+      "path": "skills/ant-design-layout/references/common-scales-and-1440-compositions.md",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "topic": "common-scales-and-1440-compositions",
+      "est_tokens": 454,
+      "spec_version": "Ant Design Layout Spec",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "ant-design:common-scales"
+      ]
+    },
+    {
+      "path": "skills/ant-design-layout/references/grid-breakpoints-and-responsive.md",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "topic": "grid-breakpoints-and-responsive",
+      "est_tokens": 515,
+      "spec_version": "Ant Design Grid Component (up to v6.3.0)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "ant-design:grid-breakpoints"
+      ]
+    },
+    {
+      "path": "skills/ant-design-layout/references/grid-row-col-api.md",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "topic": "grid-row-col-api",
+      "est_tokens": 570,
+      "spec_version": "Ant Design Grid Component (up to v6.3.0)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "ant-design:grid-row-col-api"
+      ]
+    },
+    {
+      "path": "skills/ant-design-layout/references/unified-canvas-and-resolutions.md",
+      "system": "ant-design",
+      "skill": "ant-design-layout",
+      "topic": "unified-canvas-and-resolutions",
+      "est_tokens": 275,
+      "spec_version": "Ant Design Layout Spec",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "ant-design:unified-canvas"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/dynamic-type-and-adaptability.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "dynamic-type-adaptability",
+      "est_tokens": 615,
+      "spec_version": "Apple HIG Layout (updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:dynamic-type-adaptability"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/guides-and-safe-areas.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "guides-and-safe-areas",
+      "est_tokens": 537,
+      "spec_version": "Apple HIG Layout (updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:guides-safe-areas"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/liquid-glass-and-chrome.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "liquid-glass-chrome",
+      "est_tokens": 522,
+      "spec_version": "Apple HIG Layout (Liquid Glass added 2025-06-09; updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:liquid-glass-chrome"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/macos-layout.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "macos-layout",
+      "est_tokens": 331,
+      "spec_version": "Apple HIG Layout (updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:macos-window-safety"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/right-to-left.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "right-to-left",
+      "est_tokens": 903,
+      "spec_version": "Apple HIG Right to Left (all 6 platforms)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:rtl-text-and-numbers",
+        "apple-hig:rtl-controls-images-icons"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/size-classes.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "size-classes",
+      "est_tokens": 708,
+      "spec_version": "Apple HIG Layout (updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:size-classes"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/tvos-grids-and-safe-zone.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "tvos-grids-and-safe-zone",
+      "est_tokens": 488,
+      "spec_version": "Apple HIG Layout (updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:tvos-safe-zone-grids"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/visionos-spatial-layout.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "visionos-spatial-layout",
+      "est_tokens": 1106,
+      "spec_version": "Apple HIG Layout & Spatial Layout (updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:visionos-windows-ornaments",
+        "apple-hig:visionos-spatial-fov-depth-scale"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/visual-hierarchy.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "visual-hierarchy",
+      "est_tokens": 601,
+      "spec_version": "Apple HIG Layout (updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:visual-hierarchy"
+      ]
+    },
+    {
+      "path": "skills/apple-hig-layout/references/watchos-layout.md",
+      "system": "apple-hig",
+      "skill": "apple-hig-layout",
+      "topic": "watchos-layout",
+      "est_tokens": 302,
+      "spec_version": "Apple HIG Layout (updated 2026-09-09)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "apple-hig:watchos-compact-layout"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/breakpoints-and-columns.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "breakpoints-and-columns",
+      "est_tokens": 437,
+      "spec_version": "IBM Carbon 2x Grid Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:breakpoints-16-col"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/designing-with-space.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "designing-with-space",
+      "est_tokens": 375,
+      "spec_version": "IBM Carbon Spacing Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:designing-with-space"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/grid-behaviors-fluid-fixed-hybrid.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "grid-behaviors-fluid-fixed-hybrid",
+      "est_tokens": 505,
+      "spec_version": "IBM Carbon 2x Grid Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:grid-behaviors"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/mini-unit-and-2x-grid.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "mini-unit-and-2x-grid",
+      "est_tokens": 463,
+      "spec_version": "IBM Carbon 2x Grid Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:2x-grid-mini-unit"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/screen-regions-and-panels.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "screen-regions-and-panels",
+      "est_tokens": 374,
+      "spec_version": "IBM Carbon 2x Grid Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:screen-regions-panels"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/sizing-scale-and-aspect-ratios.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "sizing-scale-and-aspect-ratios",
+      "est_tokens": 340,
+      "spec_version": "IBM Carbon 2x Grid Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:sizing-scale-ratios"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/spacing-scale.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "spacing-scale",
+      "est_tokens": 611,
+      "spec_version": "IBM Carbon Spacing Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:spacing-scale"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/stack-component.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "stack-component",
+      "est_tokens": 309,
+      "spec_version": "IBM Carbon Spacing Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:stacking"
+      ]
+    },
+    {
+      "path": "skills/carbon-layout/references/vertical-rhythm-and-components.md",
+      "system": "carbon",
+      "skill": "carbon-layout",
+      "topic": "vertical-rhythm-and-components",
+      "est_tokens": 398,
+      "spec_version": "IBM Carbon 2x Grid Overview",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "carbon:vertical-rhythm-components"
+      ]
+    },
+    {
+      "path": "skills/layout-systems/references/authoring-offline-reference-plugins.md",
+      "system": "cross-system",
+      "skill": "layout-systems",
+      "topic": "authoring-offline-reference-plugins",
+      "est_tokens": 1042,
+      "spec_version": "Agent Skills v1 + Antigravity/Claude/Codex tri-dot",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": []
+    },
+    {
+      "path": "skills/layout-eval/references/evaluation-rubric.md",
+      "system": "cross-system",
+      "skill": "layout-eval",
+      "topic": "evaluation-rubric",
+      "est_tokens": 888,
+      "spec_version": "Layout Systems Eval Rubric v1",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": []
+    },
+    {
+      "path": "skills/fluent-2-layout/references/alignment-system.md",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "topic": "alignment-system",
+      "est_tokens": 515,
+      "spec_version": "Fluent 2 Layout",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "fluent-2:alignment-model"
+      ]
+    },
+    {
+      "path": "skills/fluent-2-layout/references/breakpoints-and-composition.md",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "topic": "breakpoints-and-composition",
+      "est_tokens": 532,
+      "spec_version": "Fluent 2 Layout",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "fluent-2:breakpoints-composition"
+      ]
+    },
+    {
+      "path": "skills/fluent-2-layout/references/global-spacing-ramp.md",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "topic": "global-spacing-ramp",
+      "est_tokens": 646,
+      "spec_version": "Fluent 2 Layout",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "fluent-2:spacing-ramp"
+      ]
+    },
+    {
+      "path": "skills/fluent-2-layout/references/grid-anatomy.md",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "topic": "grid-anatomy",
+      "est_tokens": 430,
+      "spec_version": "Fluent 2 Layout",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "fluent-2:grid-anatomy"
+      ]
+    },
+    {
+      "path": "skills/fluent-2-layout/references/grid-types.md",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "topic": "grid-types",
+      "est_tokens": 453,
+      "spec_version": "Fluent 2 Layout",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "fluent-2:grid-types"
+      ]
+    },
+    {
+      "path": "skills/fluent-2-layout/references/responsive-techniques.md",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "topic": "responsive-techniques",
+      "est_tokens": 547,
+      "spec_version": "Fluent 2 Layout",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "fluent-2:responsive-techniques"
+      ]
+    },
+    {
+      "path": "skills/fluent-2-layout/references/spacing-and-proximity.md",
+      "system": "fluent-2",
+      "skill": "fluent-2-layout",
+      "topic": "spacing-and-proximity",
+      "est_tokens": 459,
+      "spec_version": "Fluent 2 Layout",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "fluent-2:spacing-hierarchy"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/bidirectionality-rtl.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "bidirectionality-rtl",
+      "est_tokens": 662,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:bidirectionality-rtl"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/breakpoints.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "breakpoints",
+      "est_tokens": 676,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:breakpoints"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/canonical-feed.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "canonical-feed",
+      "est_tokens": 385,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:canonical-feed"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/canonical-list-detail.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "canonical-list-detail",
+      "est_tokens": 568,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:canonical-list-detail"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/canonical-supporting-pane.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "canonical-supporting-pane",
+      "est_tokens": 415,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:canonical-supporting-pane"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/density.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "density",
+      "est_tokens": 618,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:density"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/grids-and-rulers.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "grids-and-rulers",
+      "est_tokens": 448,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:grids-and-rulers"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/layering-levitate.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "layering-levitate",
+      "est_tokens": 399,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:layered-levitate"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/scaffold-bars.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "scaffold-bars",
+      "est_tokens": 428,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:layout-scaffold"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/scaffold-panes.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "scaffold-panes",
+      "est_tokens": 831,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:scaffold-panes"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/scaffold-rails.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "scaffold-rails",
+      "est_tokens": 420,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:scaffold-rails"
+      ]
+    },
+    {
+      "path": "skills/material-3-layout/references/spacing-and-grouping.md",
+      "system": "material-3",
+      "skill": "material-3-layout",
+      "topic": "spacing-and-grouping",
+      "est_tokens": 415,
+      "spec_version": "Material Design 3 Layout (2026)",
+      "retrieved_at": "2026-12-31",
+      "entry_ids": [
+        "material-3:spacing-grouping"
+      ]
+    }
+  ]
+}

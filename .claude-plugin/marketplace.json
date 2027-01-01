@@ -65,6 +65,11 @@
       "name": "review-repeatability",
       "source": "./plugins/review-repeatability",
       "description": "Measure how often independent code reviews recover the same issues and export a shareable offline report."
+    },
+    {
+      "name": "layout-systems",
+      "source": "./plugins/layout-systems",
+      "description": "Design-system layout skills, deterministic layout evaluation, and offline-first reference library for Apple HIG, Material Design 3, Microsoft Fluent 2, IBM Carbon, and Ant Design."
     }
   ]
 }

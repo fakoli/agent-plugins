@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ant Design Layout"
+  short_description: "Ant Design 1440px board, 24-column Grid API, scales, and breakpoints"
+  default_prompt: "Use $ant-design-layout to structure a 1440px console using Ant Design's 24-column Row/Col API, 8-fold scales, and xs-xxxl breakpoints."

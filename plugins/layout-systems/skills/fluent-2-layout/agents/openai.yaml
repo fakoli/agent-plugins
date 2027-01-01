@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fluent 2 Layout"
+  short_description: "Microsoft Fluent 2 spacing ramp, 4 grid types, alignment, and breakpoints"
+  default_prompt: "Use $fluent-2-layout to apply the Fluent 2 4px spacing ramp, grid types, opposite-axis alignment, and inclusive breakpoint queries."

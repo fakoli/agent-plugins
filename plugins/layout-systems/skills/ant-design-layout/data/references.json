@@ -1,0 +1,264 @@
+{
+  "schema_version": "layout-reference/v1",
+  "system": "ant-design",
+  "skill": "ant-design-layout",
+  "spec_version": "Ant Design Layout Spec & Grid Component (up to v6.3.0)",
+  "retrieved_at": "2026-12-31",
+  "source_urls": [
+    "https://ant.design/docs/spec/layout",
+    "https://ant.design/components/grid"
+  ],
+  "entries": [
+    {
+      "id": "ant-design:unified-canvas",
+      "system": "ant-design",
+      "component": "Unified Design Board & Resolutions",
+      "category": "scaffold",
+      "title": "Standardize design reviews on a 1440px board covering 1280–1920px viewports",
+      "summary": "Inspired by Le Corbusier's 'beauty of order', Ant Design unifies team design boards at 1440px while validating adaptation across 1920, 1440, 1366, and 1280px.",
+      "when_to_use": [
+        "Setting artboard defaults and desktop test matrices for enterprise web apps"
+      ],
+      "rules": [
+        "Standardize primary desktop boards on 1440px width (64px header, 1168px reference content area).",
+        "Validate fixed vs. dynamic regions across 1920, 1440, 1366, and 1280px."
+      ],
+      "tokens_used": ["1440px unified board", "64px header", "1920/1440/1366/1280px"],
+      "do": [
+        "Verify consoles at 1280px (floor), 1440px (board), and 1920px (ceiling)."
+      ],
+      "dont": [
+        "Mix arbitrary board widths within one product team."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Ant Design unified canvas bounds",
+        "code": ":root { --ant-board-width: 1440px; --ant-header-height: 64px; --ant-content-max: 1168px; }\n.ant-shell-min { min-width: 1280px; }"
+      },
+      "tags": ["canvas", "1440px", "resolutions", "enterprise", "le-corbusier"],
+      "detail_doc": "references/unified-canvas-and-resolutions.md",
+      "source_url": "https://ant.design/docs/spec/layout"
+    },
+    {
+      "id": "ant-design:adaptation-left-right",
+      "system": "ant-design",
+      "component": "Left-Right Adaptation Layout",
+      "category": "adaptability",
+      "title": "Fix the left navigation bar and dynamically scale the right workspace",
+      "summary": "Pin the left navigation sidebar at a fixed scale width (208px, 272px, or 64px collapsed) while the right work area expands and contracts fluidly across viewports.",
+      "when_to_use": [
+        "Admin consoles, SaaS workbenches, cloud dashboards, and multi-module apps"
+      ],
+      "rules": [
+        "Fix left nav width using common-scale steps (208px, 272px, or 64px collapsed).",
+        "Let the right main work area flex dynamically with minWidth: 0.",
+        "Anchor top header height at 64px with 16px or 24px workspace padding."
+      ],
+      "tokens_used": ["fixed left nav (208/272/64px)", "elastic right workspace", "64px header"],
+      "do": [
+        "Set minWidth: 0 / minmax(0, 1fr) on the dynamic workspace to prevent page overflow."
+      ],
+      "dont": [
+        "Size the navigation sidebar as a percentage of viewport width."
+      ],
+      "sample": {
+        "language": "tsx",
+        "title": "Ant Design Left-Right console layout",
+        "code": "<Layout style={{ minHeight: '100vh' }}>\n  <Sider width={208} collapsedWidth={64} collapsible>{/* Nav */}</Sider>\n  <Layout><Header style={{ height: 64 }} /><Content style={{ padding: 24, minWidth: 0 }}>{children}</Content></Layout>\n</Layout>"
+      },
+      "tags": ["left-right", "sidebar", "adaptation", "console", "elastic-workspace"],
+      "detail_doc": "references/adaptation-archetypes.md",
+      "source_url": "https://ant.design/docs/spec/layout"
+    },
+    {
+      "id": "ant-design:adaptation-top-bottom",
+      "system": "ant-design",
+      "component": "Top-Bottom Adaptation Layout",
+      "category": "adaptability",
+      "title": "Enforce minimum outer side margins before dynamically scaling central content",
+      "summary": "Define minimum blank margins on both sides; once side margins shrink to that floor, keep them fixed and dynamically scale the centered main content area.",
+      "when_to_use": [
+        "Docs portals, overview dashboards, top-nav web apps, and centered forms"
+      ],
+      "rules": [
+        "Define minimum outer margins on both left and right edges (e.g., 16–24px floor).",
+        "Center main content at scale widths (1152/1168/1200px) on wide displays.",
+        "Shrink center content only after side margins reach their minimum floor."
+      ],
+      "tokens_used": ["min side margins", "1152/1168/1200px center", "64px header"],
+      "do": [
+        "Pair margin-inline: auto with padding-inline floor and max-width."
+      ],
+      "dont": [
+        "Let centered content touch browser edges flush on narrow screens."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Ant Design Top-Bottom layout with margin floor",
+        "code": ".ant-top-bottom-main { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 16px; }"
+      },
+      "tags": ["top-bottom", "centered", "margins", "adaptation", "fluid-center"],
+      "detail_doc": "references/adaptation-archetypes.md",
+      "source_url": "https://ant.design/docs/spec/layout"
+    },
+    {
+      "id": "ant-design:grid-unit-24-raster",
+      "system": "ant-design",
+      "component": "8px Grid Unit & 24-Column Raster",
+      "category": "grid",
+      "title": "Divide workspaces into 24 elastic columns with fixed 8-multiple gutters & 1–4 boxes",
+      "summary": "Use an 8px base unit and 24-column raster (fixed gutters, elastic columns) keeping 1–4 boxes horizontally with box-unit typography and non-rigid flexibility.",
+      "when_to_use": [
+        "Complex enterprise forms, multi-card dashboards, and asymmetric data views"
+      ],
+      "rules": [
+        "Use 8px as base grid unit and 24 columns (playground equal divisions: 2, 3, 4, 6, 8, 12).",
+        "Keep Gutter strictly fixed (e.g., 16/24px) while columns flex elastically.",
+        "Aim for 1–4 horizontal boxes per row; tune typography inside each box to the box unit."
+      ],
+      "tokens_used": ["8px base", "24 columns", "fixed gutter", "1-4 horizontal boxes"],
+      "do": [
+        "Use 24 columns for asymmetric splits like 5-col filter rail + 19-col workspace."
+      ],
+      "dont": [
+        "Use percentage gutters or pack >4 cramped boxes horizontally."
+      ],
+      "sample": {
+        "language": "tsx",
+        "title": "Ant Design 24-column Row/Col raster",
+        "code": "<Row gutter={[24, 16]}>\n  <Col xs={24} lg={16}><MainTrendChart /></Col>\n  <Col xs={24} lg={8}><AlertsPanel /></Col>\n</Row>"
+      },
+      "tags": ["24-column", "raster", "8px-grid", "fixed-gutter", "elastic-columns"],
+      "detail_doc": "references/24-column-raster-and-handoff.md",
+      "source_url": "https://ant.design/docs/spec/layout"
+    },
+    {
+      "id": "ant-design:handoff-rules",
+      "system": "ant-design",
+      "component": "Designer–Engineer Handoff Contract",
+      "category": "grid",
+      "title": "Eliminate visual-restoration drift with Ant Design's 4 grid handoff rules",
+      "summary": "Enforce four rules between design and engineering: define dynamic areas explicitly, use even numbers, deliver Gutter & Column constants, and bound blocks by start and end columns.",
+      "when_to_use": [
+        "Writing UI layout specs, design tokens, or PR descriptions for handoff"
+      ],
+      "rules": [
+        "1. Clearly define fixed vs. dynamic layout areas.",
+        "2. Always use even numbers for dimensions, padding, margins, and gutters.",
+        "3. Deliver critical Gutter and Column numbers upfront.",
+        "4. Bound every block by beginning column and ending column."
+      ],
+      "tokens_used": ["dynamic area", "even numbers", "Gutter + Column", "start/end col"],
+      "do": [
+        "Specify explicit CSS grid lines (e.g., 1 / 7 and 7 / 25) plus fixed gutter."
+      ],
+      "dont": [
+        "Hand off static pixel widths inside a fluid 24-column container."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Explicit start/end column bounds on a 24-column raster",
+        "code": ".ant-raster-24 { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 16px 24px; }\n.ant-block-nav { grid-column: 1 / 6; } .ant-block-main { grid-column: 6 / 19; } .ant-block-aside { grid-column: 19 / 25; }"
+      },
+      "tags": ["handoff", "even-numbers", "column-bounds", "gutter", "spec-contract"],
+      "detail_doc": "references/24-column-raster-and-handoff.md",
+      "source_url": "https://ant.design/docs/spec/layout"
+    },
+    {
+      "id": "ant-design:common-scales",
+      "system": "ant-design",
+      "component": "Two 8-Fold Common Scale Arrays & 1440px Compositions",
+      "category": "scales",
+      "title": "Compose enterprise panels from Ant Design's two 8-fold Fibonacci arrays",
+      "summary": "Two golden-ratio 8-fold arrays—A [4..1920] and B [8..1440]—yield 9 verified 1440px enterprise compositions (with 64px header); treat as rhythmic inspiration, not rigid limitation.",
+      "when_to_use": [
+        "Choosing sidebar, inspector, canvas, header, and margin widths on enterprise pages"
+      ],
+      "rules": [
+        "Array A (blue, <=1920px): 4, 16, 24, 40, 64, 104, 168, 272, 440, 720, 1152, 1920.",
+        "Array B (red, <=1440px): 8, 12, 20, 32, 48, 80, 128, 208, 336, 552, 896, 1440.",
+        "Sum segments to 1440px (e.g., 208+720+48+24+440 or 272+896+272) while keeping usability paramount."
+      ],
+      "tokens_used": ["Array A [4..1920]", "Array B [8..1440]", "64px header"],
+      "do": [
+        "Pick sidebar/inspector widths like 208, 272, 336, or 440px directly from Array A/B."
+      ],
+      "dont": [
+        "Pick arbitrary widths like 235px or 385px that break 8px rhythmic order."
+      ],
+      "sample": {
+        "language": "css",
+        "title": "Ant Design 1440px Sidebar + Workspace + Inspector composition",
+        "code": ".ant-workbench-body { display: grid; grid-template-columns: 208px minmax(0, 1fr) 440px; column-gap: 24px; padding-inline-end: 24px; }"
+      },
+      "tags": ["common-scales", "fibonacci", "8-fold", "1440px", "compositions"],
+      "detail_doc": "references/common-scales-and-1440-compositions.md",
+      "source_url": "https://ant.design/docs/spec/layout"
+    },
+    {
+      "id": "ant-design:grid-row-col-api",
+      "system": "ant-design",
+      "component": "Row & Col Flex Grid API",
+      "category": "grid",
+      "title": "Control 24-column Flex layout with Row gutter/align/justify and Col span/flex",
+      "summary": "Flex-based Row/Col enforce Row > Col > content nesting, (16 + 8n)px gutters, whole-Col overflow wrapping >24, span={0} hiding, push/pull/order sorting, and numeric/string flex sizing (Global Config unsupported).",
+      "when_to_use": [
+        "Implementing React layouts with Ant Design Row and Col"
+      ],
+      "rules": [
+        "Place content directly in Col and only Col directly in Row; sum >24 wraps overflowing Col as a whole (wrap default true).",
+        "span={0} maps to display: none; recommended gutter formula is (16 + 8n)px (supports [h, v] tuples and CSS unit strings).",
+        "Use Row align (default stretch) and justify (default start); Col offset/push/pull/order default 0.",
+        "Col flex: number n -> 'flex: n n auto'; pure number string 'n' -> 'flex: n 1 0'; raw CSS string applied directly.",
+        "No Row/Col prop supports ConfigProvider component-level Global Config."
+      ],
+      "tokens_used": ["gutter (16+8n)px", "span 1-24 (0=none)", "align: stretch", "justify: start", "wrap: true"],
+      "do": [
+        "Use Col flex='100px' + Col flex='auto' (wrap={false}) for fixed-plus-fill rows."
+      ],
+      "dont": [
+        "Nest non-Col wrappers directly inside Row or assume Global Config applies to Row/Col."
+      ],
+      "sample": {
+        "language": "tsx",
+        "title": "Row/Col API with [h, v] gutter, push/pull, and flex fill-rest",
+        "code": "<Row gutter={[16, 24]} align=\"middle\" justify=\"space-between\">\n  <Col span={18} push={6}>Primary</Col><Col span={6} pull={18}>Sidebar</Col>\n</Row>\n<Row wrap={false} gutter=\"1rem\"><Col flex=\"100px\">Fixed</Col><Col flex=\"auto\">Fill</Col></Row>"
+      },
+      "tags": ["grid", "row", "col", "gutter", "flex", "offset", "push-pull", "order"],
+      "detail_doc": "references/grid-row-col-api.md",
+      "source_url": "https://ant.design/components/grid"
+    },
+    {
+      "id": "ant-design:grid-breakpoints",
+      "system": "ant-design",
+      "component": "Grid Responsive Breakpoints & useBreakpoint",
+      "category": "breakpoints",
+      "title": "Adapt 24-column grids across 7 breakpoints (xs–xxxl) and screen tokens",
+      "summary": "7 Bootstrap 4–based breakpoints from xs (<576px) through xxxl (>=1920px, v6.3.0), customizable via screenXS–screenXXXL tokens (v5.1.0), with shorthand/object Col props and Grid.useBreakpoint().",
+      "when_to_use": [
+        "Configuring responsive Row/Col props, theme screen* tokens, or conditional React breakpoints"
+      ],
+      "rules": [
+        "Target 7 breakpoints: xs <576, sm >=576, md >=768, lg >=992, xl >=1200, xxl >=1600, xxxl >=1920px (6.3.0+).",
+        "Col breakpoint props take span shorthand (xs={6}) or object { span, offset, push, pull, order, flex }.",
+        "Responsive flex (5.14.0+) requires CSS Variables; customize thresholds via screenXS–screenXXXL (5.1.0+).",
+        "In Grid.useBreakpoint(), xs only takes effect when the screen matches the min width."
+      ],
+      "tokens_used": ["xs <576", "sm >=576", "md >=768", "lg >=992", "xl >=1200", "xxl >=1600", "xxxl >=1920"],
+      "do": [
+        "Pass responsive objects to Row gutter/align/justify and Col breakpoints for mobile-to-ultrawide reflow."
+      ],
+      "dont": [
+        "Forget CSS Variables support when enabling responsive flex ratios."
+      ],
+      "sample": {
+        "language": "tsx",
+        "title": "Responsive 7-breakpoint Col objects with Grid.useBreakpoint",
+        "code": "const screens = Grid.useBreakpoint();\nreturn (\n  <Row gutter={[16, { xs: 8, md: 24 }]}>\n    <Col xs={24} md={{ span: 16, order: 1 }} xxxl={20}>Main ({screens.xxl ? 'wide' : 'std'})</Col>\n    <Col xs={24} md={{ span: 8, order: 2 }} xxxl={4}>Aside</Col>\n  </Row>\n);"
+      },
+      "tags": ["breakpoints", "responsive", "xs", "xxxl", "useBreakpoint", "screen-tokens"],
+      "detail_doc": "references/grid-breakpoints-and-responsive.md",
+      "source_url": "https://ant.design/components/grid"
+    }
+  ]
+}
