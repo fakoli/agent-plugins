@@ -34,6 +34,7 @@ codex plugin add session-improvement-loop@fakoli-agent-plugins
 | [`codex-board`](#codex-board) | Coordinate named local Pi workers on approved Anvil plans in Codex and verify each change independently. |
 | [`review-repeatability`](plugins/review-repeatability/README.md) | Check whether independent reviews find the same issues and compare time to verdict in an offline HTML report. |
 | [`layout-systems`](plugins/layout-systems/README.md) | Individually callable layout skills, offline references, and a deterministic `/100` evaluator for Apple HIG, Material Design 3, Microsoft Fluent 2, IBM Carbon, and Ant Design. |
+| [`interactive-teacher`](plugins/interactive-teacher/README.md) | Research unfamiliar topics from primary sources and build self-contained, voice-narrated interactive HTML classrooms in 5 visual styles with token-efficient scaffolding for any model size. |
 
 Install any catalog entry with
 `codex plugin add <plugin-name>@fakoli-agent-plugins`.

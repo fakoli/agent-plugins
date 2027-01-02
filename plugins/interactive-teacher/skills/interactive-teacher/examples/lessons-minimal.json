@@ -1,0 +1,46 @@
+{
+  "title": "Caching Basics Walkthrough",
+  "lessons": [
+    {
+      "id": "intuition",
+      "tab_label": "1. Core Intuition",
+      "title": "Why Caches Make Systems Feel Instant",
+      "subtitle": "Compare slow disk reads against hot memory hits.",
+      "sentences": [
+        {
+          "display": "Think of a cache like keeping your most-used tools on the desk instead of walking to the garage every time.",
+          "spoken": "Think of a cache like keeping your most-used tools on the desk instead of walking to the garage every time.",
+          "cue": "sim:cold"
+        },
+        {
+          "display": "At a 20% hit rate, nearly every request still pays the slow 50 ms disk penalty.",
+          "spoken": "At a twenty percent hit rate, nearly every request still pays the slow fifty millisecond disk penalty.",
+          "cue": "sim:cold"
+        },
+        {
+          "display": "Push the hit rate to 90%, and average latency collapses because 9 out of 10 lookups stay in RAM.",
+          "spoken": "Push the hit rate to ninety percent, and average latency collapses because nine out of ten lookups stay in RAM.",
+          "cue": "sim:warm"
+        }
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "tab_label": "2. Request Flow",
+      "title": "Step Through a Cache Lookup",
+      "subtitle": "Follow one request from arrival through hit, miss, and fill.",
+      "sentences": [
+        {
+          "display": "Step 1 checks the key in fast RAM. If it is present, we return immediately.",
+          "spoken": "Step one checks the key in fast RAM. If it is present, we return immediately.",
+          "cue": "stage:0"
+        },
+        {
+          "display": "Step 2 happens only on a miss: we fetch from the database and store a copy back in RAM with a TTL.",
+          "spoken": "Step two happens only on a miss: we fetch from the database and store a copy back in RAM with a T-T-L.",
+          "cue": "stage:1"
+        }
+      ]
+    }
+  ]
+}

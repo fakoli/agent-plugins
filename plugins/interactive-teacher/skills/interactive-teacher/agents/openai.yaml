@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive Teacher"
+  short_description: "Build grounded, voice-narrated interactive HTML classrooms in 5 styles."
+  default_prompt: "Use $interactive-teacher to research a topic from primary sources and build a voice-narrated interactive HTML classroom."

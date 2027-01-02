@@ -26,6 +26,7 @@
 
 ### Added
 
+- Interactive Teacher 0.1.0 decomposes primary-source research into paced interactive HTML classrooms across 5 visual styles, with progressive-disclosure CLI scaffolding, dual-track sentence-synced voiceover (OpenAI-compatible TTS, edge-tts, or offline browser fallback), and deterministic HTML/JS validation.
 - Review Repeatability 0.1.0 compares findings and time to verdict across
   reviews of one change. It includes a synthetic example and an offline HTML report.
 - Codex Board coordinates local Pi workers and independent verification for

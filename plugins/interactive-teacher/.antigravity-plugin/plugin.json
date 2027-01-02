@@ -1,0 +1,14 @@
+{
+  "name": "interactive-teacher",
+  "displayName": "Interactive Teacher",
+  "version": "0.1.0",
+  "description": "Research unfamiliar topics from primary sources, decompose them into paced novice-friendly lessons, pick a tailored visual design style with interactive HTML labs, and synthesize sentence-synced voiceover walkthroughs across Antigravity, Claude Code, Codex, and Pi.",
+  "author": {
+    "name": "Anvil Labs"
+  },
+  "suggestedPrompts": [
+    "Teach me how this codebase works with an interactive narrated classroom",
+    "Explain this complex topic from scratch with visual labs and voiceover",
+    "Create a standalone interactive comparison guide with weighted sliders and narration"
+  ]
+}
