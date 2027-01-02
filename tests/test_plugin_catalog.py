@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -161,6 +164,83 @@ class PluginCatalogTests(unittest.TestCase):
         self.assertIn("Stop for a human gate", intake)
         self.assertIn("failure rather than treating cached remote state as current", workspace)
         self.assertIn("Do not reset, checkout,", workspace)
+
+    def test_interactive_teacher_distributes_and_round_trips_offline(self) -> None:
+        plugin = ROOT / "plugins" / "interactive-teacher"
+        manifests = [
+            json.loads((plugin / f".{host}-plugin" / "plugin.json").read_text(encoding="utf-8"))
+            for host in ("codex", "claude", "antigravity")
+        ]
+        for field in ("name", "version", "description"):
+            self.assertEqual(len({manifest[field] for manifest in manifests}), 1, field)
+
+        skill = plugin / "skills" / "interactive-teacher"
+        scripts = skill / "scripts"
+        self.assertTrue((skill / "SKILL.md").is_file())
+        self.assertTrue((skill / "agents" / "openai.yaml").is_file())
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            html_path = tmp / "classroom.html"
+            vo_dir = tmp / "vo"
+            lessons = skill / "examples" / "lessons-minimal.json"
+
+            subprocess.run(
+                [sys.executable, str(scripts / "lesson_catalog.py"), "--list-styles"],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            subprocess.run(
+                [
+                    sys.executable, str(scripts / "scaffold_classroom.py"),
+                    "--title", "Offline Smoke",
+                    "--style", "workstation-lab",
+                    "--mode", "standalone",
+                    "--lessons", str(lessons),
+                    "--out", str(html_path),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            html_text = html_path.read_text(encoding="utf-8").replace(
+                "/*__CUE_CASES__*/",
+                "if (cue.startsWith('sim:') || cue.startsWith('stage:')) { /* test */ }",
+            )
+            html_path.write_text(html_text, encoding="utf-8")
+
+            subprocess.run(
+                [
+                    sys.executable, str(scripts / "synthesize_voiceover.py"),
+                    "--input", str(lessons),
+                    "--out-dir", str(vo_dir),
+                    "--provider", "none",
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            subprocess.run(
+                [
+                    sys.executable, str(scripts / "build_classroom.py"),
+                    "--html", str(html_path),
+                    "--meta", str(vo_dir / "vo-meta.json"),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            subprocess.run(
+                [
+                    sys.executable, str(scripts / "validate_classroom.py"),
+                    "--html", str(html_path),
+                    "--mode", "standalone",
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+{
+  "name": "interactive-teacher",
+  "version": "0.1.0",
+  "description": "Research unfamiliar topics from primary sources, decompose them into paced novice-friendly lessons, pick a tailored visual design style with interactive HTML labs, and synthesize sentence-synced voiceover walkthroughs across Antigravity, Claude Code, Codex, and Pi.",
+  "author": {
+    "name": "Anvil Labs"
+  },
+  "keywords": [
+    "education",
+    "interactive-html",
+    "voiceover",
+    "tts",
+    "curriculum",
+    "visual-explainer",
+    "cross-harness"
+  ]
+}

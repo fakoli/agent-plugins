@@ -70,6 +70,11 @@
       "name": "layout-systems",
       "source": "./plugins/layout-systems",
       "description": "Design-system layout skills, deterministic layout evaluation, and offline-first reference library for Apple HIG, Material Design 3, Microsoft Fluent 2, IBM Carbon, and Ant Design."
+    },
+    {
+      "name": "interactive-teacher",
+      "source": "./plugins/interactive-teacher",
+      "description": "Research unfamiliar topics from primary sources, decompose them into paced novice-friendly lessons, pick a tailored visual design style with interactive HTML labs, and synthesize sentence-synced voiceover walkthroughs across Antigravity, Claude Code, Codex, and Pi."
     }
   ]
 }

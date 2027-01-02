@@ -1,0 +1,34 @@
+{
+  "name": "interactive-teacher",
+  "version": "0.1.0",
+  "description": "Research unfamiliar topics from primary sources, decompose them into paced novice-friendly lessons, pick a tailored visual design style with interactive HTML labs, and synthesize sentence-synced voiceover walkthroughs across Antigravity, Claude Code, Codex, and Pi.",
+  "author": {
+    "name": "Anvil Labs"
+  },
+  "keywords": [
+    "education",
+    "interactive-html",
+    "voiceover",
+    "tts",
+    "curriculum",
+    "visual-explainer",
+    "cross-harness"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Interactive Teacher",
+    "shortDescription": "Build grounded, voice-narrated interactive HTML classrooms in 5 visual styles.",
+    "longDescription": "Turns primary-source research into paced, novice-friendly interactive HTML classrooms with 5 visual design styles, token-efficient widget scaffolding for small or large models, sentence-synced voiceover (OpenAI-compatible TTS, edge-tts, or offline browser fallback), and deterministic HTML/JS validation.",
+    "developerName": "Anvil Labs",
+    "category": "Education",
+    "capabilities": [
+      "Analysis",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Teach me how this codebase works with an interactive narrated classroom.",
+      "Explain this complex topic from scratch with visual labs and voiceover.",
+      "Create a standalone interactive comparison guide with weighted sliders and narration."
+    ]
+  }
+}
